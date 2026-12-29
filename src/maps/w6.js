@@ -17,8 +17,8 @@
           '#HH=T......=UU=#',
           '################'] },
       // Không có thùng: nguyên liệu trôi vòng quanh đảo rồi rơi vào thùng rác
-      { id: '6-2', name: 'Vòng Xoay', q: 'Không có kho! Chụp cái đang trôi hay đợi cái đang cần?', menu: ['goi', 'bmthit'], time: 180, party: 2, dirty: true, diff: .68, beltT: .5,
-        mech: [{ type: 'feed', cell: [8, 4], items: ['herb', 'tomato', 'bread', 'pork'], period: 1.3 }],
+      { id: '6-2', name: 'Vòng Xoay', q: 'Không có kho! Chụp cái đang trôi hay đợi cái đang cần?', menu: ['goi', 'bmthit'], time: 180, party: 2, dirty: true, diff: .66, pat: 1.15, beltT: .45,
+        mech: [{ type: 'feed', cell: [8, 4], items: ['herb', 'tomato', 'bread', 'pork'], period: 1.1 }],
         over: ['', '', '', '', '   >>>> >>>>v', '   ^<<<<<<<<<'],
         rows: [
           '################',
@@ -62,15 +62,15 @@
           '#Uk=k=k==k=k=kU#',
           '################'] },
       // Cụm lò sát nhau, nấu gấp đôi, cháy lan
-      { id: '6-5', name: 'Lò Quá Nhiệt', q: 'Lò nóng gấp đôi, cháy là lan! Dám bật mấy lò một lúc?', menu: ['comga', 'bone_', 'cakhoai'], time: 180, party: 2, dirty: true, diff: .74, fast: 2, burn: 5,
+      { id: '6-5', name: 'Lò Quá Nhiệt', q: 'Lò nóng gấp đôi, cháy là lan! Dám bật mấy lò một lúc?', menu: ['comga', 'bone_', 'khoai'], time: 180, party: 2, dirty: true, diff: .74, fast: 2, burn: 6.5,
         mech: [{ type: 'fire' }],
         rows: [
           '################',
           '#gpb=CCC=#k..k.#',
           '#..............#',
-          'f..@...@...k..k#',
-          'z..=NNN=.......E',
-          'e..=NPP=.......E',
+          '=..@...@...k..k#',
+          'z..=NN==PP=....E',
+          'e..===NN===....E',
           'a..@...@...k..k#',
           '#..............#',
           '#T=DD=CC=UUk..k#',

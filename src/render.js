@@ -18,7 +18,7 @@
   DM.txt = txt;
 
   function R(canvas) { this.cv = canvas; this.c = canvas.getContext('2d'); this.fx = []; this.pos = []; this.seen = -1; this.t = 0; this.shake = 0; this.lay = null; this.key = ''; this.pop = []; this.cust = {}; this.scoreV = 0; this.big = null; }
-  R.prototype.resize = function (w, h, dpr) { this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); this.cv.style.width = w + 'px'; this.cv.style.height = h + 'px'; const s = Math.min(w * dpr / VW, h * dpr / VH); this.s = s; this.ox = (this.cv.width - VW * s) / 2; this.oy = (this.cv.height - VH * s) / 2; DM.setArtScale(s * 1.15); this.key = ''; };
+  R.prototype.resize = function (w, h, dpr, left) { left = left || 0; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); this.cv.style.width = w + 'px'; this.cv.style.height = h + 'px'; const s = left ? Math.max((w - left) * dpr / VW * .96, h * dpr / VH * .92) : Math.min(w * dpr / VW, h * dpr / VH); this.s = s; this.ox = left * dpr + ((w - left) * dpr - VW * s) / 2; this.oy = (this.cv.height - VH * s) / 2; DM.setArtScale(s * 1.15); this.key = ''; };
   R.prototype.reset = function () { this.fx = []; this.pos = []; this.seen = -1; this.key = ''; this.cust = {}; this.scoreV = 0; this.big = null; this.shake = 0; };
 
   // ---------- lớp tĩnh ----------
@@ -125,7 +125,7 @@
     this.guests(ents, c, G, t, dt); ents.sort((a, b) => a.y - b.y); let ei = 0; const rowS = this.s;
     for (let y = 0; y < H; y++) { const cv = this.rows[y]; c.drawImage(cv, 0, y * T - 50, cv.width / rowS, cv.height / rowS); for (let x = 0; x < W; x++) this.dyn(c, G, y * W + x, t); while (ei < ents.length && ents[ei].y < y + 1) ents[ei++].f(); } while (ei < ents.length) ents[ei++].f();
     S.fly.forEach(f => { const k = Math.min(1, f.t / .46); el(c, f.x * T, f.y * T + 8, 12, 5, 'rgba(40,20,10,.25)', 0); c.save(); c.translate(f.x * T, f.y * T - 26 - Math.sin(k * Math.PI) * 30); c.rotate(f.t * 14); DM.item(c, f.it, M.menu, 0, 0, .9); c.restore(); });
-    this.lighting(c, G, t, th, mapT); this.targets(c, G, o, t); this.bubbles(c, G, t, o); this.effects(c, dt); c.restore(); this.hud(c, G, t, dt, o); this.bigText(c, dt);
+    this.lighting(c, G, t, th, mapT); this.targets(c, G, o, t); this.bubbles(c, G, t, o); this.effects(c, dt); c.restore(); if (o.noHud) return; this.hud(c, G, t, dt, o); this.bigText(c, dt);
   };
   R.prototype.backdrop = function (c, th, t) { const w = this.cv.width, h = this.cv.height, s = this.s; c.globalAlpha = .16; c.fillStyle = th.night ? '#fff' : shade(th.bg, -.35); const st = 90 * s; for (let y = -1; y < h / st + 1; y++) for (let x = -1; x < w / st + 1; x++) { const X = (x + (y & 1) * .5) * st + (t * 6 * s) % st, Y = y * st; c.beginPath(); if (th.night) c.arc(X, Y, (1.5 + rnd(x, y) * 2.4) * s, 0, TAU); else c.ellipse(X, Y, 16 * s, 7 * s, .6, 0, TAU); c.fill(); } c.globalAlpha = 1; };
   function water(c, th, x, y, t, edge) {
@@ -266,6 +266,8 @@
       tb.o.forEach((r, n) => { const cx = 6 + 31 + n * 62; if (hide) { txt(c, '?', cx, 46, 34, '#B8A88A'); return; } c.globalAlpha = tb.g[n] ? .3 : 1; DM.dish(c, RECIPES[r].parts, [r], cx, 34, RECIPES[r].v === 'ly' ? .74 : .68); const ps = RECIPES[r].parts, pw = Math.min(17, 56 / ps.length); ps.forEach((p, j) => DM.icon(c, p, cx - (ps.length - 1) * pw / 2 + j * pw, 68, ps.length > 3 ? .36 : .42)); c.globalAlpha = 1; if (tb.g[n]) { el(c, cx, 38, 14, 14, '#4CBF52', 3); ln(c, cx - 6, 38, cx - 1, 43, '#fff', 4); ln(c, cx - 1, 43, cx + 7, 32, '#fff', 4); } }); el(c, 10, 20, 11, 11, INK, 0); txt(c, i + 1, 10, 21, 15, '#fff'); c.restore(); x += w + 7; } for (const i in this.tk) if (!L.some(l => l[1] === +i)) delete this.tk[i]; c.restore();
   };
   R.prototype.bigText = function (c, dt) { const b = this.big; if (!b || !b.s) return; b.a = (b.a || 0) + dt; if (b.a > b.t) { this.big = null; return; } const k = b.a < .2 ? .5 + b.a / .2 * .6 : Math.max(1, 1.1 - (b.a - .2)); c.globalAlpha = b.a > b.t - .3 ? (b.t - b.a) / .3 : 1; txt(c, b.s, VW / 2, VH / 2 - 10, 92 * k, '#FFE27A', 'center', 800, 18); if (b.sub) txt(c, b.sub, VW / 2, VH / 2 + 58, 30, '#fff', 'center', 800, 8); c.globalAlpha = 1; };
+
+  R.prototype.count = function (p) { const k = Math.ceil(p), f = k - p, c = this.c; c.globalAlpha = f > .8 ? (1 - f) * 5 : 1; txt(c, String(k), VW / 2, VH / 2, 200 * (1.35 - Math.min(.35, f * 1.6)), '#FFE27A', 'center', 800, 26); c.globalAlpha = 1; };
 
   // ảnh thu nhỏ map
   DM.thumb = function (map, theme, w) { const cv = document.createElement('canvas'), r = new R(cv); const G = DM.create(map, { players: [{}], pre: 0 }); G.S.P = []; r.resize(w, w * H / W, 1); r.s = w / VW; r.th = TH[theme] || TH.hem; r.build(G); const c = r.c; c.setTransform(r.s, 0, 0, r.s, 0, 0); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (G.M.phases[0].grid[y * W + x] === '~') water(c, r.th, x, y, 1, true); c.drawImage(r.floor, 0, 0, r.floor.width / r.s, r.floor.height / r.s); r.overlay(c, G, .2, 0); const e = []; r.guests(e, c, G, 0, 0); let k = 0; e.sort((a, b) => a.y - b.y); for (let y = 0; y < H; y++) { c.drawImage(r.rows[y], 0, y * T - 50, r.rows[y].width / r.s, r.rows[y].height / r.s); for (let x = 0; x < W; x++) r.dyn(c, G, y * W + x, 0); while (k < e.length && e[k].y < y + 1) e[k++].f(); } return cv; };

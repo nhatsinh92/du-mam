@@ -14,7 +14,7 @@
           '#..............#',
           '#lc=C=T~~.k..k.#',
           '################'] },
-      { id: '2-2', name: 'Chuyến Phà', q: 'Phà cập bến trên, rồi bến dưới. Gom hàng đợi, hay ném qua sông?', menu: ['khoai', 'bmtrung'], time: 190, load: .5, party: 2, diff: .6,
+      { id: '2-2', name: 'Chuyến Phà', q: 'Phà cập bến trên, rồi bến dưới. Gom hàng đợi, hay ném qua sông?', menu: ['khoai', 'bmtrung'], time: 190, load: .5, party: 2, diff: .62,
         rows: [
           '################',
           '#z=C=C~~~=N=N=N#',
@@ -37,7 +37,7 @@
           '#..............#',
           '#ea=C=~~~=D=D==#',
           '################'] }] }] },
-      { id: '2-3', name: 'Thuận Dòng', q: 'Đường xa xuôi dòng, hay đường gần ngược dòng?', menu: ['goicuon', 'dua'], time: 190, load: .5, party: 2, diff: .6,
+      { id: '2-3', name: 'Thuận Dòng', q: 'Đường xa xuôi dòng, hay đường gần ngược dòng?', menu: ['goicuon', 'dua'], time: 190, load: .5, party: 2, diff: .66,
         rows: [
           '################',
           '#t=P=P=........#',
@@ -49,8 +49,8 @@
           '#..............#',
           '#dlC=CC........#',
           '################'],
-        over: ['', '       >>>>>>>v', '       >>>>>>vv', '            >vv', '            >vv', '            <vv', '            <vv', '       <<<<<<<v', '       <<<<<<<<', ''] },
-      { id: '2-4', name: 'Ghe Hàng', q: 'Ba ghe thay nhau cập bến rồi đi mất. Trữ gì trước?', menu: ['goicuon', 'goi', 'dua'], time: 190, load: .5, party: 2, diff: .6,
+        over: ['', '       >>>>>>>v', '       >>>>>>vv', '            vvv', '            vvv', '            vvv', '            vvv', '       <<<<<<vv', '       <<<<<<<<', ''] },
+      { id: '2-4', name: 'Ghe Hàng', q: 'Ba ghe thay nhau cập bến rồi đi mất. Trữ gì trước?', menu: ['goicuon', 'goi', 'dua'], time: 190, load: .5, party: 2, diff: .62,
         rows: [
           '################',
           'E..k..k..k..k..#',
@@ -83,7 +83,7 @@
           'T..............C',
           '#~tit~~~~~~cdc~#',
           '#~~~~~~~~~~~~~~#'] }] }] },
-      { id: '2-5', name: 'Bốn Chiếc Xuồng', q: 'Ván cầu chỉ đi một chiều. Mỗi người giữ một xuồng?', menu: ['phobo', 'goi'], time: 200, load: .5, party: 2, diff: .6,
+      { id: '2-5', name: 'Bốn Chiếc Xuồng', q: 'Ván cầu chỉ đi một chiều. Mỗi người giữ một xuồng?', menu: ['phobo', 'goi'], time: 200, load: .5, party: 2, diff: .56,
         rows: [
           '################',
           '#wnb=CC~==PPP==#',
@@ -96,7 +96,7 @@
           'D..k.k.~..k..k.#',
           '######T#########'],
         over: ['', '', '       }', '', '  A          V', '', '', '       {', '', ''] },
-      { id: '2-6', name: 'Nước Lên', q: 'Nước đang lên! Bỏ bếp to chạy lên bếp nhỏ lúc nào?', menu: ['buncha', 'goicuon'], time: 200, load: .5, party: 2, diff: .6,
+      { id: '2-6', name: 'Nước Lên', q: 'Nước đang lên! Bỏ bếp to chạy lên bếp nhỏ lúc nào?', menu: ['buncha', 'goicuon'], time: 200, load: .5, party: 2, diff: .68,
         rows: [
           '################',
           '#t=l=m=iu=CC=C=#',

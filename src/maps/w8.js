@@ -2,7 +2,7 @@
 (function (root) {
   const DM = root.DM = root.DM || {}; (DM.WORLDS = DM.WORLDS || []).push({
     id: 'giaothua', name: 'Đêm Giao Thừa', theme: 'giaothua', blurb: 'Ca cuối năm. Cả xóm đổ ra ăn, không ai chịu về ngủ.', maps: [
-      { id: '8-1', name: 'Chợ Hoa Một Chiều', q: 'Chợ đông, chỉ đi một chiều. Mỗi vòng chợ tay mang được gì?', menu: ['bmthit', 'buncha', 'goicuon'], time: 200, party: 2, dirty: true, diff: .75,
+      { id: '8-1', name: 'Chợ Hoa Một Chiều', q: 'Chợ đông, chỉ đi một chiều. Mỗi vòng chợ tay mang được gì?', menu: ['bmthit', 'buncha', 'goicuon'], time: 200, party: 2, dirty: true, diff: .82,
         rows: [
           '################',
           '#lmtu=#CC=PPGGT#',
@@ -10,12 +10,12 @@
           '=..@....@......=',
           '#..====..=aDi..#',
           '#..............#',
-          'U..k..k..k..k..E',
-          'U..............E',
-          '#....k....k....#',
+          'U..k...k...k...E',
+          'U....k...k...k.E',
+          '#..............#',
           '################'],
         over: ['', '', '      }', '      }', ' AA    AA    VV', '', '', '', '', ''] },
-      { id: '8-2', name: 'Cả Họ Kéo Tới', q: 'Khách tới từng đợt, cả bàn gọi cùng một món. Dồn mẻ nào trước?', menu: ['banhbao', 'xoiga', 'trada'], time: 210, party: 3, dirty: true, plates: 12, diff: .75,
+      { id: '8-2', name: 'Cả Họ Kéo Tới', q: 'Khách tới từng đợt, cả bàn gọi cùng một món. Dồn mẻ nào trước?', menu: ['banhbao', 'xoiga', 'trada'], time: 210, party: 3, dirty: true, plates: 12, diff: .82,
         guests: { group: 1 }, waves: [{ t: 2, n: 3 }, { t: 52, n: 4 }, { t: 102, n: 4 }, { t: 152, n: 4 }],
         rows: [
           '################',
@@ -25,14 +25,14 @@
           'D..==HH==HH==..T',
           'D..............#',
           'U..kk..kk..kk..#',
-          'U..............#',
-          '#..kk......kk..#',
+          'U...kk....kk...#',
+          '#..............#',
           '#######EE#######'] },
-      { id: '8-3', name: 'Múa Lân Xuyên Bếp', q: 'Lân dài chạy vòng số 8. Vượt trước đầu hay theo sau đuôi?', menu: ['comtam', 'bone_', 'bmtrung'], time: 210, party: 2, dirty: true, diff: .78,
+      { id: '8-3', name: 'Múa Lân Xuyên Bếp', q: 'Lân dài chạy vòng số 8. Vượt trước đầu hay theo sau đuôi?', menu: ['comtam', 'bokho', 'bmtrung'], time: 210, party: 2, dirty: true, diff: .85,
         mech: [{ type: 'car', kind: 'lion', path: [[-2, 5], [13, 5], [13, 2], [2, 2], [2, 8], [17, 8]], period: 20, offset: 6, speed: 4.2, len: 5, w: .9 }],
         rows: [
           '################',
-          '#gmCCbPPGGNNNe=#',
+          '#gmCCbPPPGGNNe=#',
           'T..............#',
           '=..@..@..@..@..=',
           '#...==aDDe==...#',
@@ -41,7 +41,7 @@
           'U..............E',
           '#...............',
           '################'] },
-      { id: '8-4', name: 'Ba Nồi Cả Xóm', q: 'Cả xóm chung ba cái nồi giữa sân. Ai được nấu trước?', menu: ['lau', 'goicuon', 'phobo'], time: 210, party: 3, dirty: true, diff: .78,
+      { id: '8-4', name: 'Ba Nồi Cả Xóm', q: 'Cả xóm chung ba cái nồi giữa sân. Ai được nấu trước?', menu: ['lau', 'goicuon', 'phobo'], time: 210, party: 3, dirty: true, diff: .85,
         rows: [
           '################',
           '#wCt#..kk..#lCc#',
@@ -50,10 +50,10 @@
           '=..k..@PP@..k..=',
           '=.....@P=@.....=',
           '=..k........k..=',
-          '#...#......#...#',
-          '#nCb#..kk..#iDU#',
+          '#...#..kk..#...#',
+          '#nCb#......#iDU#',
           '#####E####E#####'] },
-      { id: '8-5', name: 'Truyền Miệng', q: 'Phiếu chỉ hiện 4 giây! Ai ghi món thì la to cho hai bếp nghe.', menu: ['phobo', 'bmthit', 'goi'], time: 210, party: 3, dirty: true, forget: 4, diff: .78,
+      { id: '8-5', name: 'Truyền Miệng', q: 'Phiếu chỉ hiện 4 giây! Ai ghi món thì la to cho hai bếp nghe.', menu: ['phobo', 'bmthit', 'goi'], time: 210, party: 3, dirty: true, forget: 4, diff: .85,
         rows: [
           '################',
           '#nwPPP=#=GGamlc#',
@@ -66,7 +66,7 @@
           'E..............E',
           '################'],
         over: ['', '', '', '', '', ' A   V   V    A', '', '', '', ''] },
-      { id: '8-6', name: 'Pháo Hoa Nửa Đêm', q: 'Phố xe, sông, băng, băng chuyền: luật đổi 4 lần. Giữ được nhịp?', menu: ['banhbao', 'goi', 'comga', 'trada'], time: 208, party: 3, dirty: true, diff: .78,
+      { id: '8-6', name: 'Pháo Hoa Nửa Đêm', q: 'Phố xe, sông, băng, băng chuyền: luật đổi 4 lần. Giữ được nhịp?', menu: ['banhbao', 'goi', 'comga', 'trada'], time: 208, party: 3, dirty: true, diff: .85,
         rows: [
           '################',
           '#olcCCHHPPPNNpg#',
