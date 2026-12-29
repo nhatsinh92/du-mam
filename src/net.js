@@ -62,7 +62,7 @@
         q.on('connection', c => { if (hub && pr === q) wire(c); else c.close(); });
         q.on('disconnected', () => { if (bye || pr !== q || !hub) return; setTimeout(() => { if (!bye && pr === q && !q.destroyed && q.disconnected) try { q.reconnect(); } catch (e) { } }, 1500); });
         q.on('error', e => {
-          if (bye) return; const t = e.type; if (!done) { fail(t === 'unavailable-id' ? 'Mã phòng đang có người dùng' : t === 'peer-unavailable' ? 'Không thấy phòng ' + code.toUpperCase() + '. Kiểm tra lại mã nhé.' : 'Lỗi kết nối (' + t + ')'); return; }
+          if (bye) return; const t = e.type; if (!done) { fail(t === 'unavailable-id' ? 'Mã phòng đang có người dùng' : t === 'peer-unavailable' ? 'Không thấy phòng ' + code.toUpperCase() + '. Kiểm tra lại mã nhé.' : /network|server|socket/.test(t) ? 'Không nối được máy chủ tìm phòng. Kiểm tra mạng rồi thử lại nhé.' : 'Lỗi kết nối (' + t + ')'); return; }
           if (t === 'unavailable-id') { if (pr === q) { pr = null; hub = false; C.clear(); P.clear(); } q.destroy(); again(500); } else if (t === 'peer-unavailable') { if (!hub && !C.size) again(60); } else if (pr !== q) { q.destroy(); again(900); } else if (!hub && !C.size) again(900);
         });
       };
