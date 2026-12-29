@@ -1,4 +1,6 @@
 # ĐỦ MÂM!
+
+**Chơi ngay: https://nhatsinh92.github.io/du-mam/**
 Game nấu ăn phối hợp cho 1-4 người, cùng thể loại với Ready, Set, Cook!. 12 thế giới, 72 map ban ngày, mỗi map thêm một ca đêm lật gương khó hơn (mở khi đạt 2 sao). Chế độ Đổi gió trộn map với hai luật lạ và có một thử thách chung mỗi ngày. Thiếu một món, cả bàn chưa ai đụng đũa.
 
 ## Điều khiển: chạm hoặc click
