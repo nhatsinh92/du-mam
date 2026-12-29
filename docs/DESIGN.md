@@ -12,3 +12,6 @@ Bầu khung: prod 3 phiếu (party, level, viet), level 1 phiếu (prod). Tên: 
 - Mỗi người một máy: bỏ chơi chung bàn phím. Phòng 4 chữ, link, QR.
 - Thế giới 11 (rừng): kẻ trộm món để quên. Vòng thảo luận đầu từng loại "trộm đồ" giữa người chơi; ở đây kẻ trộm là máy, nên là việc chung của cả đội.
 - Thế giới 12 (vũ trụ): ném xa gấp đôi, cửa mở theo nhịp, robot, sao băng.
+
+## Yêu cầu của chủ dự án (29/12)
+Bạn bè được mời KHÔNG phải đăng nhập bất cứ thứ gì: bấm link hoặc quét QR là vào phòng. Mọi lựa chọn về mạng, nơi đặt game, câu chữ mời bạn đều phải theo điều này.

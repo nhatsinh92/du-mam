@@ -1,0 +1,1 @@
+{ "name": "du-mam", "version": "1.0.0", "private": true, "description": "Đủ Mâm! game nấu ăn phối hợp 1-4 người", "scripts": { "start": "node server.js" }, "engines": { "node": ">=18" } }

@@ -10,13 +10,17 @@ Game nấu ăn phối hợp cho 1-4 người, cùng thể loại với Ready, Se
 ## Chơi nhiều người: mỗi người một máy, tối đa 4
 Bấm "Chơi với bạn", "Tạo phòng mới", rồi cho bạn quét QR, gửi link hoặc đọc mã 4 chữ. Ai rớt mạng thì bot cầm thay, vào lại thì lấy lại chỗ.
 
-1. **Trên claude.ai:** mở trang artifact. Mọi người phải đăng nhập Claude và được chủ trang mời.
-2. **Đặt lên web (không cần tài khoản để chơi):** kéo thả `dist/dumam-web.zip` (giải nén ra thư mục trước nếu nơi đó đòi thư mục) lên Netlify Drop, itch.io, GitHub Pages hay bất kỳ hosting tĩnh nào có HTTPS. Các máy nối thẳng với nhau qua WebRTC; máy chủ PeerJS công cộng chỉ dùng để tìm nhau.
+**Bạn bè không phải đăng nhập gì**, chỉ mở link hoặc quét QR. Người đặt game lên web làm một lần:
+
+1. **Đặt lên web (nên dùng):** giải nén `dist/dumam-web.zip`, đưa thư mục lên một hosting tĩnh có HTTPS như GitHub Pages, Netlify hay itch.io. Các máy nối thẳng với nhau qua WebRTC; máy chủ PeerJS công cộng chỉ dùng để tìm nhau.
+2. **Hosting chạy được Node:** đưa cả thư mục này lên, lệnh chạy là `npm start`. Mọi gói tin đi qua máy chủ nên không phụ thuộc mạng di động có cho nối thẳng hay không.
 3. **Cùng wifi:** một máy có Node.js 18 trở lên chạy lệnh dưới, các máy khác quét QR trong game.
 
 ```bash
 node server.js 8080
 ```
+
+Bản artifact trên claude.ai chỉ hợp để chơi một mình với bot: phòng ở đó bắt mọi người đăng nhập Claude.
 
 ## Mã nguồn
 `src/sim.js` luật chơi (chạy được cả trong Node) · `src/bot.js` bot · `src/data.js` món · `src/maps/` 72 map · `src/render.js`, `src/art.js` hình vẽ bằng canvas · `src/audio.js` nhạc và tiếng động tổng hợp · `src/net.js` mạng · `src/tap.js` điều khiển chạm · `src/main.js` giao diện.
