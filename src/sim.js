@@ -33,7 +33,7 @@
       const ch = base[y][x];
       if (ch === '@') M.starts.push([x, y]);
       if (ch === 'E') M.doors.push([x, y]);
-      if (ch === 'k' && base[y][x - 1] !== 'k') { let n = 1; while (base[y][x + n] === 'k') n++; const i = M.tables.length; M.tables.push({ x, y, w: n, cap: Math.min(4, n * 2) }); for (let j = 0; j < n; j++) M.tableAt[y * W + x + j] = i; }
+      if (ch === 'k' && base[y][x - 1] !== 'k') { let n = 1; while (base[y][x + n] === 'k') n++; const i = M.tables.length; M.tables.push({ x, y, w: n, cap: Math.min(4, n * 2), ship: (over[y] || '')[x] === '$' ? 1 : 0 }); for (let j = 0; j < n; j++) M.tableAt[y * W + x + j] = i; }
     }
     const g0 = M.phases[0].grid;
     if (M.starts.length < 4) for (let y = 1; y < H - 1 && M.starts.length < 4; y++) for (let x = 1; x < W - 1 && M.starts.length < 4; x += 2) if (g0[y * W + x] === '.') M.starts.push([x, y]);
@@ -221,17 +221,17 @@
   }
   function joined(G, p, d, x, y) { const r = matchRecipe(G.M, d.p); ev(G.S, r ? 'dish' : 'join', x, y, r); }
   function pipe(G, c) { const S = G.S, o = G.M.pairs[c]; if (o === undefined) return; const s = S.slots[c]; if (s && s.it) s.sent = 0; }
-  function patK(G, t) { return (G.M.map.pat || 1) * [1, 1.45, 1.15, 1.03, 1][G.S.n] * (t.type === 'vip' ? .68 : t.type === 'slow' ? 1.5 : 1); }
+  function patK(G, t) { return (G.M.map.pat || 1) * [1, 1.45, 1.15, 1.03, 1][G.S.n] * (t.type === 'vip' ? .68 : t.type === 'slow' ? 1.5 : t.type === 'ship' ? 1.12 : 1); }
 
   function serve(G, p, ti, i) {
     const S = G.S, t = S.T[ti], d = p.h, r = RECIPES[t.o[i]], tb = G.M.tables[ti];
     let nb = 0; for (let k = 0; k < S.n; k++) if (d.by >> k & 1) nb++;
-    const pay = Math.round(r.price * (S.n > 1 ? 1 + .1 * Math.min(3, nb - 1) : 1.1)); t.g[i] = 1; const ht = hotDish(G), hx = ht && ht.r === t.o[i] ? pay : 0; t.paid += pay; S.score += pay + hx; S.served++; p.st.serve++; t.pat = Math.min(t.pm, t.pat + t.pm * .22);
-    p.h = null; if (!G.M.map.dirty) { /* đĩa tự biến mất khi khách ăn xong */ } else t.dn++;
-    ev(S, 'serve', tb.x + tb.w / 2, tb.y + .5, pay, nb); if (hx) ev(S, 'hot', tb.x + tb.w / 2, tb.y + .5, hx);
+    const pay = Math.round(r.price * (S.n > 1 ? 1 + .1 * Math.min(3, nb - 1) : 1.1)); t.g[i] = 1; const ht = hotDish(G), hx = ht && ht.r === t.o[i] ? pay : 0, gx = lit(G, ti) ? Math.round(pay * .6) : 0; t.paid += pay; S.score += pay + hx + gx; S.served++; p.st.serve++; t.pat = Math.min(t.pm, t.pat + t.pm * .22);
+    p.h = null; if (!G.M.map.dirty) { /* đĩa tự biến mất khi khách ăn xong */ } else if (tb.ship) returnPlate(G); else t.dn++;
+    ev(S, 'serve', tb.x + tb.w / 2, tb.y + .5, pay, nb); if (hx) ev(S, 'hot', tb.x + tb.w / 2, tb.y + .5, hx); if (gx) ev(S, 'glow', tb.x + tb.w / 2, tb.y + .5, gx);
     if (t.g.every(v => v)) {
-      const q = t.pat / t.pm, rush = S.time < 40 ? 1.25 : 1, tip = Math.round(t.paid * .5 * q * (1 + .1 * Math.min(5, S.streak)) * (t.type === 'vip' ? 2 : 1) * rush);
-      S.streak++; S.best = Math.max(S.best, S.streak); S.full++; S.score += tip; t.st = 'eat'; t.t = t.type === 'slow' ? 13 : 5.5; ev(S, 'full', tb.x + tb.w / 2, tb.y + .5, tip, S.streak);
+      const q = t.pat / t.pm, rush = S.time < 40 ? 1.25 : 1, tip = Math.round(t.paid * .5 * q * (1 + .1 * Math.min(5, S.streak)) * (t.type === 'vip' ? 2 : 1) * rush) + (tb.ship ? Math.round(t.paid * .4) : 0);
+      S.streak++; S.best = Math.max(S.best, S.streak); S.full++; S.score += tip; t.st = 'eat'; t.t = tb.ship ? 1.5 : t.type === 'slow' ? 13 : 5.5; ev(S, 'full', tb.x + tb.w / 2, tb.y + .5, tip, S.streak);
     }
   }
 
@@ -302,6 +302,9 @@
 
   // ---------- khách ----------
   /* đợt khách kế tiếp: {i, in, dish}. Món chủ đạo báo trước để cả bếp nấu sẵn */
+  /* đèn trôi (map có glow) soi trúng bàn nào: khách bàn đó mải ngắm nên không sốt ruột, bưng tới lúc ấy ăn thêm */
+  const lampX = (x, dx, p, t) => dx ? x + Math.sin(t / (p || 18) * Math.PI * 2) * dx : x;
+  function lit(G, i) { const M = G.M; if (!M.map.glow || !M.dark) return false; const tb = M.tables[i], t = now(G.S); return M.dark.lamps.some(([x, y, r, dx, p]) => dx && Math.hypot(lampX(x, dx, p, t) + .5 - tb.x - tb.w / 2, y - tb.y) < r * .85 + (tb.w - 1) * .4); }
   function nextWave(G) { const w = G.M.map.waves; if (!w) return null; const el = now(G.S), i = w.findIndex(q => q.t > el); return i < 0 ? null : { i, in: w[i].t - el, dish: waveDish(G, i) }; }
   /* giờ vàng: cứ hot giây đổi một món được chuộng, bưng món đó ăn thêm nửa tiền */
   function hotDish(G) { const k = G.M.map.hot; if (!k) return null; const m = G.M.menu, el = now(G.S), i = Math.floor(el / k); return { r: m[(i + 1) % m.length], next: m[(i + 2) % m.length], in: k - el % k, i }; }
@@ -310,12 +313,13 @@
   function dwell(G) { return G.M.map.dirty ? 3 : 0; }
   function spawn(G, ti, size) {
     const S = G.S, M = G.M, t = S.T[ti], tb = M.tables[ti], g = M.map.guests || {}; let type = '', u = rnd(S); for (const k in g) { if (u < g[k]) { type = k; break; } u -= g[k]; }
-    if (type === 'group') size = Math.max(2, size); size = Math.min(size, tb.cap); t.type = type; t.o = []; t.g = []; const same = pickRecipe(G); for (let i = 0; i < size; i++) { t.o.push(type === 'group' ? same : (i ? pickRecipe(G) : same)); t.g.push(0); }
+    if (type === 'group') size = Math.max(2, size); size = Math.min(size, tb.cap); if (tb.ship) { type = 'ship'; size = Math.min(3, S.n + 1); } t.type = type; t.o = []; t.g = []; const same = pickRecipe(G); for (let i = 0; i < size; i++) { t.o.push(type === 'group' ? same : (i ? pickRecipe(G) : same)); t.g.push(0); }
     let bd = 99; let di = 0; M.doors.forEach((d, i) => { const e = Math.hypot(d[0] - tb.x, d[1] - tb.y); if (e < bd) { bd = e; di = i; } }); t.cl = 0; t.st = 'walk'; t.t = Math.min(5, bd / 3.2 + .3); t.tw = t.t; t.door = di; t.pm = 34 * patK(G, t); t.pat = t.pm; t.paid = 0; t.dn = 0; t.look = Math.floor(rnd(S) * 9999); ev(S, 'enter', M.doors[di] ? M.doors[di][0] + .5 : 0, M.doors[di] ? M.doors[di][1] + .5 : 0, ti);
     let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost + dwell(G); }); return cost + 3;
   }
   function guests(G) {
-    const S = G.S, M = G.M, map = M.map, free = []; S.T.forEach((t, i) => { if (t.st === 'empty') free.push(i); }); const busy = S.T.length - free.length;
+    const S = G.S, M = G.M, map = M.map, free = [], bay = []; let busy = 0; S.T.forEach((t, i) => { if (M.tables[i].ship) { if (t.st === 'empty') bay.push(i); } else if (t.st === 'empty') free.push(i); else busy++; });
+    if (map.ship && S.time > 24) { S.shT = (S.shT === undefined ? map.waves ? 26 : 9 : S.shT) - DT; if (S.shT <= 0 && bay.length) { const cost = spawn(G, bay[Math.floor(rnd(S) * bay.length)], 3); S.shT = map.ship * [1, map.waves ? 2.4 : 1.4, 1.15, 1.05, 1][S.n]; if (!map.waves) S.spawnT += cost / (EFF[S.n] * loadOf(G)); } }
     if (map.waves) { const el = now(S); if (S.waveI < map.waves.length && el >= map.waves[S.waveI].t) { S.wq = (S.wq || 0) + Math.max(1, Math.round(map.waves[S.waveI].n * [0, .4, .65, .85, 1][S.n])); S.waveI++; ev(S, 'wave', 8, 1); } S.spawnT -= DT; if (S.wq > 0 && free.length && S.spawnT <= 0) { spawn(G, free[Math.floor(rnd(S) * free.length)], 1 + Math.floor(rnd(S) * partyCap(G))); S.wq--; S.spawnT = .8; } return; }
     S.spawnT -= DT * (S.time < 40 ? 1.3 : 1); if (busy === 0 && S.spawnT > 2) S.spawnT = 2; if (S.time < 9) return;
     if (S.spawnT <= 0 && free.length) { const pc = partyCap(G), el = now(S), size = el < 6 ? 1 : 1 + Math.floor(rnd(S) * pc); const cost = spawn(G, free[Math.floor(rnd(S) * free.length)], size); const ramp = .82 + .3 * Math.min(1, el / 70); S.spawnT = cost / (EFF[S.n] * loadOf(G) * ramp); }
@@ -338,7 +342,10 @@
     for (const p of S.P) {
       const q = inputs[p.i] || { x: 0, y: 0, a: p.ia | 0, b: p.ib | 0, d: p.id | 0 }; p.d = Math.max(0, p.d - DT); p.dcd = Math.max(0, p.dcd - DT); p.stun = Math.max(0, p.stun - DT); p.scd = Math.max(0, p.scd - DT); if (p.sayT > 0) { p.sayT -= DT; if (p.sayT <= 0) p.say = null; }
       if (p.ia === undefined) { p.ia = q.a | 0; p.ib = q.b | 0; p.id = q.d | 0; }
-      if (p.jp > 0) { p.jp = Math.max(0, p.jp - DT); p.x += p.vx * DT; p.y += p.vy * DT; p.tgt = -1; p.work = -1; if (p.jp <= 0) { p.x = cx(p.jt); p.y = cy(p.jt); p.vx *= .3; p.vy *= .3; ev(S, 'land', p.x, p.y, p.i); } if ((q.a | 0) > p.ia) { p.ia = q.a | 0; p.ba = .16; } p.ib = q.b | 0; p.id = q.d | 0; continue; }
+      if (p.jp > 0) { p.jp = Math.max(0, p.jp - DT); p.x += p.vx * DT; p.y += p.vy * DT; p.tgt = -1; p.work = -1;
+        // xiếc: bưng món nhún qua đầu bóng, mỗi đĩa ăn thêm một lần
+        if (p.h && p.h.k === 'd' && p.h.p.length && !p.h.xi) for (const car of M.cars) if (car.kind === 'ball') { const cs = carState(car, t), a = cs.on && DM.carPoint(car, cs.s); if (a && Math.hypot(a.x - p.x, a.y - p.y) < 1.5) { p.h.xi = 1; S.score += 10; ev(S, 'stunt', p.x, p.y, 10, p.i); break; } }
+        if (p.jp <= 0) { p.x = cx(p.jt); p.y = cy(p.jt); p.vx *= .3; p.vy *= .3; ev(S, 'land', p.x, p.y, p.i); } if ((q.a | 0) > p.ia) { p.ia = q.a | 0; p.ba = .16; } p.ib = q.b | 0; p.id = q.d | 0; continue; }
       const ox = p.x, oy = p.y, oc = cellAt(p.x, p.y); if ((q.d | 0) > p.id) { p.id = q.d | 0; if (p.dcd <= 0 && p.stun <= 0) { p.d = .17; p.dcd = .75; if (Math.hypot(q.x, q.y) > .15) { const l = Math.hypot(q.x, q.y); p.fx = q.x / l; p.fy = q.y / l; } ev(S, 'dash', p.x, p.y, p.i); } }
       move(G, p, q.x || 0, q.y || 0); p.st.dist += Math.hypot(p.x - ox, p.y - oy); const nc = cellAt(p.x, p.y);
       if (M.crumble && nc !== oc && M.crAt[oc] && !(S.cr[oc] < 0)) { S.cr[oc] = (S.cr[oc] === undefined ? M.crumble.uses : S.cr[oc]) - 1; if (S.cr[oc] <= 0) { S.cr[oc] = -(M.crumble.regrow || 15); ev(S, 'crumble', cx(oc), cy(oc)); } else ev(S, 'crack', cx(oc), cy(oc)); }
@@ -423,9 +430,9 @@
   function customers(G) {
     const S = G.S, M = G.M; S.T.forEach((t, i) => {
       const tb = M.tables[i], X = tb.x + tb.w / 2, Y = tb.y + .5;
-      if (t.st === 'walk') { t.t -= DT; if (t.t <= 0) { t.st = 'order'; ev(S, 'sit', X, Y, i); } }
-      else if (t.st === 'order' || t.st === 'food') { const wet = S.rain && over(G, tb.y * W + tb.x) === 's' ? 2 : 1; const q0 = t.pat / t.pm; t.pat -= DT * wet; if (q0 >= .25 && t.pat / t.pm < .25) ev(S, 'cough', X, Y, i); if (t.pat <= 0) { S.score = Math.max(0, S.score - (t.st === 'order' ? 5 : 10)); S.streak = 0; S.left++; ev(S, 'leave', X, Y, i, t.st === 'order' ? 5 : 10); const dn = t.dn; if (dn > 0) { t.st = 'dirty'; } else t.st = 'empty'; t.o = []; t.g = []; } }
-      else if (t.st === 'eat') { t.t -= DT; if (t.t <= 0) { t.st = M.map.dirty ? 'dirty' : 'empty'; ev(S, 'bye', X, Y, i); t.o = []; t.g = []; } }
+      if (t.st === 'walk') { t.t -= DT; if (t.t <= 0) { if (tb.ship) { let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost; }); t.pm = t.pat = (36 + .95 * cost) * patK(G, t); t.st = 'food'; ev(S, 'ship', X, Y, i); } else { t.st = 'order'; ev(S, 'sit', X, Y, i); } } }
+      else if (t.st === 'order' || t.st === 'food') { const wet = S.rain && (tb.ship || over(G, tb.y * W + tb.x) === 's') ? 2 : lit(G, i) ? .15 : 1; const q0 = t.pat / t.pm; t.pat -= DT * wet; if (q0 >= .25 && t.pat / t.pm < .25) ev(S, 'cough', X, Y, i); if (t.pat <= 0) { S.score = Math.max(0, S.score - (t.st === 'order' ? 5 : 10)); S.streak = 0; S.left++; ev(S, 'leave', X, Y, i, t.st === 'order' ? 5 : 10); const dn = t.dn; if (dn > 0) { t.st = 'dirty'; } else t.st = 'empty'; t.o = []; t.g = []; } }
+      else if (t.st === 'eat') { t.t -= DT; if (t.t <= 0) { t.st = M.map.dirty && !tb.ship ? 'dirty' : 'empty'; ev(S, 'bye', X, Y, i); t.o = []; t.g = []; } }
     });
   }
   function phaseStep(G, t) {
@@ -438,11 +445,11 @@
 
   // ---------- Giải Xàm ----------
   const AWARDS = [
-    ['burn', 'Vua Đốt Bếp', 'làm cháy {v} món', 1], ['fall', 'Rái Cá Hẻm', 'rơi xuống nước {v} lần', 1], ['hit', 'Nam Châm Hút Xe', 'bị tông {v} lần', 1], ['fire', 'Lính Cứu Hoả', 'dập {v} đám cháy', 1],
-    ['scare', 'Khắc Tinh Kẻ Trộm', 'đuổi trộm {v} lần', 1], ['cat', 'Găng Tay Vàng', 'chụp {v} món bay', 2], ['thr', 'Tay Ném Tầm Xa', 'ném {v} món', 3], ['shout', 'Cái Loa Phường', 'la làng {v} lần', 4], ['trash', 'Bạn Thân Thùng Rác', 'đổ bỏ {v} thứ', 2],
+    ['burn', 'Vua Đốt Bếp', 'làm cháy {v} món', 3], ['fall', 'Rái Cá Hẻm', 'rơi xuống nước {v} lần', 3], ['hit', 'Nam Châm Hút Xe', 'bị tông {v} lần', 3], ['fire', 'Lính Cứu Hoả', 'dập {v} đám cháy', 1],
+    ['scare', 'Khắc Tinh Kẻ Trộm', 'đuổi trộm {v} lần', 1], ['cat', 'Găng Tay Vàng', 'chụp {v} món bay', 2], ['thr', 'Tay Ném Tầm Xa', 'ném {v} món', 3], ['shout', 'Cái Loa Phường', 'la làng {v} lần', 4], ['trash', 'Bạn Thân Thùng Rác', 'đổ bỏ {v} thứ', 4],
     ['wash', 'Người Hùng Rửa Chén', 'rửa {v} cái đĩa', 3], ['serve', 'Đôi Chân Bưng Bê', 'bưng {v} món', 3], ['order', 'Sổ Ghi Nhớ Sống', 'ghi {v} bàn', 3], ['cut', 'Thớt Thần', 'cắt {v} lần', 3], ['cook', 'Bếp Trưởng Đứng Lò', 'nấu {v} mẻ', 3], ['dist', 'Vòng Quanh Trái Đất', 'chạy {v} ô', 1], ['take', 'Tay Nhanh Hơn Não', 'bốc {v} nguyên liệu', 1]
   ];
-  function awards(S) { const used = {}, out = []; const cand = []; for (const p of S.P) for (const a of AWARDS) { const v = p.st[a[0]]; if (v < a[3]) continue; const tot = S.P.reduce((q, r) => q + r.st[a[0]], 0) || 1; const lead = S.P.every(r => r.st[a[0]] <= v); cand.push({ p: p.i, a, v: Math.round(v), sc: (lead ? 2 : 0) + v / tot + (a[3] <= 2 && a[0] !== 'dist' && a[0] !== 'take' ? .5 : 0) - (a[0] === 'dist' || a[0] === 'take' ? 1 : 0) }); } cand.sort((x, y) => y.sc - x.sc); const got = {}; for (const c of cand) { if (got[c.p] || used[c.a[0]]) continue; got[c.p] = 1; used[c.a[0]] = 1; out[c.p] = { title: c.a[1], text: c.a[2].replace('{v}', c.v) }; } S.P.forEach(p => { if (!out[p.i]) out[p.i] = { title: 'Linh Hồn Của Quán', text: 'có mặt là vui rồi' }; }); return out; }
+  function awards(S, m) { const K = (m && m.mech || []).filter(k => k.type === 'car').map(k => k.kind), HT = K.length && K.every(k => k === 'ball') ? 'Nam Châm Hút Bóng' : K.length && K.every(k => k === 'lion') ? 'Fan Cứng Múa Lân' : '';  const used = {}, out = []; const cand = []; for (const p of S.P) for (const a of AWARDS) { const v = p.st[a[0]]; if (v < a[3]) continue; const tot = S.P.reduce((q, r) => q + r.st[a[0]], 0) || 1; const lead = S.P.every(r => r.st[a[0]] <= v); cand.push({ p: p.i, a, v: Math.round(v), sc: (lead ? 2 : 0) + v / tot + (a[0] === 'burn' || a[0] === 'fall' || a[0] === 'hit' || a[0] === 'trash' ? v > 4 ? .3 : -.4 : a[3] <= 2 && a[0] !== 'dist' && a[0] !== 'take' ? .5 : 0) - (a[0] === 'dist' || a[0] === 'take' ? 1 : 0) }); } cand.sort((x, y) => y.sc - x.sc); const got = {}; for (const c of cand) { if (got[c.p] || used[c.a[0]]) continue; got[c.p] = 1; used[c.a[0]] = 1; out[c.p] = { title: c.a[0] === 'hit' && HT || c.a[1], text: c.a[2].replace('{v}', c.v) }; } S.P.forEach(p => { if (!out[p.i]) out[p.i] = { title: 'Linh Hồn Của Quán', text: 'có mặt là vui rồi' }; }); return out; }
 
   /* Ca đêm: cùng map lật gương trái-phải, khách nóng tính hơn, bếp cháy nhanh hơn. id = id gốc + 'n' */
   const NIGHT = {}, FL = { '<': '>', '>': '<', '{': '}', '}': '{' }, fr = r => r.padEnd(W, ' ').slice(0, W).split('').reverse().map(c => FL[c] || c).join(''), fx = x => W - 1 - x, fc = L => L && L.map(q => [fx(q[0]), ...q.slice(1)]);
@@ -473,6 +480,6 @@
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
-  Object.assign(DM, { aimEnd, gateWin, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { aimEnd, gateWin, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -28,7 +28,7 @@
           'T..............T',
           '#XX=###EE###=XX#'],
         mech: [{ type: 'jump', pads: [[5, 5, 6, 3], [10, 3, 12, 3]] }] },
-      { id: '9-3', name: 'Bóng Quanh Sân Khấu', q: 'Bóng lăn vòng quanh nồi. Nhún qua đầu bóng hay canh kẽ mà băng?', menu: ['bunrieu', 'khoai'], time: 200, party: 2, dirty: true, diff: .78,
+      { id: '9-3', name: 'Bóng Quanh Sân Khấu', q: 'Bưng món nhún qua đầu bóng được boa thêm. Chờ bóng tới hay đi liền?', menu: ['bunrieu', 'khoai'], time: 200, party: 2, dirty: true, diff: .78,
         rows: [
           '################',
           '#wtc=CC==CC=zu=#',

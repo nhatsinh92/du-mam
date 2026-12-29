@@ -67,8 +67,8 @@
           'Ekk.k#....#k.kkE',
           '#....#....#....#',
           '######XDUr######'],
-        mech: [{ type: 'phase', warn: 3, seq: [{ t: 25 },
-          { t: 25, rows: [
+        mech: [{ type: 'phase', warn: 3, seq: [{ t: 25, name: 'Rễ mọc bên trên' },
+          { t: 25, name: 'Rễ mọc bên dưới', rows: [
           '################',
           '#gHH=#pCCo#NNPP#',
           '=....#....#....v',
@@ -79,7 +79,7 @@
           'Ekk.k#....#k.kkE',
           '#....#....#....#',
           '######XDUr######'] },
-          { t: 25, rows: [
+          { t: 25, name: 'Rễ bò lệch', rows: [
           '################',
           '#gHH=#pCCo#NNPP#',
           '=....#....#....v',

@@ -6,7 +6,7 @@
   const DM = root.DM || (typeof require !== 'undefined' ? require('./bot.js') : {}); const W = 16, NC = 8; /* số nhân vật, khớp DM.CHEFS */
   // ---------- nén ----------
   const IDS = []; const add = i => { if (i && IDS.indexOf(i) < 0) IDS.push(i); }; Object.keys(DM.CRATES).forEach(k => add(DM.CRATES[k])); Object.keys(DM.NAMES).forEach(add); Object.keys(DM.TRANS).forEach(k => { add(k.split('|')[0]); add(DM.TRANS[k].out); }); add('burnt'); IDS.sort(); const IX = {}; IDS.forEach((s, i) => IX[s] = i);
-  const RID = Object.keys(DM.RECIPES), TST = ['empty', 'walk', 'order', 'food', 'eat', 'dirty'], TTY = ['', 'vip', 'slow', 'group'];
+  const RID = Object.keys(DM.RECIPES), TST = ['empty', 'walk', 'order', 'food', 'eat', 'dirty'], TTY = ['', 'vip', 'slow', 'group', 'ship'];
   const r2 = v => Math.round(v * 100) / 100, r1 = v => Math.round(v * 10) / 10;
   const eI = it => !it ? 0 : it.k === 'n' ? (it.n ? [IX[it.id], it.by | 0, it.n] : [IX[it.id], it.by | 0]) : it.k === 'd' ? [-1, it.by | 0].concat(it.p.map(q => IX[q])) : [-2, it.n];
   const dI = a => { if (!a) return null; if (a[0] === -1) return { k: 'd', by: a[1], p: a.slice(2).map(i => IDS[i]) }; if (a[0] === -2) return { k: 'b', n: a[1] }; const o = { k: 'n', id: IDS[a[0]], by: a[1] }; if (a[2]) o.n = a[2]; return o; };
@@ -81,8 +81,8 @@
   // ---------- phiên chơi ----------
   const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, n || 12);
   function Sess(link, o) { this.link = link; this.cid = o.cid; this.locals = o.locals; this.o = o.create ? 0 : Date.now(); this.epoch = o.create ? 1 : 0; this.isHost = !!o.create; this.room = { st: 'lobby', map: o.map || '1-1', bots: 0, seats: [], gid: 0, seed: 1 }; this.G = null; this.inp = {}; this.hist = []; this.ct = 0; this.lastHost = Date.now(); this.err = ''; this.on = {}; this.snapN = 0; this.rate = o.rate || 2; link.onchange = () => this.sync(); link.onstate = (ok, m) => { this.err = ok ? '' : (m || 'mất kết nối'); this.on.state && this.on.state(); }; if (this.isHost) this.seat(); this.push(); }
-  Sess.prototype.plist = function () { return this.link.peers().filter(x => x.p && x.p.c).map(x => ({ id: x.id, me: x.me, c: clean(x.p.c, 12), o: +x.p.o || 0, h: +x.p.h || 0, l: (Array.isArray(x.p.l) ? x.p.l : []).slice(0, 4).map(a => [clean(a && a[0]) || 'Bếp', Math.abs(a && a[1] | 0) % NC]), p: x.p })).sort((a, b) => a.o - b.o || (a.c < b.c ? -1 : 1)); };
-  Sess.prototype.push = function (snap) { const o = { c: this.cid, o: this.o, l: this.locals.map(l => [l.name, l.ch]) }; if (this.isHost) { o.h = this.epoch; o.r = this.room; if (this.G && this.room.st !== 'lobby') { o.k = this.acks(); o.s = snap || enc(this.G, this.G.S.over); } } else if (this.myInp) { o.i = this.myInp; o.st = this.room.gid; o.ct = this.ct; } this.link.set(o); };
+  Sess.prototype.plist = function () { return this.link.peers().filter(x => x.p && x.p.c).map(x => ({ id: x.id, me: x.me, c: clean(x.p.c, 12), o: +x.p.o || 0, h: +x.p.h || 0, rd: x.p.rd, l: (Array.isArray(x.p.l) ? x.p.l : []).slice(0, 4).map(a => [clean(a && a[0]) || 'Bếp', Math.abs(a && a[1] | 0) % NC]), p: x.p })).sort((a, b) => a.o - b.o || (a.c < b.c ? -1 : 1)); };
+  Sess.prototype.push = function (snap) { const o = { c: this.cid, o: this.o, l: this.locals.map(l => [l.name, l.ch]) }; if (!this.isHost && this.rd !== undefined) o.rd = this.rd; if (this.isHost) { o.h = this.epoch; o.r = this.room; if (this.G && this.room.st !== 'lobby') { o.k = this.acks(); o.s = snap || enc(this.G, this.G.S.over); } } else if (this.myInp) { o.i = this.myInp; o.st = this.room.gid; o.ct = this.ct; } this.link.set(o); };
   Sess.prototype.acks = function () { const k = {}; for (const c in this.inp) k[c] = this.inp[c].ct + this.inp[c].age; return k; };
   /* chủ phòng: xếp ghế theo thứ tự vào, giữ ghế cũ khi đang chơi */
   Sess.prototype.seat = function () {

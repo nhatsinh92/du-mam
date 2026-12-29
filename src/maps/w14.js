@@ -40,7 +40,7 @@
           'r......~~.k..k.#',
           '#DDUU=T~~=#UU#T#'],
         over: ['', '       }}', '       {{', '', '', '', '      >>>', '', '', ''] },
-      { id: '14-4', name: 'Đêm Rằm Tắt Điện', q: 'Cả phố tắt đèn, chỉ còn hoa đăng trôi. Nhớ được bàn nào đang chờ không?', menu: ['buncha', 'sinhtodua'], time: 200, party: 2, dirty: true, diff: .7,
+      { id: '14-4', name: 'Đêm Rằm Tắt Điện', q: 'Hoa đăng soi tới bàn nào, bưng ra lúc đó ăn thêm. Bưng ngay, hay chờ đèn?', menu: ['buncha', 'sinhtodua'], time: 200, party: 2, dirty: true, diff: .7, glow: 1,
         mech: [{ type: 'dark', r: 2.3, lamps: [[3, 1, 1.8], [12, 1, 1.8], [8, 5.5, 2, 5, 16], [8, 7.5, 1.9, -5, 21]] }],
         rows: [
           '################',

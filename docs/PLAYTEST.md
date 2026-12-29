@@ -63,3 +63,18 @@ Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tì
 - Người chơi thử (agent, điện thoại nằm ngang) nói nhiều cơ chế chỉ để ngắm. Đã sửa: giờ vàng ăn gấp đôi và khách hay gọi món vàng; cát và nước lội chậm hẳn (`slow`), lối khô vẽ thành ván gỗ; sàn sắp ngập nháy xanh; cầu 14-3 dời lên cao nên thuyền có ích; jeep 13-2 lúc xuôi lúc ngược.
 - Giao diện: nút tạm dừng không che phiếu nữa, câu mở màn chỉ hiện 3 giây rồi nhường chỗ, thớt và máy xay 14-6 không nằm dưới mái cửa.
 - Chưa làm: đèn trôi ở 14-4 vẫn thiên về không khí; thuyền ở 14-3 ngang điểm với đi cầu khi chơi với bot, lời hơn khi có người đứng đón (chưa đo với người thật).
+
+## 30/12/2026, vòng: thế giới 15 và chơi thử hai người ở thế giới 5 đến 9
+
+Một agent chơi 11 map qua phòng hai máy (iPhone 13 dọc, Pixel 7 ngang, iPhone SE ngang), chỉ 5-5 trọn ván. Đã sửa:
+- Nút GỌI/NÉM nằm giữa ô bếp ở góc (7-2 che bồn rửa duy nhất). Nay nút tự dò chỗ ít đè nhất dọc mép màn.
+- Vòng "đang cầm gì" bị phiếu món che: chuyển sang bên phải.
+- Màn kết quả nói lý do hụt sao từ số liệu ván; danh hiệu trêu chỉ dùng khi từ 3 lần; nút gọn một hàng.
+- Khách mời có nút "Chơi tiếp nhé!" báo chủ phòng, "Rời phòng" phải bấm hai lần.
+- Thẻ công thức 3 đến 4 món vừa bề ngang máy nhỏ.
+- 5-2 tối thật (93%), GỌI thì soi rộng. 7-5 tường lẻ thành gốc đa, pha có tên. 8-6 có mặt đường, sông chỉ còn một cầu. 8-3 rải xác pháo theo lối lân đi. 9-3 bưng món nhún qua đầu bóng được +10.
+- Bot rảnh thì về chỗ, hết túm tụm.
+
+Thế giới 15 "Sài Gòn Không Ngủ": đơn giao (`ship`), dòng xe, mưa, thang cuốn, đếm ngược giao thừa.
+
+Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3; chưa thử trên điện thoại thật.

@@ -1,0 +1,92 @@
+/* Thế giới 15: Sài Gòn Không Ngủ — đơn giao hàng, dòng xe giờ tan tầm, chung cư cũ, mưa bất chợt, thang cuốn, đếm ngược giao thừa */
+(function (root) {
+  const DM = root.DM = root.DM || {};
+  // một đợt xe máy nối đuôi: n xe, cách nhau gap giây
+  const jam = (y, dir, n, gap, period, offset, speed) => Array.from({ length: n }, (_, i) => ({ type: 'car', kind: i % 4 === 2 ? 'cyclo' : 'bike', path: dir > 0 ? [[-2, y], [17, y]] : [[17, y], [-2, y]], period, offset: +(offset + i * gap).toFixed(2), speed, len: 1.2, w: .85 }));
+  (DM.WORLDS = DM.WORLDS || []).push({
+    id: 'saigon', name: 'Sài Gòn Không Ngủ', theme: 'saigon', blurb: 'Quán đèn sáng thâu đêm: khách ngồi, đơn giao nổ liên hồi, xe chạy trước cửa.', maps: [
+      { id: '15-1', name: 'Đơn Giao Tới Rồi', q: 'Đơn giao trả đậm nhưng phải đủ gói. Gom đơn trước, hay lo khách ngồi?', menu: ['bmthit', 'trada'], time: 185, party: 2, dirty: true, diff: .68, ship: 34,
+        rows: [
+          '################',
+          '#amlCC=GGG=PPjr#',
+          'D..@..@..@..@..D',
+          'T..............E',
+          '#....====.....k#',
+          '#..............#',
+          'E.k..kk...k....#',
+          '#.............k#',
+          '#...kk..k......E',
+          '##UU=#==#==UU=##'],
+        over: ['', '', '', '', '              $', '', '', '              $', '', ''] },
+      { id: '15-2', name: 'Giờ Tan Tầm', q: 'Đèn xanh là xe tràn qua cả phố. Luồn lách, ném qua, hay chờ đèn đỏ?', menu: ['comga', 'caphe'], time: 195, party: 2, dirty: true, diff: .7, ship: 38,
+        mech: [...jam(4, 1, 6, .85, 21, 7, 5.5), ...jam(5, -1, 6, .85, 21, 7.4, 5.5)],
+        rows: [
+          '################',
+          '#gpCC=NNN=PP=qs#',
+          'D..@..@..@..@..X',
+          'T..............X',
+          '................',
+          '................',
+          '#..............#',
+          'E.k..kk..kk..k.E',
+          '#..............#',
+          '#T=UU#k##k#UU=D#'],
+        over: ['', '', '', '', '!!!!!!!!!!!!!!!!', '!!!!!!!!!!!!!!!!', '', '  $          $', '', ''] },
+      { id: '15-3', name: 'Chung Cư Cũ', q: 'Bếp lầu trên, khách lầu dưới. Thả giỏ xuống, hay tự chạy cầu thang?', menu: ['bmthit', 'sinhtoxoai'], time: 200, party: 2, dirty: true, diff: .7, ship: 40,
+        rows: [
+          '################',
+          '#amlCC=GGG=xsCX#',
+          'D..@..@..@..@..X',
+          'U..............U',
+          '#..==.====.==..#',
+          '################',
+          'E..==......==..E',
+          '#k............k#',
+          '#...kk.kk.kk...#',
+          '#TUU==U##U==UUD#'],
+        over: ['', '', '', '', ' 1 2        3 4', '', ' 1 2        3 4', ' $            $', '', ''] },
+      { id: '15-4', name: 'Mưa Bất Chợt', q: 'Mưa xuống thì khách ngoài hiên và người giao đều hối. Lo ai trước?', menu: ['bunrieu', 'cheda'], time: 205, party: 2, dirty: true, diff: .7, ship: 40, pat: 1.08,
+        mech: [{ type: 'rain', period: 40, dur: 14 }],
+        rows: [
+          '################',
+          '#uwtcCPPPPP=vrs#',
+          'D..@..@..@..@..X',
+          'T..............X',
+          '=....CC==CC....=',
+          '#..............#',
+          'E.k..kk..kk..k.E',
+          '#..............#',
+          '#...k..kk..k...#',
+          '#DUU==#==#==UUT#'],
+        over: ['', '', '', '', '', ' ssssssssssssss', ' s$ssssssssss$s', ' ssssssssssssss', ' ssssssssssssss', ''] },
+      { id: '15-5', name: 'Thang Cuốn', q: 'Hai băng thang cuốn chạy ngược nhau. Đi xuôi dòng, món nào vàng thì chạy trước?', menu: ['banhbao', 'xoiga', 'sinhtodua'], time: 210, party: 2, dirty: true, diff: .72, hot: 30, ship: 42,
+        rows: [
+          '################',
+          '#opgCCHHHNN=dXX#',
+          'D..@..@..@..@..D',
+          'T..............C',
+          '#..............#',
+          '#..............#',
+          '#..............#',
+          'E.k..kk..kk..k.E',
+          '#..............#',
+          '#T=UU#k##k#UU=T#'],
+        over: ['', '', '', '', ' >>>>>>>>>>>>>>', ' <<<<<<<<<<<<<<', '', '  $          $', '', ''] },
+      { id: '15-6', name: 'Đếm Ngược Giao Thừa', q: 'Cả phố đổ ra xem pháo hoa. Khách ngồi, đơn giao, dòng xe: ai lo cửa nào?', menu: ['comtam', 'goicuon', 'trasua'], time: 225, party: 3, dirty: true, diff: .74, pat: 1.3, ship: 46, countdown: 1,
+        waveName: 'ĐOÀN XEM PHÁO HOA!', waveTag: 'Đoàn tới', waves: [{ t: 4, n: 3 }, { t: 56, n: 4 }, { t: 112, n: 5 }, { t: 168, n: 5 }],
+        mech: [...jam(5, 1, 5, .9, 26, 16, 5.5)],
+        rows: [
+          '################',
+          '#gmeCC=GGG=jsyC#',
+          'P..@..@..@..@..P',
+          'P..............P',
+          'D...itlC=NN=...D',
+          '................',
+          '#..............#',
+          'E.k..kk..kk..k.E',
+          '#..............#',
+          '#T=UU#k##k#UU=T#'],
+        over: ['', '', '', '', '', '!!!!!!!!!!!!!!!!', '', '  $          $', '', ''] }
+    ]
+  });
+})(typeof window !== 'undefined' ? window : globalThis);

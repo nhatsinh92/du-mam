@@ -22,6 +22,7 @@ Tương tác được với ô kề 4 hướng. Góc phòng không với tới �
 - `{type:'dark', r:2.6, lamps:[[x,y,r],...], period:25, dur:8}` tối (bỏ period = tối suốt). · `{type:'crumble', cells:[[x,y]..], uses:3, regrow:18}` cầu sập sau n lượt (cells phải là '.', giữ ≥1 lối khác hoặc nhiều cầu).
 - `{type:'feed', cell:[x,y], items:['herb','tomato'], period:2.5}` nhả nguyên liệu lên quầy/băng chuyền tại ô đó (tên trong src/data.js CRATES). · `{type:'shift', period:20}` đổi cặp 4 cổng dịch chuyển. · `{type:'fire'}` lửa lan sang bếp kề.
 - Trường map `hot: 30`: giờ vàng, cứ 30 giây đổi một món được chuộng, bưng đúng món đó ăn gấp đôi. `slow: .3` là hệ số tốc độ trên ô `,`. Hợp nhất với thực đơn 3 món. · Đèn trôi: phần tử của `lamps` viết `[x, y, r, dx, chu_kỳ]` thì đèn trôi ngang ±dx ô. · Theme `hoian`: ô `,` vẽ thành nước ngập, băng chuyền trên quầy vẽ thành thuyền.
+- Đơn giao: map có `ship: 34` (giây giữa hai đơn) và bàn `k` một ô mang ký hiệu `$` ở lớp over thành quầy giao. Đơn tự vào phiếu (khỏi ghi), 2 đến 3 món, giao đủ gói thưởng 40%, không để lại đĩa dơ. · `glow: 1` với `dark` có đèn trôi: đèn soi trúng bàn thì khách không sốt ruột, bưng lúc đó ăn thêm 60%. · `countdown: 1`: đếm ngược và pháo hoa cuối ván. · Theme `saigon`.
 ## Món (id trong menu)
 dua goi bmtrung bmthit bokho bone_ comtam comga phobo phodb buncha bunrieu goicuon lau cahap cakhoai khoai banhbao xoiga xoidau trungthu sinhtodua sinhtoxoai trada trasua caphe cheda — công thức trong src/data.js.
 ## Luật thiết kế
