@@ -1,7 +1,7 @@
 /* Ứng dụng: màn hình, luồng chơi, lưu tiến độ. */
 (function (root) {
   'use strict';
-  const DM = root.DM, I = DM.input, Au = DM.audio, $ = s => document.querySelector(s), ui = $('#ui'), cv = $('#cv'), R = new DM.Renderer(cv), DPR = () => Math.min(cap, root.devicePixelRatio || 1); let cap = 2, slow = 0;
+  const DM = root.DM, I = DM.input, Au = DM.audio, $ = s => document.querySelector(s), ui = $('#ui'), cv = $('#cv'), R = new DM.Renderer(cv), DPR = () => Math.min(cap, root.devicePixelRatio || 1); let cap = 2;
   // ---------- lưu ----------
   const SK = 'dumam1'; let sv = {}; try { sv = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { }
   sv = Object.assign({ name: '', ch: 0, name2: '', ch2: 1, bots: 1, stars: {}, best: {}, last: '1-1', seen: {}, cid: Math.random().toString(36).slice(2, 10) }, sv); sv.opt = Object.assign({ sfx: .8, mus: .5, tips: 1, shake: 1, all: 0, rot: 1, sk: 'thuong' }, sv.opt); sv.two = 0; const save = () => { try { localStorage.setItem(SK, JSON.stringify(sv)); } catch (e) { } }; Au.vol({ sfx: sv.opt.sfx, mus: sv.opt.mus });
@@ -155,7 +155,7 @@
   function guide(G) {
     if (!guideEl) return; const S = G.S, me = A.sess.mine()[0]; let t = ''; const M = G.M.map, n0 = sv.stars[M.id] || 0; coachG = null;
     // dạy từng bước: map 1-1 tới khi được 2 sao; map khác của người mới thì vài đĩa đầu
-    if (sv.opt.tips && !briefEl && !resEl && S.pre <= 0 && !S.over && me !== undefined && A.sess.mine().length === 1 && (M.id === '1-1' ? n0 < 2 : !M.base && !M.night && !n0 && starsAll() < 16 && !(M.mech || []).some(q => q.type === 'gate' || q.type === 'power') && S.P[me].st.serve < (M.id[0] === '1' && M.id[1] === '-' ? 3 : 1))) {
+    if (sv.opt.tips && !briefEl && !resEl && S.pre <= 0 && !S.over && me !== undefined && A.sess.mine().length === 1 && (M.id === '1-1' ? n0 < 2 : !M.base && !M.night && !n0 && starsAll() < 16 && S.P[me].st.serve < (M.id[0] === '1' && M.id[1] === '-' ? 3 : 1))) {
       const m = cm.G === G ? cm : (cm = { G, at: 0 }); m.kb = I.src !== 'tap'; const p = S.P[me], sg = [p.h && [p.h.k, p.h.id, p.h.p], p.work].join(); if (--m.at <= 0 || m.sg !== sg) { m.at = 10; m.sg = sg; m.v = DM.coach(G, me, m); } coachG = m.v; t = coachG ? coachG.t : '';
       if (aimOn) t = 'Chạm vào chỗ muốn ném tới. Đổi ý thì bấm THÔI NÉM'; else if (tap && tap.q.length > 1) t = '';
     }
@@ -175,7 +175,12 @@
   // ---------- vòng lặp ----------
   let last = performance.now(), acc = 0, cnt3 = 0; const DT = 1 / 30;
   function tickAll() { I.poll(); const s = A.sess; if (!s) return; const inp = I.enabled && !A.pause ? I.read().map((q, n) => n ? q : tapIn(q)) : I.ctl.map(() => null).map((_, n) => { const q = I.read()[n], C = DM.Tap.count; return { x: 0, y: 0, a: q.a + C.a, b: q.b + C.b, d: q.d + C.d }; }); if (s.G && s.isHost && s.G.S.pre > 3.5) s.G.S.pre = 99; s.tick(inp); }
-  function frame(now) { requestAnimationFrame(frame); let dt = Math.min(.1, (now - last) / 1000); last = now; acc += dt; let n = 0; slow = slow * .985 + dt * .015; if (slow > .03 && cap > 1 && A.scr === 'play' && !document.hidden) { cap = cap > 1.5 ? 1.5 : 1; slow = 0; resize(); } while (acc >= DT && n < 4) { acc -= DT; n++; tickAll(); if (A.att && A.scr === 'home') { const G = A.att.G; DM.step(G, G.S.P.map((p, i) => A.att.br.input(i, 'gioi'))); if (G.S.over) { attract(); break; } } } if (n === 4) acc = 0; draw(dt); }
+  // máy đuối: vẽ thưa hơn trước, rồi mới hạ độ nét. Hạ mà không nhanh hơn (vd. iPhone tiết kiệm pin luôn 30 hình/giây) thì trả lại nét cũ và thôi
+  let e0 = 0, eN = 0, lv = 0, base = 0;
+  function ease(now) { if (now - last > 400) { e0 = 0; return; } if (!e0) { e0 = now; eN = 0; return; } eN++; if (now - e0 < 2000 || eN < 12) return; const ms = (now - e0) / eN; e0 = 0;
+    if (lv === 0 && ms > 21) { lv = 1; R.lite = 1; } else if (lv === 1 && ms > 23) { lv = 2; base = ms; cap = 1.4; resize(); } else if (lv === 2 && ms > 25) { lv = 3; cap = 1; resize(); }
+    else if (lv === 3) { lv = 4; if (ms > 31 && ms < 36 && base < 37) { cap = 2; resize(); } } }
+  function frame(now) { requestAnimationFrame(frame); if (A.scr === 'play' && !document.hidden) ease(now); let dt = Math.min(.1, (now - last) / 1000); last = now; acc += dt; let n = 0;  while (acc >= DT && n < 4) { acc -= DT; n++; tickAll(); if (A.att && A.scr === 'home') { const G = A.att.G; DM.step(G, G.S.P.map((p, i) => A.att.br.input(i, 'gioi'))); if (G.S.over) { attract(); break; } } } if (n === 4) acc = 0; draw(dt); }
   function draw(dt) {
     if (A.scr === 'play' && A.sess.G) { const G = A.sess.G, S = G.S; const mine = A.sess.mine(); const hints = {}; if (sv.opt.tips) mine.forEach((i, n) => { const L = I.label(n); hints[i] = { a: L.a, b: L.b }; }); R.draw(G, { me: mine, dt, theme: A.theme, hints, tap: tapView(G), lull: A.sess.lull && S.pre <= 0 && !S.over && A.sess.lull(G), hold: I.touch, tips: sv.opt.tips, noShake: !sv.opt.shake, pre: S.pre }); R.events(G, mine.length === 1 ? mine[0] : -1, snd); if (S.pre <= 3.5 && briefEl) { briefEl.remove(); briefEl = null; cnt3 = 9; const f = document.activeElement; f && f.blur && f.blur(); } if (S.pre > 0 && S.pre <= 3.2) { const k = Math.ceil(S.pre); if (k !== cnt3) { cnt3 = k; Au.play('count'); } R.count(S.pre); } guide(G); if (!went && S.time < 40 && S.time > 0 && !S.pre) { went = 1; Au.music(DM.worldOf(G.M.id).id, true); } if (S.over && !resEl && !A.ended) { A.ended = 1; if (pzEl) resume(); setTimeout(() => { if (A.sess.G === G && A.scr === 'play') results(G); }, 1500); } }
     else if (A.att && A.scr === 'home') { R.draw(A.att.G, { me: [], dt, theme: A.att.th, noHud: 1, names: false, noShake: 1 }); R.seen = A.att.G.S.evn; }

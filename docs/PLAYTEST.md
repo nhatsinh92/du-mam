@@ -49,3 +49,10 @@ Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tì
 - Lỗi thật của bot: để đĩa chiếm hết thớt rồi cả đội đứng cầm đồ. Bot giờ dọn thớt, và chỉ đổ rác khi không còn quầy trống. So trên 156 cấu hình x 5 ván: tổng điểm 730.745 lên 735.281, không còn ván nào dưới nửa mức giữa (trước đó 1-3 bốn người có ván 374, ván thường khoảng 1.090).
 - Kiểm tra: lint 78 map, bấm loạn 156 ván, chạm 78 map, mạng PeerJS, vào phòng lỗi, âm thanh thường và kiểu iPhone đều đạt. Chưa thử trên điện thoại thật.
 - 11-4, 3-2, 3-3 chưa có lời dạy từng bước (map có cổng hoặc điện), nên ở đó tắt lời dạy.
+
+## Vòng tốc độ, lời dạy cho map cổng/điện, ca đêm (30/12)
+- Đầu bếp, khách, phiếu gọi món, đồng hồ, bảng điểm có ảnh đệm riêng (`R.layer` trong `src/render.js`): dáng vẽ lại 14 đến 30 lần/giây, vị trí vẫn theo từng khung. Số nét mỗi khung (fill + stroke): 1-1 từ 349 xuống 128, 5-3 từ 430 xuống 126, 12-6 từ 505 xuống 294. Đo bằng `tools/ops.js` (LITE=1 là chế độ máy yếu).
+- Máy đuối thì tự giảm theo bậc: vẽ thưa, độ nét 1,4, độ nét 1. Máy bị khoá 30 hình/giây (tiết kiệm pin) thì trả lại nét cao vì hạ cũng không nhanh hơn.
+- Giả lập CPU chậm 3 và 6 lần, cùng độ nét: 54,5 lên 59,3 và 24,7 lên 28,8 hình/giây.
+- Lời dạy từng bước nay chạy cả 78 map, kể cả 3-2, 3-3, 11-4 (chỉ nút mở cửa, cầu dao). Sửa câu "Cắt xong rồi" bị nói nhầm cho cơm.
+- Ca đêm: 234 cấu hình, bot mức thường trung bình 2 sao. Hạ mốc cho 11-5, 6-5, 12-6, 10-3 khi chơi 1 hoặc 2 người.
