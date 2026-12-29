@@ -25,7 +25,8 @@
     const touch = (kk, c) => kk >= 0 && !!R[kk] && adj(c).some(d => R[kk][d]);
     // quầy chuyền: from vùng a -> vùng b qua ô đặt cell
     const hand = []; for (let c = 0; c < n; c++) { const ch = DM.tile(G, c); if (ch !== '=' && ch !== 'C') continue; const outs = follow(G, c); for (let a = 0; a < k; a++) if (touch(a, c)) for (const o of outs) for (let b = 0; b < k; b++) if (b !== a && touch(b, o) ) hand.push([a, b, c]); }
-    this.tp = { walk, nb, comp, R, k, adj, touch, hand, gated }; this.hops = {}; return this.tp;
+    const flow = new Uint8Array(n); for (let c = 0; c < n; c++) flow[c] = walk[c] && DM.DIRS[DM.over(G, c)] ? 1 : 0;
+    this.tp = { flow, walk, nb, comp, R, k, adj, touch, hand, gated }; this.hops = {}; return this.tp;
   };
   function blockStand(G, c) { return G.M.jumpAt[c] !== undefined; }
   function follow(G, c) { const out = [c]; const p = G.M.pairs[c]; if (p !== undefined) return [p]; let u = c, g = 0; while (g++ < 40) { const b = DM.DIRS[DM.over(G, u)]; if (!b || DM.tile(G, u) !== '=') break; const v = u + b[0] + b[1] * W; if (!DM.isSlot(DM.tile(G, v)) || out.indexOf(v) >= 0) break; if (DM.tile(G, v) !== '=') break; out.push(v); u = v; } return out.length > 1 ? out.slice(1) : out; }
@@ -33,7 +34,7 @@
   Brain.prototype.hop = function (a, cell) { const T = this.topo(), key = a + ':' + cell; if (this.hops[key]) return this.hops[key]; let res = null; const from = {}, q = [a]; from[a] = null; while (q.length) { const u = q.shift(); if (T.touch(u, cell)) { let n = 0, v = u, first = null; while (from[v]) { first = from[v]; v = from[v][0]; n++; } res = { n, via: first ? T.hand.filter(h => h[0] === a && h[1] === first[1]).map(h => h[2]) : null }; break; } for (const h of T.hand) if (h[0] === u && !(h[1] in from)) { from[h[1]] = h; q.push(h[1]); } } return this.hops[key] = res || { n: 99 }; };
 
   Brain.prototype.dist = function (p) { const T = this.topo(), n = W * H, d = new Float32Array(n).fill(1e9), prev = new Int16Array(n).fill(-1), step = new Int16Array(n).fill(-1); let c = DM.cellAt(p.x, p.y); if (c < 0) c = 0; d[c] = 0; const q = [c]; const lk0 = DM.portalLink(this.G, c); if (lk0 >= 0 && p.tp !== c) { d[lk0] = .4; prev[lk0] = c; step[lk0] = c; q.push(lk0); } const j0 = this.G.M.jumpAt[c]; if (j0 !== undefined) { d[j0] = 1; prev[j0] = c; step[j0] = c; q.push(j0); } while (q.length) { let bi = 0; for (let i = 1; i < q.length; i++) if (d[q[i]] < d[q[bi]]) bi = i; const u = q[bi]; q[bi] = q[q.length - 1]; q.pop(); for (const [v, e, w] of T.nb[u]) { const nd = d[u] + w; if (nd < d[e] - 1e-4) { if (d[e] > 1e8) q.push(e); d[e] = nd; prev[e] = u; step[e] = v; } } } return { d, prev, step, c }; };
-  function standFor(T, D, cell) { let b = -1, bd = 1e8; for (const a of T.adj(cell)) if (D.d[a] < bd) { bd = D.d[a]; b = a; } return b < 0 ? null : { c: b, d: bd }; }
+  function standFor(T, D, cell) { let b = -1, bd = 1e8; for (const a of T.adj(cell)) { const e = D.d[a] + (T.flow[a] ? 1.5 : 0); if (e < bd) { bd = e; b = a; } } return b < 0 ? null : { c: b, d: D.d[b] }; }
 
   // ---- hiểu tình hình bếp ----
   function nextStep(id, part) { let c = part; while (MADE[c]) { if (MADE[c].from === id) return MADE[c]; c = MADE[c].from; } return null; }
