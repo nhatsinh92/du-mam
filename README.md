@@ -1,5 +1,5 @@
 # ĐỦ MÂM!
-Game nấu ăn phối hợp cho 1-4 người, cùng thể loại với Ready, Set, Cook!. 8 thế giới, 48 map. Thiếu một món, cả bàn chưa ai đụng đũa.
+Game nấu ăn phối hợp cho 1-4 người, cùng thể loại với Ready, Set, Cook!. 10 thế giới, 60 map ban ngày, mỗi map thêm một ca đêm lật gương khó hơn (mở khi đạt 2 sao). Thiếu một món, cả bàn chưa ai đụng đũa.
 
 ## Chơi
 - **Trên claude.ai:** mở trang artifact. Chơi một mình với bot, hoặc 2 người chung bàn phím, chạy ngay. Chơi online cần mọi người đăng nhập Claude và được chủ trang mời.
@@ -24,5 +24,5 @@ Phòng tối đa 4 người. Bấm "Chơi online", "Tạo phòng mới", gửi m
 Điện thoại: kéo tay trái để đi, ba nút bên phải.
 
 ## Mã nguồn
-`src/sim.js` luật chơi (chạy được cả trong Node) · `src/bot.js` bot · `src/data.js` món · `src/maps/` 48 map · `src/render.js`, `src/art.js` hình vẽ bằng canvas · `src/audio.js` nhạc và tiếng động tổng hợp · `src/net.js` mạng · `src/main.js` giao diện.
+`src/sim.js` luật chơi (chạy được cả trong Node) · `src/bot.js` bot · `src/data.js` món · `src/maps/` 60 map · `src/render.js`, `src/art.js` hình vẽ bằng canvas · `src/audio.js` nhạc và tiếng động tổng hợp · `src/net.js` mạng · `src/main.js` giao diện.
 Kiểm tra: `tools/lint.js` map chơi được không · `tools/fuzz.js 0/1` bấm loạn · `tools/nettest.js` mạng · `tools/tune.js --write` chỉnh mốc sao · `tools/play.js` nhiều agent chơi chung.
