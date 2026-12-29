@@ -106,6 +106,7 @@
     }
     // ---- tay trống ----
     function isReady(q) { return !!q.src && q.src.w === 'slot' && q.src.id === q.part && !q.src.cooking; }
+    for (const m of S.mk) if ((m.st === 1 || m.st === 2) && m.c >= 0) { const s = st(m.c); if (s && s.d < 7) add(m.c, 'a', 8.5, 'mk' + m.c); }
     for (const k in S.slots) { const s = S.slots[k], c = +k; if (s.fire) add(c, 'b', 14, 'fire' + c); else if (s.burnt) add(c, 'b', S.n === 1 ? 7.5 : 6.5, 'fire' + c); }
     for (const [t, i] of urgent) add(tc(i), 'a', 9 + Math.max(0, 14 - t.pat) * .5, 'order' + i);
     const canGet = c => { const L = []; for (let k = 0; k < T.k; k++) if (T.touch(k, c)) L.push(k); return L; };
@@ -175,5 +176,5 @@
   Brain.prototype.steer = function (p, out, x, y, eps) { const dx = x - p.x, dy = y - p.y, l = Math.hypot(dx, dy); if (l < eps) return out; const k = Math.min(1, l * 5 + .25); out.x = dx / l * k; out.y = dy / l * k; return out; };
   Brain.prototype.idle = function (bt, p, out) { if (this.G.M.cars.length && danger(this.G, p.x, p.y, 0, .8)) { const T = this.topo(), D = this.dist(p); let b = -1, bd = 1e8; for (let c = 0; c < W * H; c++) if (D.d[c] < bd && !danger(this.G, DM.cx(c), DM.cy(c), 0, 1.4)) { bd = D.d[c]; b = c; } if (b >= 0 && b !== D.c) { let c = b; while (D.prev[c] >= 0 && D.prev[c] !== D.c) c = D.prev[c]; this.steer(p, out, DM.cx(D.step[c] >= 0 ? D.step[c] : c), DM.cy(D.step[c] >= 0 ? D.step[c] : c), .05); } return out; } const cars = DM.DIRS[DM.over(this.G, DM.cellAt(p.x, p.y))]; if (cars) { out.x = -cars[0] * .5; out.y = -cars[1] * .5; } return out; };
 
-  DM.Brain = Brain; if (typeof module !== 'undefined') module.exports = DM;
+  DM.Brain = Brain; DM.danger = danger; if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

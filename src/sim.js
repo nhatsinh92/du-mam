@@ -43,7 +43,7 @@
     M.cars = M.mech.filter(m => m.type === 'car').map(m => { let L = 0; const seg = []; for (let i = 1; i < m.path.length; i++) { const d = Math.hypot(m.path[i][0] - m.path[i - 1][0], m.path[i][1] - m.path[i - 1][1]); seg.push(d); L += d; } return Object.assign({ offset: 0, speed: 5, len: 1.2, w: 0.9, kind: 'bike' }, m, { seg, L }); });
     M.wind = M.mech.find(m => m.type === 'wind') || null; M.power = M.mech.find(m => m.type === 'power') || null; M.sun = M.mech.find(m => m.type === 'sun') || null;
     M.rain = M.mech.find(m => m.type === 'rain') || null; M.dark = M.mech.find(m => m.type === 'dark') || null; M.crumble = M.mech.find(m => m.type === 'crumble') || null;
-    M.feeds = M.mech.filter(m => m.type === 'feed'); M.shift = M.mech.find(m => m.type === 'shift') || null; M.fire = M.mech.some(m => m.type === 'fire');
+    M.feeds = M.mech.filter(m => m.type === 'feed'); M.shift = M.mech.find(m => m.type === 'shift') || null; M.thief = M.mech.find(m => m.type === 'thief') || null; M.fire = M.mech.some(m => m.type === 'fire');
     M.crAt = {}; if (M.crumble) M.crumble.cells.forEach(([x, y]) => { M.crAt[y * W + x] = 1; });
     const digits = {}; for (let c = 0; c < W * H; c++) { const o = M.phases[0].over[c]; if (o >= '1' && o <= '9') (digits[o] = digits[o] || []).push(c); }
     M.jumpAt = {}; M.mech.filter(m => m.type === 'jump').forEach(m => m.pads.forEach(([a, b, x, y]) => { M.jumpAt[b * W + a] = y * W + x; })); M.hasJump = Object.keys(M.jumpAt).length > 0;
@@ -59,10 +59,10 @@
   function create(map, opt) {
     const M = map.M || compile(map), n = opt.players.length, S = {
       map: map.id, tick: 0, seed: (opt.seed || 1) >>> 0, n, time: map.time || 180, pre: opt.pre === undefined ? 3 : opt.pre, over: 0, score: 0, streak: 0, best: 0,
-      served: 0, full: 0, left: 0, ph: 0, sw: 0, rain: 0, P: [], slots: {}, T: [], floor: [], fly: [], gates: M.gates.map(() => 0), cr: {}, spawnT: 1.2, waveI: 0, ev: [], evn: 0, stash: {}, last: [], fid: 1
+      served: 0, full: 0, left: 0, ph: 0, sw: 0, rain: 0, P: [], slots: {}, T: [], floor: [], fly: [], gates: M.gates.map(() => 0), cr: {}, spawnT: 1.2, waveI: 0, ev: [], evn: 0, stash: {}, last: [], fid: 1, mk: M.thief ? M.thief.from.map(([x, y], i) => ({ st: 0, x: x + .5, y: y + .5, hx: x + .5, hy: y + .5, c: -1, it: null, t: (M.thief.first || 13) + i * (M.thief.every || 20) / M.thief.from.length })) : []
     };
     const G = { M, S };
-    opt.players.forEach((p, i) => { const st = M.starts[i % M.starts.length]; S.P.push({ i, name: p.name || 'P' + (i + 1), ch: p.ch || 0, bot: p.bot ? 1 : 0, x: st[0] + .5, y: st[1] + .5, fx: 0, fy: 1, vx: 0, vy: 0, h: null, d: 0, dcd: 0, stun: 0, work: -1, tgt: -1, scd: 0, say: null, sayT: 0, tp: -1, jp: 0, jt: 0, ba: 0, bb: 0, mv: 0, st: { cut: 0, serve: 0, order: 0, wash: 0, dist: 0, burn: 0, thr: 0, cat: 0, shout: 0, trash: 0, hit: 0, cook: 0, fall: 0, fire: 0, take: 0 } }); });
+    opt.players.forEach((p, i) => { const st = M.starts[i % M.starts.length]; S.P.push({ i, name: p.name || 'P' + (i + 1), ch: p.ch || 0, bot: p.bot ? 1 : 0, x: st[0] + .5, y: st[1] + .5, fx: 0, fy: 1, vx: 0, vy: 0, h: null, d: 0, dcd: 0, stun: 0, work: -1, tgt: -1, scd: 0, say: null, sayT: 0, tp: -1, jp: 0, jt: 0, ba: 0, bb: 0, mv: 0, st: { cut: 0, serve: 0, order: 0, wash: 0, dist: 0, scare: 0, burn: 0, thr: 0, cat: 0, shout: 0, trash: 0, hit: 0, cook: 0, fall: 0, fire: 0, take: 0 } }); });
     M.tables.forEach(() => S.T.push({ st: 'empty', t: 0, pat: 0, pm: 1, o: [], g: [], type: '', paid: 0, dn: 0 }));
     const Ds = []; const g = M.phases[0].grid; for (let c = 0; c < W * H; c++) if (g[c] === 'D') Ds.push(c);
     const seats = M.tables.reduce((a, t) => a + Math.min(t.cap, partyCap(G)), 0);
@@ -77,6 +77,8 @@
   function over(G, c) { const p = G.M.phases[G.S.ph]; return (G.S.sw && p.over2 ? p.over2 : p.over)[c] || ' '; }
   const cx = c => c % W + .5, cy = c => (c / W | 0) + .5;
   const cellAt = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? -1 : (y | 0) * W + (x | 0);
+  // cửa theo nhịp: >0 = còn mở bao lâu, <0 = còn đóng bao lâu
+  function gateWin(g, t) { const k = (((t - (g.offset || 0)) % g.period) + g.period) % g.period; return k < g.dur ? g.dur - k : k - g.period; }
   function gateOpen(G, i) { const g = G.M.gates[i]; return g.sw !== undefined ? G.S.sw === g.sw : G.S.gates[i] > 0; }
   function solid(G, c) {
     if (c < 0) return true; const ch = tile(G, c); if (ch !== '.') return true;
@@ -276,13 +278,26 @@
     S.floor.push({ id: S.fid++, it, x, y, t: 0 }); if (S.floor.length > 14) S.floor.shift(); ev(S, 'drop', x, y);
   }
 
+  /* kẻ trộm: st 0 rình, 1 đang tới, 2 ngồi trên quầy sắp chộp, 3 chạy về. Tới gần hoặc la làng là nó bỏ chạy */
+  function scare(G, m, p) { const S = G.S; if (m.st < 1 || (m.st === 3 && !m.it)) return; m.st = 3; if (p) p.st.scare++; ev(S, 'scare', m.x, m.y, p ? p.i : -1, m.it ? 1 : 0); if (m.it) { const it = m.it; m.it = null; if (p && !p.h) p.h = by(p, it); else land(G, { it, x: m.x, y: m.y, dx: 0, dy: 0, by: 0 }); } }
+  function thieves(G) {
+    const S = G.S, h = G.M.thief, sp = h.speed || 3.1; for (const m of S.mk) {
+      if (m.st) for (const p of S.P) if (p.stun <= 0 && Math.hypot(p.x - m.x, p.y - m.y) < (m.st === 3 ? .8 : 1.12)) { scare(G, m, p); break; }
+      if (m.st === 0) { if (S.time < 9) continue; m.t -= DT; if (m.t > 0) continue; let b = -1, bs = 0; for (const k in S.slots) { const c = +k, s = S.slots[k], ch = tile(G, c); if (!s.it || s.fire || (ch !== '=' && ch !== 'C') || S.mk.some(o => o !== m && o.st && o.c === c)) continue; const v = s.it.k === 'd' ? (s.it.p.length ? 3 : 0) : s.it.k === 'n' && DM.MADE[s.it.id] ? 1.5 : 0; if (!v || S.P.some(p => Math.hypot(p.x - cx(c), p.y - cy(c)) < 1.7)) continue; const q = v + rnd(S); if (q > bs) { bs = q; b = c; } } if (b < 0) { m.t = 2.5; continue; } m.c = b; m.st = 1; ev(S, 'mkgo', m.x, m.y, b); continue; }
+      const tx = m.st === 3 ? m.hx : cx(m.c), ty = m.st === 3 ? m.hy : cy(m.c), dx = tx - m.x, dy = ty - m.y, d = Math.hypot(dx, dy);
+      if (m.st === 2) { m.t -= DT; if (!(S.slots[m.c] && S.slots[m.c].it)) { m.st = 3; continue; } if (m.t <= 0) { m.it = takeFrom(S, m.c); m.st = 3; ev(S, 'steal', m.x, m.y, m.c); } continue; }
+      if (m.st === 1 && !(S.slots[m.c] && S.slots[m.c].it)) { m.st = 3; continue; }
+      const v = sp * DT * (m.st === 3 ? (m.it ? 1.05 : 1.7) : 1); if (d > v) { m.x += dx / d * v; m.y += dy / d * v; continue; } m.x = tx; m.y = ty; if (m.st === 1) { m.st = 2; m.t = h.grab || 1.3; } else { if (m.it) { if (m.it.k === 'd') returnPlate(G); ev(S, 'lost', m.x, m.y); } m.it = null; m.st = 0; m.c = -1; m.t = h.every || 20; }
+    }
+  }
+
   function shout(G, p) {
     const S = G.S, M = G.M; if (p.tgt >= 0 && tile(G, p.tgt) === 'k' && S.n > 1) { const ti = M.tableAt[p.tgt], t = S.T[ti]; if (t.st === 'food') { t.cl = t.cl === p.i + 1 ? 0 : p.i + 1; ev(S, 'claim', p.x, p.y, ti, p.i); if (t.cl) { p.say = ['mine', ti]; p.sayT = 1.8; } return; } } if (p.scd > 0) return; p.scd = 7; p.st.shout++; let say = null, w = 9;
     for (const c in S.slots) { const s = S.slots[c]; if (s.fire) say = ['fire']; }
     if (!say) S.T.forEach((t, i) => { const q = t.pat / t.pm; if ((t.st === 'order' || t.st === 'food') && q < .3 && q < w) { w = q; say = ['hurry', i]; } });
     if (!say) S.T.forEach((t, i) => { if (!say && t.st === 'order') say = ['order', i]; });
     if (!say) { const have = {}; for (const c in S.slots) { const it = S.slots[c].it; if (it) (it.k === 'n' ? [it.id] : it.p || []).forEach(q => { have[q] = (have[q] || 0) + 1; }); } S.P.forEach(q => { if (q.h) (q.h.k === 'n' ? [q.h.id] : q.h.p || []).forEach(u => { have[u] = (have[u] || 0) + 1; }); }); let bq = 9; S.T.forEach(t => { if (t.st === 'food' && t.pat / t.pm < bq) t.o.forEach((o, i) => { if (t.g[i]) return; RECIPES[o].parts.forEach(q => { if (have[q] > 0) have[q]--; else if (!say || t.pat / t.pm < bq) { bq = t.pat / t.pm; say = ['need', q]; } }); }); }); }
-    p.say = say || ['yo']; p.sayT = 2.6; let hit = 0; S.T.forEach((t, i) => { if (t.st !== 'order' && t.st !== 'food') return; const tb = M.tables[i]; if (Math.hypot(tb.x + tb.w / 2 - p.x, tb.y + .5 - p.y) < 3.2) { t.pat = Math.min(t.pm, t.pat + t.pm * .1); hit++; } }); ev(S, 'shout', p.x, p.y, p.i, hit);
+    p.say = say || ['yo']; p.sayT = 2.6; let hit = 0; S.T.forEach((t, i) => { if (t.st !== 'order' && t.st !== 'food') return; const tb = M.tables[i]; if (Math.hypot(tb.x + tb.w / 2 - p.x, tb.y + .5 - p.y) < 3.2) { t.pat = Math.min(t.pm, t.pat + t.pm * .1); hit++; } }); ev(S, 'shout', p.x, p.y, p.i, hit); for (const m of S.mk) if (Math.hypot(m.x - p.x, m.y - p.y) < 4.6) scare(G, m, p);
   }
 
   // ---------- khách ----------
@@ -316,7 +331,7 @@
     if (M.rain) { const k = t % M.rain.period, on = k >= M.rain.period - M.rain.dur ? 1 : 0; if (on !== S.rain) { S.rain = on; ev(S, on ? 'rain' : 'dry', 8, 2); } }
     if (M.crumble) for (const c in S.cr) if (S.cr[c] < 0) { S.cr[c] += DT; if (S.cr[c] >= 0) { delete S.cr[c]; ev(S, 'regrow', cx(+c), cy(+c)); } }
     // cổng
-    M.gates.forEach((g, i) => { if (!g.plates) return; let on = false; for (const p of S.P) if (M.plateAt[cellAt(p.x, p.y)] === i) on = true; const hold = S.n === 1 ? (g.hold1 || 9) : (g.hold || .6); if (on) { if (S.gates[i] <= 0) ev(S, 'gate', g.cells[0][0] + .5, g.cells[0][1] + .5, 1); S.gates[i] = hold; } else if (S.gates[i] > 0) { const inside = S.P.some(p => M.gateAt[cellAt(p.x, p.y)] === i); if (!inside || S.gates[i] > .1) S.gates[i] -= DT; if (S.gates[i] <= 0) ev(S, 'gate', g.cells[0][0] + .5, g.cells[0][1] + .5, 0); } });
+    M.gates.forEach((g, i) => { if (g.period) { const w = gateWin(g, t); if (w > 0) { if (S.gates[i] <= 0) ev(S, 'gate', g.cells[0][0] + .5, g.cells[0][1] + .5, 1); S.gates[i] = Math.max(w, .05); } else if (S.gates[i] > 0) { if (S.P.some(p => M.gateAt[cellAt(p.x, p.y)] === i)) S.gates[i] = .05; else { S.gates[i] = 0; ev(S, 'gate', g.cells[0][0] + .5, g.cells[0][1] + .5, 0); } } return; } if (!g.plates) return; let on = false; for (const p of S.P) if (M.plateAt[cellAt(p.x, p.y)] === i) on = true; const hold = S.n === 1 ? (g.hold1 || 9) : (g.hold || .6); if (on) { if (S.gates[i] <= 0) ev(S, 'gate', g.cells[0][0] + .5, g.cells[0][1] + .5, 1); S.gates[i] = hold; } else if (S.gates[i] > 0) { const inside = S.P.some(p => M.gateAt[cellAt(p.x, p.y)] === i); if (!inside || S.gates[i] > .1) S.gates[i] -= DT; if (S.gates[i] <= 0) ev(S, 'gate', g.cells[0][0] + .5, g.cells[0][1] + .5, 0); } });
     // người chơi
     for (const p of S.P) {
       const q = inputs[p.i] || { x: 0, y: 0, a: p.ia | 0, b: p.ib | 0, d: p.id | 0 }; p.d = Math.max(0, p.d - DT); p.dcd = Math.max(0, p.dcd - DT); p.stun = Math.max(0, p.stun - DT); p.scd = Math.max(0, p.scd - DT); if (p.sayT > 0) { p.sayT -= DT; if (p.sayT <= 0) p.say = null; }
@@ -340,6 +355,7 @@
     // xe
     for (const car of M.cars) { const cs = carState(car, t); const w0 = carState(car, t - DT); if (cs.warn && !w0.warn) ev(S, 'horn', car.path[0][0] + .5, car.path[0][1] + .5, car.kind); if (!cs.on) continue; for (let s = cs.s - car.len; s <= cs.s; s += .45) { if (s < 0 || s > car.L) continue; const q = carPoint(car, s); for (const p of S.P) { const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < car.w / 2 + .22 && p.stun <= 0 && !(p.inv > 0) && !(p.jp > 0)) { p.stun = .9; p.inv = 1.8; let sx = -q.dy, sy = q.dx; if ((p.x - q.x) * sx + (p.y - q.y) * sy < 0) { sx = -sx; sy = -sy; } p.vx = sx * 9 + q.dx * 3; p.vy = sy * 9 + q.dy * 3; p.st.hit++; ev(S, 'hit', p.x, p.y, p.i); } } } }
     for (const p of S.P) if (p.inv > 0) p.inv -= DT;
+    if (S.mk.length) thieves(G);
     flying(G); stations(G); customers(G); guests(G);
     for (const f of M.feeds) { const c = f.cell[1] * W + f.cell[0]; if (S.tick % Math.round((f.period || 3) * HZ) === 1) { const s = S.slots[c]; if (!s || !s.it) { const id = feedPick(G, f); setSlot(S, c, { k: 'n', id, by: 0 }); } } }
     for (let i = S.floor.length - 1; i >= 0; i--) { const f = S.floor[i]; f.t += DT; const c = cellAt(f.x, f.y), b = DIRS[over(G, c)]; if (b && !solid(G, c)) { const nx = f.x + b[0] * 1.9 * DT, ny = f.y + b[1] * 1.9 * DT; if (!solid(G, cellAt(nx + b[0] * .2, ny + b[1] * .2))) { f.x = nx; f.y = ny; } } if (f.t > 25 || tile(G, c) === '~') { S.floor.splice(i, 1); ev(S, tile(G, c) === '~' ? 'plop' : 'poof', f.x, f.y); } }
@@ -372,7 +388,7 @@
     else if (r.w === 'fire') { s.wk = (s.wk || 0) + DT; if (S.tick % 6 === 0) ev(S, 'spray', cx(c), cy(c)); if (s.wk >= 1.3) { clearSlot(S, c); (S.wet = S.wet || {})[c] = S.tick + 240; p.work = -1; p.st.fire++; ev(S, 'out', cx(c), cy(c)); } }
   }
   // đoán chỗ rơi nếu ném bây giờ (để vẽ vòng ngắm)
-  function aimEnd(G, p) { let x = p.x, y = p.y, t = 0, tp = 0; while (t < .46) { t += DT; const nx = x + p.fx * 9.5 * DT, ny = y + p.fy * 9.5 * DT, c = cellAt(nx, ny), ch = c < 0 ? '#' : tile(G, c); if (ch === '#' || ch === 'E') break; x = nx; y = ny; if (G.M.floorPortals.length && !tp) { const lk = portalLink(G, c); if (lk >= 0) { x = cx(lk); y = cy(lk); tp = 1; } } if (t > .12 && STATIONS[ch] && ch !== 'C' && !(G.S.slots[c] && G.S.slots[c].it) && canPlace(G, c, p.h)) return { x: cx(c), y: cy(c) - .25, hit: 1 }; } const c = cellAt(x, y); return { x, y, bad: tile(G, c) === '~' || (G.M.crAt[c] && G.S.cr[c] < 0) }; }
+  function aimEnd(G, p) { let x = p.x, y = p.y, t = 0, tp = 0; while (t < (G.M.map.thr || .46)) { t += DT; const nx = x + p.fx * 9.5 * DT, ny = y + p.fy * 9.5 * DT, c = cellAt(nx, ny), ch = c < 0 ? '#' : tile(G, c); if (ch === '#' || ch === 'E') break; x = nx; y = ny; if (G.M.floorPortals.length && !tp) { const lk = portalLink(G, c); if (lk >= 0) { x = cx(lk); y = cy(lk); tp = 1; } } if (t > .12 && STATIONS[ch] && ch !== 'C' && !(G.S.slots[c] && G.S.slots[c].it) && canPlace(G, c, p.h)) return { x: cx(c), y: cy(c) - .25, hit: 1 }; } const c = cellAt(x, y); return { x, y, bad: tile(G, c) === '~' || (G.M.crAt[c] && G.S.cr[c] < 0) }; }
   function flying(G) {
     const S = G.S; for (let i = S.fly.length - 1; i >= 0; i--) {
       const f = S.fly[i]; f.t += DT; const sp = 9.5, nx = f.x + f.dx * sp * DT, ny = f.y + f.dy * sp * DT, c = cellAt(nx, ny); let done = false;
@@ -380,7 +396,7 @@
       f.x = nx; f.y = ny; if (G.M.floorPortals.length && !f.tp) { const lk = portalLink(G, c); if (lk >= 0) { f.x = cx(lk); f.y = cy(lk); f.tp = 1; ev(S, 'tp', f.x, f.y, 1); } }
       if (f.t > .05) for (const p of S.P) if (p.i !== f.by && p.stun <= 0 && Math.hypot(p.x - f.x, p.y - f.y) < .62) { if (!p.h) { p.h = by(p, f.it); done = true; p.st.cat++; ev(S, 'catch', p.x, p.y, p.i); break; } if (p.h.k === 'd' && canJoin(G.M, p.h.p, f.it.id)) { p.h.p.push(f.it.id); p.h.by |= f.it.by; by(p, p.h); done = true; p.st.cat++; joined(G, p, p.h, p.x, p.y); break; } }
       if (!done && f.t > .12) { const ch = tile(G, c); if (STATIONS[ch] && ch !== 'C') { const s = S.slots[c]; if ((!s || !s.it) && canPlace(G, c, f.it)) { setSlot(S, c, f.it, f.by); ev(S, 'cook', cx(c), cy(c), ch); done = true; } } }
-      if (done) { S.fly.splice(i, 1); continue; } if (f.t > .46) { S.fly.splice(i, 1); land(G, f); }
+      if (done) { S.fly.splice(i, 1); continue; } if (f.t > (G.M.map.thr || .46)) { S.fly.splice(i, 1); land(G, f); }
     }
   }
   function stations(G) {
@@ -420,7 +436,7 @@
   // ---------- Giải Xàm ----------
   const AWARDS = [
     ['burn', 'Vua Đốt Bếp', 'làm cháy {v} món', 1], ['fall', 'Rái Cá Hẻm', 'rơi xuống nước {v} lần', 1], ['hit', 'Nam Châm Hút Xe', 'bị tông {v} lần', 1], ['fire', 'Lính Cứu Hoả', 'dập {v} đám cháy', 1],
-    ['cat', 'Găng Tay Vàng', 'chụp {v} món bay', 2], ['thr', 'Tay Ném Tầm Xa', 'ném {v} món', 3], ['shout', 'Cái Loa Phường', 'la làng {v} lần', 4], ['trash', 'Bạn Thân Thùng Rác', 'đổ bỏ {v} thứ', 2],
+    ['scare', 'Khắc Tinh Kẻ Trộm', 'đuổi trộm {v} lần', 1], ['cat', 'Găng Tay Vàng', 'chụp {v} món bay', 2], ['thr', 'Tay Ném Tầm Xa', 'ném {v} món', 3], ['shout', 'Cái Loa Phường', 'la làng {v} lần', 4], ['trash', 'Bạn Thân Thùng Rác', 'đổ bỏ {v} thứ', 2],
     ['wash', 'Người Hùng Rửa Chén', 'rửa {v} cái đĩa', 3], ['serve', 'Đôi Chân Bưng Bê', 'bưng {v} món', 3], ['order', 'Sổ Ghi Nhớ Sống', 'ghi {v} bàn', 3], ['cut', 'Thớt Thần', 'cắt {v} lần', 3], ['cook', 'Bếp Trưởng Đứng Lò', 'nấu {v} mẻ', 3], ['dist', 'Vòng Quanh Trái Đất', 'chạy {v} ô', 1], ['take', 'Tay Nhanh Hơn Não', 'bốc {v} nguyên liệu', 1]
   ];
   function awards(S) { const used = {}, out = []; const cand = []; for (const p of S.P) for (const a of AWARDS) { const v = p.st[a[0]]; if (v < a[3]) continue; const tot = S.P.reduce((q, r) => q + r.st[a[0]], 0) || 1; const lead = S.P.every(r => r.st[a[0]] <= v); cand.push({ p: p.i, a, v: Math.round(v), sc: (lead ? 2 : 0) + v / tot + (a[3] <= 2 && a[0] !== 'dist' && a[0] !== 'take' ? .5 : 0) - (a[0] === 'dist' || a[0] === 'take' ? 1 : 0) }); } cand.sort((x, y) => y.sc - x.sc); const got = {}; for (const c of cand) { if (got[c.p] || used[c.a[0]]) continue; got[c.p] = 1; used[c.a[0]] = 1; out[c.p] = { title: c.a[1], text: c.a[2].replace('{v}', c.v) }; } S.P.forEach(p => { if (!out[p.i]) out[p.i] = { title: 'Linh Hồn Của Quán', text: 'có mặt là vui rồi' }; }); return out; }
@@ -430,7 +446,7 @@
   function night(m) {
     if (NIGHT[m.id]) return NIGHT[m.id]; const N = Object.assign({}, m, { id: m.id + 'n', name: m.name, night: 1, q: (m.q || '').replace(/sang trái|sang phải/g, s => s === 'sang trái' ? 'sang phải' : 'sang trái'), diff: Math.min(.95, (m.diff || .72) + .1), pat: (m.pat || 1) * .88, burn: +((m.burn || 9) * .82).toFixed(1), rows: m.rows.map(fr) });
     if (m.over) N.over = m.over.map(fr); if (m.over2) N.over2 = m.over2.map(fr); if (m.waves) N.waves = m.waves.map(w => ({ t: w.t, n: w.n + 1 }));
-    N.mech = (m.mech || []).map(k => { const o = Object.assign({}, k); if (k.seq) o.seq = k.seq.map(s => Object.assign({}, s, s.rows ? { rows: s.rows.map(fr) } : {}, s.over ? { over: s.over.map(fr) } : {})); if (k.path) o.path = fc(k.path); if (k.cells) o.cells = fc(k.cells); if (k.plates) o.plates = fc(k.plates); if (k.lamps) o.lamps = fc(k.lamps); if (k.cell) o.cell = fc([k.cell])[0]; if (k.groups) o.groups = k.groups.map(fc); if (k.pads) o.pads = k.pads.map(([a, b, x, y]) => [fx(a), b, fx(x), y]); if (k.type === 'sun') { o.from = W - k.from; o.to = W - k.to; } if (k.dirs) o.dirs = k.dirs.map(d => d.length > 2 || Array.isArray(d[0]) ? d.map(r => [r[0], -r[1], ...r.slice(2)]) : [-d[0], d[1]]); return o; });
+    N.mech = (m.mech || []).map(k => { const o = Object.assign({}, k); if (k.seq) o.seq = k.seq.map(s => Object.assign({}, s, s.rows ? { rows: s.rows.map(fr) } : {}, s.over ? { over: s.over.map(fr) } : {})); if (k.path) o.path = fc(k.path); if (k.cells) o.cells = fc(k.cells); if (Array.isArray(k.from)) o.from = fc(k.from); if (k.plates) o.plates = fc(k.plates); if (k.lamps) o.lamps = fc(k.lamps); if (k.cell) o.cell = fc([k.cell])[0]; if (k.groups) o.groups = k.groups.map(fc); if (k.pads) o.pads = k.pads.map(([a, b, x, y]) => [fx(a), b, fx(x), y]); if (k.type === 'sun') { o.from = W - k.from; o.to = W - k.to; } if (k.dirs) o.dirs = k.dirs.map(d => d.length > 2 || Array.isArray(d[0]) ? d.map(r => [r[0], -r[1], ...r.slice(2)]) : [-d[0], d[1]]); return o; });
     return NIGHT[m.id] = N;
   }
   /* Đổi gió: map + các luật lạ. id = id gốc + 'x' + chữ cái từng luật, vd 3-2xdg */
@@ -454,6 +470,6 @@
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
-  Object.assign(DM, { aimEnd, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { aimEnd, gateWin, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);
