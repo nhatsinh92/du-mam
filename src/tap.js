@@ -67,7 +67,7 @@
   /* đi về ô goal (điểm cuối ex,ey). trả 'far' khi không có đường, 'ok' đang đi */
   Tap.prototype.go = function (out, p, goal, ex, ey) {
     const G = this.G, D = this.D, at = D.c; if (D.d[goal] > 1e8) return 'far'; let tx = ex, ty = ey, left = Math.hypot(ex - p.x, ey - p.y);
-    if (at !== goal) { const L = []; let c = goal; while (D.prev[c] >= 0 && L.length < 200) { L.push([D.step[c], c]); if (D.prev[c] === at) break; c = D.prev[c]; } if (!L.length) return 'far'; L.reverse(); const f = L[0][0]; tx = DM.cx(f); ty = DM.cy(f); left = D.d[goal];
+    if (at !== goal) { const L = []; let c = goal; while (D.prev[c] >= 0 && L.length < 200) { L.push([D.step[c], c]); if (D.prev[c] === at) break; c = D.prev[c]; } if (!L.length) return 'far'; L.reverse(); const f = L[0][0]; if (DM.solid(G, f)) { this.wdoor = 1; this.stuck = 0; steer(out, p, DM.cx(at), DM.cy(at), 5); if (Math.hypot(out.x, out.y) < .25) out.x = out.y = 0; return 'ok'; } tx = DM.cx(f); ty = DM.cy(f); left = D.d[goal];
       if (!clear(G, p.x, p.y, ex, ey)) { for (let k = Math.min(L.length, 7) - 1; k > 0; k--) { if (L.slice(0, k + 1).some(q => q[0] !== q[1])) continue; const x = DM.cx(L[k][1]), y = DM.cy(L[k][1]); if (clear(G, p.x, p.y, x, y)) { tx = x; ty = y; break; } } } else { tx = ex; ty = ey; } }
     const l = Math.hypot(tx - p.x, ty - p.y) || 1, ux = (tx - p.x) / l, uy = (ty - p.y) / l;
     if (G.M.cars.length && !DM.danger(G, p.x, p.y, 0, .5) && (DM.danger(G, p.x + ux * Math.min(l, .9), p.y + uy * Math.min(l, .9), 0, .62))) { this.hold(out, p); return 'ok'; }
