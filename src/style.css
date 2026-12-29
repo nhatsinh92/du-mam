@@ -85,3 +85,6 @@ body.lo .brief p.tipn{display:block;font-size:13.5px;margin-top:2px}
 
 body.lo .seat{min-height:88px;padding-bottom:3px}body.lo .seat canvas{height:50px!important;width:auto!important}body.lo .home .panel{gap:6px 20px;padding-block:10px}body.lo .home .btn.go{min-height:48px;font-size:19px}body.lo .home .col{gap:9px}body.lo .seat.off button{min-height:36px}
 body.slim:not(.lo) .invg{grid-template-columns:1fr;justify-items:center;text-align:center}.invg .col{min-width:0}.invg .btn{width:100%}
+body.lo .sheet>header{padding-block:7px;flex-wrap:nowrap}body.lo .sheet>header h2{font-size:21px;line-height:1.1}body.lo .sheet>header p{font-size:12.5px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}body.lo .sheet>header .row{font-size:18px!important}body.lo .tabs{padding-block:6px}
+body.thin .sheet>header .row:last-child{font-size:18px!important}body.thin .sheet>header .row:last-child svg,body.thin .sheet>header .row:last-child canvas{width:22px;height:22px}
+body.thin .sheet>header .shift button{padding-inline:12px;font-size:15px}body.thin .sheet>header .row:last-child{margin-left:auto}

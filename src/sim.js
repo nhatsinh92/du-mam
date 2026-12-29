@@ -272,10 +272,10 @@
   function land(G, f) {
     const S = G.S, c = cellAt(f.x, f.y), ch = tile(G, c), it = f.it;
     if (interactive(ch) && isSlot(ch)) { const s = S.slots[c]; if ((!s || !s.it) && canPlace(G, c, it)) { setSlot(S, c, it, f.by); ev(S, 'put', cx(c), cy(c)); pipe(G, c); return; } if (s && s.it && s.it.k === 'd' && canJoin(G.M, s.it.p, it.id)) { s.it.p.push(it.id); s.it.by |= it.by; ev(S, 'join', cx(c), cy(c)); return; } }
-    if (ch === '~' || (G.M.crAt[c] && S.cr[c] < 0)) { ev(S, 'plop', f.x, f.y); return; }
+    if (ch === '~' || (G.M.crAt[c] && S.cr[c] < 0)) { gone(G, it); ev(S, 'plop', f.x, f.y); return; }
     let x = f.x, y = f.y; if (c < 0 || solid(G, c)) { const q = { x: f.x - f.dx * .5, y: f.y - f.dy * .5, vx: 0, vy: 0 }; if (solid(G, cellAt(q.x, q.y))) unstick(G, q); x = q.x; y = q.y; }
     for (let k = 0; k < 8 && S.floor.some(o => Math.hypot(o.x - x, o.y - y) < .34); k++) { const a = k * 2.4 + 1, X = x + Math.cos(a) * .42, Y = y + Math.sin(a) * .42, q = cellAt(X, Y); if (q >= 0 && !solid(G, q) && tile(G, q) !== '~' && !(G.M.crAt[q] && S.cr[q] < 0)) { x = X; y = Y; } }
-    S.floor.push({ id: S.fid++, it, x, y, t: 0 }); if (S.floor.length > 14) S.floor.shift(); ev(S, 'drop', x, y);
+    S.floor.push({ id: S.fid++, it, x, y, t: 0 }); if (S.floor.length > 14) { const i = S.floor.findIndex(o => o.it.k === 'n'); gone(G, S.floor.splice(Math.max(0, i), 1)[0].it); } ev(S, 'drop', x, y);
   }
 
   /* kẻ trộm: st 0 rình, 1 đang tới, 2 ngồi trên quầy sắp chộp, 3 chạy về. Tới gần hoặc la làng là nó bỏ chạy */
@@ -287,7 +287,7 @@
       const tx = m.st === 3 ? m.hx : cx(m.c), ty = m.st === 3 ? m.hy : cy(m.c), dx = tx - m.x, dy = ty - m.y, d = Math.hypot(dx, dy);
       if (m.st === 2) { m.t -= DT; if (!(S.slots[m.c] && S.slots[m.c].it)) { m.st = 3; continue; } if (m.t <= 0) { m.it = takeFrom(S, m.c); m.st = 3; ev(S, 'steal', m.x, m.y, m.c); } continue; }
       if (m.st === 1 && !(S.slots[m.c] && S.slots[m.c].it)) { m.st = 3; continue; }
-      const v = sp * DT * (m.st === 3 ? (m.it ? 1.05 : 1.7) : 1); if (d > v) { m.x += dx / d * v; m.y += dy / d * v; continue; } m.x = tx; m.y = ty; if (m.st === 1) { m.st = 2; m.t = h.grab || 1.3; } else { if (m.it) { if (m.it.k === 'd') returnPlate(G); ev(S, 'lost', m.x, m.y); } m.it = null; m.st = 0; m.c = -1; m.t = h.every || 20; }
+      const v = sp * DT * (m.st === 3 ? (m.it ? 1.05 : 1.7) : 1); if (d > v) { m.x += dx / d * v; m.y += dy / d * v; continue; } m.x = tx; m.y = ty; if (m.st === 1) { m.st = 2; m.t = h.grab || 1.3; } else { if (m.it) { gone(G, m.it); ev(S, 'lost', m.x, m.y); } m.it = null; m.st = 0; m.c = -1; m.t = h.every || 20; }
     }
   }
 
@@ -358,7 +358,7 @@
     if (S.mk.length) thieves(G);
     flying(G); stations(G); customers(G); guests(G);
     for (const f of M.feeds) { const c = f.cell[1] * W + f.cell[0]; if (S.tick % Math.round((f.period || 3) * HZ) === 1) { const s = S.slots[c]; if (!s || !s.it) { const id = feedPick(G, f); setSlot(S, c, { k: 'n', id, by: 0 }); } } }
-    for (let i = S.floor.length - 1; i >= 0; i--) { const f = S.floor[i]; f.t += DT; const c = cellAt(f.x, f.y), b = DIRS[over(G, c)]; if (b && !solid(G, c)) { const nx = f.x + b[0] * 1.9 * DT, ny = f.y + b[1] * 1.9 * DT; if (!solid(G, cellAt(nx + b[0] * .2, ny + b[1] * .2))) { f.x = nx; f.y = ny; } } if (f.t > 25 || tile(G, c) === '~') { S.floor.splice(i, 1); ev(S, tile(G, c) === '~' ? 'plop' : 'poof', f.x, f.y); } }
+    for (let i = S.floor.length - 1; i >= 0; i--) { const f = S.floor[i]; f.t += DT; const c = cellAt(f.x, f.y), b = DIRS[over(G, c)]; if (b && !solid(G, c)) { const nx = f.x + b[0] * 1.9 * DT, ny = f.y + b[1] * 1.9 * DT; if (!solid(G, cellAt(nx + b[0] * .2, ny + b[1] * .2))) { f.x = nx; f.y = ny; } } if (f.t > 25 || tile(G, c) === '~') { S.floor.splice(i, 1); gone(G, f.it); ev(S, tile(G, c) === '~' ? 'plop' : 'poof', f.x, f.y); } }
   }
   function feedPick(G, f) { const S = G.S; const want = {}; S.T.forEach(t => { if (t.st === 'food') t.o.forEach((o, i) => { if (!t.g[i]) RECIPES[o].parts.forEach(q => { const r = DM.rawOf(q); if (f.items.indexOf(r) >= 0) want[r] = (want[r] || 0) + 1; }); }); }); for (const c in S.slots) { const it = S.slots[c].it; if (it && it.k === 'n') { const r = DM.rawOf(it.id); if (want[r]) want[r]--; } } const L = Object.keys(want).filter(k => want[k] > 0); if (L.length && rnd(S) < .7) return L[Math.floor(rnd(S) * L.length)]; return f.items[Math.floor(rnd(S) * f.items.length)]; }
   function nudge(G, p, dx, dy) { const nx = p.x + dx, ny = p.y + dy; const ok = (x, y) => { for (let a = -1; a <= 1; a += 2) for (let b = -1; b <= 1; b += 2) if (solid(G, cellAt(x + a * R * .8, y + b * R * .8))) return false; return true; }; if (ok(nx, p.y)) p.x = nx; if (ok(p.x, ny)) p.y = ny; }
@@ -415,6 +415,7 @@
       const pr = M.pairs[c]; if (pr !== undefined && s.it && !s.sent) { s.pt = (s.pt || 0) + DT; if (s.pt > .35 && !(S.slots[pr] && S.slots[pr].it)) { const it = takeFrom(S, c); const z = setSlot(S, pr, it, s.who); z.sent = 1; ev(S, 'tp', cx(c), cy(c), 0); ev(S, 'tp', cx(pr), cy(pr), 1); } }
     }
   }
+  function gone(G, it) { if (it && it.k === 'd') returnPlate(G); else if (it && it.k === 'b') for (let i = 0; i < it.n; i++) returnPlate(G); } // đồ mất hẳn thì đĩa quay về chồng
   function returnPlate(G) { const S = G.S; for (const c in S.slots) if (S.slots[c].n !== undefined && S.slots[c].n < 90 && tile(G, +c) === 'D') { S.slots[c].n++; return; } }
   function loadOf(G) { const b = G.bal === undefined ? G.bal = DM.balOf(G.M.id) || null : G.bal; return G.load || (b && b.load[G.S.n - 1]) || G.M.map.load || .6; }
   function customers(G) {
