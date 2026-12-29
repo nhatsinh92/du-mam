@@ -20,3 +20,10 @@ Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tì
 - Bản cũ chỉ bật tiếng ở `pointerdown`, mà điện thoại chỉ cho phát tiếng khi nhấc ngón tay. Màn hình chính im lặng, và sau cuộc gọi/khoá máy (iPhone báo `interrupted`) thì câm tới khi tải lại.
 - Nay: mở tiếng ở `pointerup/touchend/click`, hồi lại sau gián đoạn, dựng lại khi đồng hồ âm thanh đứng yên, iPhone gạt nút im lặng vẫn có tiếng (`audioSession = playback`, máy cũ dùng thẻ audio im lặng), Cài đặt có nút "Thử tiếng".
 - Kiểm: `node tools/audiotest.js` và `IOS=1 node tools/audiotest.js` (đo sóng ở đầu ra, cần trang ở :8099). Chạy ở mọi vòng cải thiện.
+
+## Hình ảnh (29/12, người chơi muốn nhân vật và hình đẹp hơn)
+- `src/chars.js`: vẽ lại 6 nhân vật, thêm Bé Na và robot Nồi Cơm Số 7. Tô khối sáng tối, tay chân có khớp, dao thớt và bọt xà phòng khi làm việc, khăn cổ mang màu người chơi. Nét mặt: vui khi bưng món, hoảng khi gần lửa, tập trung khi cắt/rửa, choáng khi bị tông.
+- Khách: áo, tóc, mũ, kính khác nhau; cầm đũa khi ăn, đập bàn khi giận.
+- Cảnh: bóng chân quầy, vệt đèn lồng, nắng ở cửa, thảm và khăn trải bàn, cánh tủ.
+- Xem mẫu: `tools/chars.html` và `tools/chars.html#khach`. Mảng tô qua `vol()` được nhớ lại, tốc độ ngang bản cũ (`tools/perf.js 8-3`).
+- Trước khi đưa lên: `tools/pack.sh` (tự gắn `?v=` cho index.html).

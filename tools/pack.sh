@@ -1,6 +1,6 @@
 #!/bin/sh
 # đóng gói bản web tĩnh: dist/dumam-web.zip
-cd "$(dirname "$0")/.." && mkdir -p dist && rm -f dist/dumam-web.zip && python3 - <<'P'
+tools_dir="$(dirname "$0")"; "$tools_dir/stamp.sh"; cd "$(dirname "$0")/.." && mkdir -p dist && rm -f dist/dumam-web.zip && python3 - <<'P'
 import zipfile,os
 z=zipfile.ZipFile('dist/dumam-web.zip','w',zipfile.ZIP_DEFLATED)
 for f in ['index.html','manifest.webmanifest']: z.write(f)
