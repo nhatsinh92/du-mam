@@ -171,8 +171,9 @@
   R.prototype.backdrop = function (c, th, t) { const w = this.cv.width, h = this.cv.height, s = this.s, x0 = Math.round(this.ox), y0 = Math.round(this.oy), x1 = Math.round(this.ox + VW * s), y1 = Math.round(this.oy + VH * s), key = [w, h, x0, y0, s, th.bg].join(); if (x0 < 8 && y0 < 8 && w - x1 < 8 && h - y1 < 8) return;
     if (this.bdKey !== key) { this.bdKey = key; this.bdO = { w, h, s, x0, y0, x1, y1, th, theme: Object.keys(TH).find(k => TH[k] === th) }; this.bd = DM.SCENE.make(this.bdO); }
     const m = Math.ceil(9 * s), put = (x, y, a, b) => { x = Math.max(0, x); y = Math.max(0, y); a = Math.min(w - x, a); b = Math.min(h - y, b); if (a > 0 && b > 0) c.drawImage(this.bd, x, y, a, b, x, y, a, b); }; put(0, 0, x0 + m, h); put(x1 - m, 0, w - x1 + m, h); if (y0 > 0) put(x0, 0, x1 - x0, y0 + m); if (h > y1) put(x0, y1 - m, x1 - x0, h - y1 + m); DM.SCENE.motes(c, this.bdO, t); };
-  let WV = null; const waves = (c, th, f) => { WV = new Path2D(); f(); c.strokeStyle = (th.water || ['', '#7CC5D3'])[1]; c.lineWidth = 3; c.lineCap = 'round'; c.stroke(WV); };
+  let WV = null; const waves = (c, th, f) => { WV = new Path2D(); f(); c.strokeStyle = (th.water || ['', '#7CC5D3'])[1]; c.lineWidth = 3; c.lineCap = 'round'; c.stroke(WV); WV = null; };
   function water(c, th, x, y, t, edge) {
+    if (!WV) return waves(c, th, () => water(c, th, x, y, t, edge));
     const X = x * T, Y = y * T, w = th.water || ['#4A9FB5', '#7CC5D3']; c.fillStyle = w[0]; c.fillRect(X, Y, T + .6, T + .6);
     if (th.stars) { for (let i = 0; i < 3; i++) { c.globalAlpha = .4 + .5 * Math.sin(t * 2 + x * 3 + i * 2 + y); el(c, X + rnd(x, y, i) * 60, Y + rnd(x, y, i + 5) * 60, 1.6, 1.6, '#fff', 0); } c.globalAlpha = 1; }
     else if (th.abyss) { c.globalAlpha = .8; for (let i = 0; i < 2; i++) el(c, X + 32 + Math.sin(t * .4 + x + i * 2 + y) * 14, Y + 20 + i * 26, 26, 11, w[1], 0); c.globalAlpha = 1; }
