@@ -2,7 +2,7 @@
 (function (root) {
   const DM = root.DM = root.DM || {}; (DM.WORLDS = DM.WORLDS || []).push({
     id: 'doicat', name: 'Đồi Cát Mũi Né', theme: 'doicat', blurb: 'Quán giữa đồi cát bay: chân thì lún, xe jeep thì vòng, gió thì đổi chiều.', maps: [
-      { id: '13-1', name: 'Cát Lún', q: 'Băng qua cát lún thì ngắn mà chậm. Lối ván hai bên có nhanh hơn?', menu: ['bmthit', 'trada'], time: 180, party: 2, dirty: true, diff: .66,
+      { id: '13-1', name: 'Cát Lún', q: 'Cát lún thì lội rất chậm, chỉ có mấy lối ván. Nhường nhau đi, hay ném qua?', menu: ['bmthit', 'trada'], time: 180, party: 2, dirty: true, diff: .66,
         rows: [
           '################',
           '#amlCC=GGG=PPjr#',
@@ -14,9 +14,9 @@
           'E.k..kk..kk..k.E',
           '#..............#',
           '##UU==#==#==UU##'],
-        over: ['', '', '', '', '   ,,,,,,,,,,', '   ,,,,  ,,,,', '   ,,,,,,,,,,', '', '', ''] },
-      { id: '13-2', name: 'Vòng Đua Jeep', q: 'Bếp nằm giữa đường đua. Nghe còi thì nép vào đâu?', menu: ['bmthit', 'cahap'], time: 190, party: 2, dirty: true, diff: .68,
-        mech: [{ type: 'car', kind: 'jeep', path: [[-2, 2], [14, 2], [14, 7], [-2, 7]], period: 15, offset: 8, speed: 5, len: 1.6, w: .9 }],
+        slow: .3, over: ['', '', '', '', '   ,, ,,,, ,,', '   ,, ,  , ,,', '   ,, ,,,, ,,', '', '', ''] },
+      { id: '13-2', name: 'Vòng Đua Jeep', q: 'Bếp nằm giữa đường đua. Xe chạy xuôi rồi lại chạy ngược. Nghe còi thì nép vào đâu?', menu: ['bmthit', 'cahap'], time: 190, party: 2, dirty: true, diff: .68,
+        mech: [{ type: 'car', kind: 'jeep', path: [[-2, 2], [14, 2], [14, 7], [-2, 7]], period: 28, offset: 8, speed: 5, len: 1.6, w: .9 }, { type: 'car', kind: 'jeep', path: [[-2, 7], [14, 7], [14, 2], [-2, 2]], period: 28, offset: 22, speed: 5, len: 1.6, w: .9 }],
         rows: [
           '################',
           '#..k..kk..kk.k.#',

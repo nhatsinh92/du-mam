@@ -226,9 +226,9 @@
   function serve(G, p, ti, i) {
     const S = G.S, t = S.T[ti], d = p.h, r = RECIPES[t.o[i]], tb = G.M.tables[ti];
     let nb = 0; for (let k = 0; k < S.n; k++) if (d.by >> k & 1) nb++;
-    const pay = Math.round(r.price * (S.n > 1 ? 1 + .1 * Math.min(3, nb - 1) : 1.1)); t.g[i] = 1; t.paid += pay; S.score += pay; S.served++; p.st.serve++; t.pat = Math.min(t.pm, t.pat + t.pm * .22);
+    const pay = Math.round(r.price * (S.n > 1 ? 1 + .1 * Math.min(3, nb - 1) : 1.1)); t.g[i] = 1; const ht = hotDish(G), hx = ht && ht.r === t.o[i] ? pay : 0; t.paid += pay; S.score += pay + hx; S.served++; p.st.serve++; t.pat = Math.min(t.pm, t.pat + t.pm * .22);
     p.h = null; if (!G.M.map.dirty) { /* đĩa tự biến mất khi khách ăn xong */ } else t.dn++;
-    ev(S, 'serve', tb.x + tb.w / 2, tb.y + .5, pay, nb);
+    ev(S, 'serve', tb.x + tb.w / 2, tb.y + .5, pay, nb); if (hx) ev(S, 'hot', tb.x + tb.w / 2, tb.y + .5, hx);
     if (t.g.every(v => v)) {
       const q = t.pat / t.pm, rush = S.time < 40 ? 1.25 : 1, tip = Math.round(t.paid * .5 * q * (1 + .1 * Math.min(5, S.streak)) * (t.type === 'vip' ? 2 : 1) * rush);
       S.streak++; S.best = Math.max(S.best, S.streak); S.full++; S.score += tip; t.st = 'eat'; t.t = t.type === 'slow' ? 13 : 5.5; ev(S, 'full', tb.x + tb.w / 2, tb.y + .5, tip, S.streak);
@@ -248,7 +248,7 @@
     const S = G.S, M = G.M; let l = Math.hypot(ix, iy); if (l > 1) { ix /= l; iy /= l; l = 1; } if (l < .15) { ix = iy = 0; l = 0; }
     if (p.stun > 0) { ix = iy = 0; l = 0; }
     if (l) { p.fx = ix / l; p.fy = iy / l; }
-    const c = cellAt(p.x, p.y), o = over(G, c); let sp = SPEED * (G.M.map.spd || 1) * (o === ',' ? .55 : 1), ax = ix * sp, ay = iy * sp;
+    const c = cellAt(p.x, p.y), o = over(G, c); let sp = SPEED * (G.M.map.spd || 1) * (o === ',' ? G.M.map.slow || .55 : 1), ax = ix * sp, ay = iy * sp;
     if (p.d > 0) { ax = p.fx * SPEED * 2.3; ay = p.fy * SPEED * 2.3; }
     const ice = o === '*', k = p.stun > 0 ? .12 : ice ? (l ? .075 : .03) : .55; p.vx += (ax - p.vx) * k; p.vy += (ay - p.vy) * k; if (!l && !ice && Math.hypot(p.vx, p.vy) < .05) p.vx = p.vy = 0;
     let vx = p.vx, vy = p.vy; const b = p.work < 0 && DIRS[o]; if (b) { vx += b[0] * (M.map.beltSpeed || 1.9); vy += b[1] * (M.map.beltSpeed || 1.9); }
@@ -303,8 +303,10 @@
   // ---------- khách ----------
   /* đợt khách kế tiếp: {i, in, dish}. Món chủ đạo báo trước để cả bếp nấu sẵn */
   function nextWave(G) { const w = G.M.map.waves; if (!w) return null; const el = now(G.S), i = w.findIndex(q => q.t > el); return i < 0 ? null : { i, in: w[i].t - el, dish: waveDish(G, i) }; }
+  /* giờ vàng: cứ hot giây đổi một món được chuộng, bưng món đó ăn thêm nửa tiền */
+  function hotDish(G) { const k = G.M.map.hot; if (!k) return null; const m = G.M.menu, el = now(G.S), i = Math.floor(el / k); return { r: m[(i + 1) % m.length], next: m[(i + 2) % m.length], in: k - el % k, i }; }
   function waveDish(G, i) { const m = G.M.menu; return m[(i * (m.length > 2 ? 2 : 1) + G.M.map.waves.length) % m.length]; }
-  function pickRecipe(G) { const S = G.S, M = G.M; let r; if (M.map.waves && S.waveI > 0 && rnd(S) < .65) return waveDish(G, S.waveI - 1); for (let k = 0; k < 4; k++) { r = M.menu[Math.floor(rnd(S) * M.menu.length)]; if (!(S.last[0] === r && S.last[1] === r)) break; } S.last = [r, S.last[0]]; return r; }
+  function pickRecipe(G) { const S = G.S, M = G.M; let r; if (M.map.hot && rnd(S) < .45) return hotDish(G).r; if (M.map.waves && S.waveI > 0 && rnd(S) < .65) return waveDish(G, S.waveI - 1); for (let k = 0; k < 4; k++) { r = M.menu[Math.floor(rnd(S) * M.menu.length)]; if (!(S.last[0] === r && S.last[1] === r)) break; } S.last = [r, S.last[0]]; return r; }
   function dwell(G) { return G.M.map.dirty ? 3 : 0; }
   function spawn(G, ti, size) {
     const S = G.S, M = G.M, t = S.T[ti], tb = M.tables[ti], g = M.map.guests || {}; let type = '', u = rnd(S); for (const k in g) { if (u < g[k]) { type = k; break; } u -= g[k]; }
@@ -471,6 +473,6 @@
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
-  Object.assign(DM, { aimEnd, gateWin, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { aimEnd, gateWin, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

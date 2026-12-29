@@ -56,3 +56,10 @@ Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tì
 - Giả lập CPU chậm 3 và 6 lần, cùng độ nét: 54,5 lên 59,3 và 24,7 lên 28,8 hình/giây.
 - Lời dạy từng bước nay chạy cả 78 map, kể cả 3-2, 3-3, 11-4 (chỉ nút mở cửa, cầu dao). Sửa câu "Cắt xong rồi" bị nói nhầm cho cơm.
 - Ca đêm: 234 cấu hình, bot mức thường trung bình 2 sao. Hạ mốc cho 11-5, 6-5, 12-6, 10-3 khi chơi 1 hoặc 2 người.
+
+## Thế giới 14 "Phố Cổ Hội An" và lượt chơi thử thế giới 13, 14
+- Sáu map mới (14-1 đến 14-6): nước lên, giờ vàng, thuyền chở mâm, đèn trôi trong đêm, triều cường hai nấc, hội hoa đăng. Tổng 84 map ngày, 84 ca đêm.
+- Lỗi nặng đã sửa: từ khi sửa tốc độ, bảng chọn map của các thế giới có nước (2, 10, 11) không hiện đủ thẻ. `tools/maplist.js` mở mọi bảng, ngày và đêm, để không tái diễn.
+- Người chơi thử (agent, điện thoại nằm ngang) nói nhiều cơ chế chỉ để ngắm. Đã sửa: giờ vàng ăn gấp đôi và khách hay gọi món vàng; cát và nước lội chậm hẳn (`slow`), lối khô vẽ thành ván gỗ; sàn sắp ngập nháy xanh; cầu 14-3 dời lên cao nên thuyền có ích; jeep 13-2 lúc xuôi lúc ngược.
+- Giao diện: nút tạm dừng không che phiếu nữa, câu mở màn chỉ hiện 3 giây rồi nhường chỗ, thớt và máy xay 14-6 không nằm dưới mái cửa.
+- Chưa làm: đèn trôi ở 14-4 vẫn thiên về không khí; thuyền ở 14-3 ngang điểm với đi cầu khi chơi với bot, lời hơn khi có người đứng đón (chưa đo với người thật).
