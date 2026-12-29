@@ -1,11 +1,11 @@
-/* Thế giới 1: Hẻm Sáng */
+/* Thế giới 1: Hẻm Sáng — học ghi món, song song hoá, chuyền tay, rửa đĩa */
 (function (root) {
   const DM = root.DM = root.DM || {}; (DM.WORLDS = DM.WORLDS || []).push({
     id: 'hem', name: 'Hẻm Sáng', theme: 'hem', blurb: 'Quán đầu hẻm Sài Gòn, 6 giờ sáng.', maps: [
-      { id: '1-1', name: 'Quán Dưa Đầu Hẻm', q: 'Ghi món, cắt, lên đĩa, bưng. Vậy là đủ!', menu: ['dua'], time: 150, load: .5, party: 1,
+      { id: '1-1', name: 'Quán Dưa Đầu Hẻm', q: 'Ghi món, cắt, lên đĩa, bưng. Vậy là đủ!', menu: ['dua'], time: 150, load: .5, party: 1, diff: .5, pat: 1.2,
         rows: [
           '################',
-          '#d=C=C=#.......#',
+          '#dC=C=C#.......#',
           '#......=.......#',
           '#..@...=..k..k.#',
           'D...@..........#',
@@ -13,7 +13,67 @@
           '#..@...=..k..k.#',
           '#......=.......#',
           '#T=====#.......#',
-          '################'] }
+          '################'] },
+      { id: '1-2', name: 'Hai Cái Chảo', q: 'Trứng đang xèo xèo... trong lúc chờ thì bạn làm gì?', menu: ['bmtrung', 'khoai'], time: 165, load: .5, party: 2, diff: .55, burn: 12, pat: 1.1,
+        rows: [
+          '################',
+          '#N=N=ea=D=zC=C=#',
+          '#..............#',
+          '#..@..@..@..@..#',
+          '#..............#',
+          '#T==..====..===#',
+          '#..............#',
+          'E..k..k..k..k..#',
+          '#..............#',
+          '################'] },
+      { id: '1-3', name: 'Quán Quanh Cột', q: 'Cả đội chạy vòng quanh gốc đa: cùng chiều hay ngược chiều?', menu: ['dua', 'goi'], time: 170, load: .5, party: 2, diff: .58,
+        rows: [
+          '################',
+          '#..............#',
+          '#..k...@@...k..#',
+          '#....d=lc=C....#',
+          'E....=####=....E',
+          'E....D####C....E',
+          '#....D=T==C....#',
+          '#..k...@@...k..#',
+          '#..............#',
+          '################'] },
+      { id: '1-4', name: 'Hẻm Một Người', q: 'Chen qua hẻm hẹp, hay đặt lên ô cửa cho bạn lấy?', menu: ['bmthit', 'dua'], time: 180, load: .5, party: 2, diff: .58, pat: 1.15,
+        rows: [
+          '################',
+          '#lmd=C=C=GG=a..#',
+          'T..............#',
+          'D..@.@..@.@..#.#',
+          '##=##==##==###.#',
+          '#............#.#',
+          'E..k...k...k.#.#',
+          '#............#.#',
+          '#..k...k...k...#',
+          '################'] },
+      { id: '1-5', name: 'Hết Đĩa Rồi!', q: 'Cả quán có 5 cái đĩa, bồn rửa ở tận sân sau. Ai rửa?', menu: ['goi', 'bmtrung'], time: 180, load: .5, party: 2, diff: .6, dirty: true, plates: 5,
+        rows: [
+          '################',
+          '#lcC=C#.....#..#',
+          '#.....=.k.k.#..#',
+          '#..@..=.....#..U',
+          'D..@...........=',
+          'D..@...........U',
+          '#..@..=.....#..#',
+          '#.....=.k.k.#..#',
+          '#ea=NN#.....#T=#',
+          '#########E######'] },
+      { id: '1-6', name: 'Đám Giỗ', q: 'Hai bếp, một mâm cỗ: ra từng món hay canh cho đủ mâm?', menu: ['goi', 'trada', 'comga'], time: 200, load: .5, party: 4, diff: .62, dirty: true, plates: 12, pat: 1.1,
+        rows: [
+          '################',
+          '#lcC=......=PPg#',
+          '#...=..kk..=...#',
+          '#.@..........@.#',
+          'D......kk......D',
+          'U......==......U',
+          '#.@....kk....@.#',
+          '#...=......=...#',
+          '#jrP=..kk..=NCp#',
+          '#####ET##TE#####'] }
     ] });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

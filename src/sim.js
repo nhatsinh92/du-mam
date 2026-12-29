@@ -317,7 +317,8 @@
       move(G, p, q.x || 0, q.y || 0); p.st.dist += Math.hypot(p.x - ox, p.y - oy); const nc = cellAt(p.x, p.y);
       if (M.crumble && nc !== oc && M.crAt[oc] && !(S.cr[oc] < 0)) { S.cr[oc] = (S.cr[oc] === undefined ? M.crumble.uses : S.cr[oc]) - 1; if (S.cr[oc] <= 0) { S.cr[oc] = -(M.crumble.regrow || 15); ev(S, 'crumble', cx(oc), cy(oc)); } else ev(S, 'crack', cx(oc), cy(oc)); }
       if (M.floorPortals.length) { const lk = portalLink(G, nc); if (lk < 0) p.tp = -1; else if (p.tp !== nc && Math.hypot(p.x - cx(nc), p.y - cy(nc)) < .42) { ev(S, 'tp', p.x, p.y, 0); p.x = cx(lk); p.y = cy(lk); p.tp = lk; ev(S, 'tp', p.x, p.y, 1); } }
-      p.tgt = p.stun > 0 ? -1 : pickTarget(G, p);
+      p.tgt = p.stun > 0 ? -1 : pickTarget(G, p); if (p.work >= 0 && p.stun <= 0 && Math.hypot(q.x || 0, q.y || 0) <= .3 && Math.hypot(p.x - cx(p.work), p.y - cy(p.work)) < 1.4) p.tgt = p.work;
+      if (p.tgt >= 0) { const rb = resolve(G, p, 'b', p.tgt); if (rb && rb.a) { p.lb = p.tgt; p.lbt = S.tick; } }
       const na = q.a | 0, nb = q.b | 0; if (na > p.ia) { p.ia = na; p.ba = .16; } if (nb > p.ib) { p.ib = nb; p.bb = .16; }
       if (p.stun <= 0) {
         if (p.ba > 0) { if (pressA(G, p, p.ba <= DT * 1.5)) p.ba = 0; else p.ba = Math.max(0, p.ba - DT); }
@@ -348,6 +349,8 @@
   }
   function pressB(G, p, last) {
     const S = G.S; if (p.tgt >= 0) { const r = resolve(G, p, 'b', p.tgt); if (r && r.a) { apply(G, p, r, p.tgt); return true; } if (r && r.no) { if (last) ev(S, 'no', cx(p.tgt), cy(p.tgt), r.no, p.i); return last; } }
+    // nhớ mục tiêu vừa lướt qua ~0,2 giây: bấm LÀM hơi trễ vẫn trúng thớt thay vì ném đồ
+    if (S.tick - (p.lbt || -99) <= 6 && Math.hypot(p.x - cx(p.lb), p.y - cy(p.lb)) < 1.45) { const r = resolve(G, p, 'b', p.lb); if (r && r.a) { p.tgt = p.lb; p.vx *= .25; p.vy *= .25; apply(G, p, r, p.lb); return true; } }
     if (!last) return false; if (p.h && p.h.k === 'n') { if (!G.M.map.noThrow) throwItem(G, p); else ev(S, 'no', p.x, p.y, 'nothrow', p.i); return true; }
     shout(G, p); return true;
   }

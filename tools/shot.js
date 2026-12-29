@@ -1,0 +1,2 @@
+// node tools/shot.js url out.png [w h dsf waitms]
+const { chromium } = require('playwright'); (async () => { const [, , url, out, w, h, d, ms] = process.argv; const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w || 1280, height: +h || 800 }, deviceScaleFactor: +d || 1 }); p.on('console', m => console.log('[' + m.type() + ']', m.text())); p.on('pageerror', e => console.log('LỖI', e.message)); await p.goto(url); await p.waitForTimeout(+ms || 600); await p.screenshot({ path: out }); await b.close(); })();
