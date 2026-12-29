@@ -75,7 +75,5 @@
   Sess.prototype.start = function (mapId, pre) { if (!this.isHost) return; this.room.st = 'lobby'; this.seat(); const r = this.room; r.map = mapId || r.map; r.seed = (Math.random() * 1e9) | 0; r.gid = (r.gid + 1) % 1e6; r.st = 'play'; r.pz = 0; this.G = DM.create(DM.mapById(r.map), { players: r.seats.map(s => ({ name: s[2], ch: s[3], bot: s[0] ? 0 : 1 })), seed: r.seed, pre: pre === undefined ? 7 : pre }); this.gid = r.gid; this.inp = {}; this.push(); this.on.start && this.on.start(this.G); };
   Sess.prototype.lobby = function () { if (!this.isHost) return; this.room.st = 'lobby'; this.G = null; this.seat(); this.push(); this.on.lobby && this.on.lobby(); };
   Sess.prototype.close = function () { this.link.onchange = this.link.onstate = null; this.link.close(); };
-  DM.mapById = DM.mapById || (id => { for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === id) return m; return null; });
-  DM.worldOf = id => DM.WORLDS.find(w => w.maps.some(m => m.id === id));
   Object.assign(DM, { enc, dec, Links, Sess, cleanName: clean }); if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -422,6 +422,17 @@
   ];
   function awards(S) { const used = {}, out = []; const cand = []; for (const p of S.P) for (const a of AWARDS) { const v = p.st[a[0]]; if (v < a[3]) continue; const tot = S.P.reduce((q, r) => q + r.st[a[0]], 0) || 1; const lead = S.P.every(r => r.st[a[0]] <= v); cand.push({ p: p.i, a, v: Math.round(v), sc: (lead ? 2 : 0) + v / tot + (a[3] <= 2 && a[0] !== 'dist' && a[0] !== 'take' ? .5 : 0) - (a[0] === 'dist' || a[0] === 'take' ? 1 : 0) }); } cand.sort((x, y) => y.sc - x.sc); const got = {}; for (const c of cand) { if (got[c.p] || used[c.a[0]]) continue; got[c.p] = 1; used[c.a[0]] = 1; out[c.p] = { title: c.a[1], text: c.a[2].replace('{v}', c.v) }; } S.P.forEach(p => { if (!out[p.i]) out[p.i] = { title: 'Linh Hồn Của Quán', text: 'có mặt là vui rồi' }; }); return out; }
 
+  /* Ca đêm: cùng map lật gương trái-phải, khách nóng tính hơn, bếp cháy nhanh hơn. id = id gốc + 'n' */
+  const NIGHT = {}, FL = { '<': '>', '>': '<', '{': '}', '}': '{' }, fr = r => r.padEnd(W, ' ').slice(0, W).split('').reverse().map(c => FL[c] || c).join(''), fx = x => W - 1 - x, fc = L => L && L.map(q => [fx(q[0]), ...q.slice(1)]);
+  function night(m) {
+    if (NIGHT[m.id]) return NIGHT[m.id]; const N = Object.assign({}, m, { id: m.id + 'n', name: m.name, night: 1, q: (m.q || '').replace(/sang trái|sang phải/g, s => s === 'sang trái' ? 'sang phải' : 'sang trái'), diff: Math.min(.95, (m.diff || .72) + .1), pat: (m.pat || 1) * .88, burn: +((m.burn || 9) * .82).toFixed(1), rows: m.rows.map(fr) });
+    if (m.over) N.over = m.over.map(fr); if (m.over2) N.over2 = m.over2.map(fr); if (m.waves) N.waves = m.waves.map(w => ({ t: w.t, n: w.n + 1 }));
+    N.mech = (m.mech || []).map(k => { const o = Object.assign({}, k); if (k.seq) o.seq = k.seq.map(s => Object.assign({}, s, s.rows ? { rows: s.rows.map(fr) } : {}, s.over ? { over: s.over.map(fr) } : {})); if (k.path) o.path = fc(k.path); if (k.cells) o.cells = fc(k.cells); if (k.plates) o.plates = fc(k.plates); if (k.lamps) o.lamps = fc(k.lamps); if (k.cell) o.cell = fc([k.cell])[0]; if (k.groups) o.groups = k.groups.map(fc); if (k.pads) o.pads = k.pads.map(([a, b, x, y]) => [fx(a), b, fx(x), y]); if (k.type === 'sun') { o.from = W - k.from; o.to = W - k.to; } if (k.dirs) o.dirs = k.dirs.map(d => d.length > 2 || Array.isArray(d[0]) ? d.map(r => [r[0], -r[1], ...r.slice(2)]) : [-d[0], d[1]]); return o; });
+    return NIGHT[m.id] = N;
+  }
+  DM.mapById = id => { id = String(id); const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
+  DM.worldOf = id => { const b = String(id).replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
+  DM.night = night;
   Object.assign(DM, { HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);
