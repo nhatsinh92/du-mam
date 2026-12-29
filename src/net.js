@@ -39,22 +39,29 @@
   Links.ws = function (code, url) { return new Promise((res, rej) => { const u = (url || (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host) + '/ws?room=' + encodeURIComponent(code.toLowerCase()); let ws, done = 0, closed = 0, tries = 0, cur = null, id = null; const P = new Map(); const L = { kind: 'ws', set(o) { cur = o; if (ws && ws.readyState === 1 && ws.bufferedAmount < 60000) ws.send(JSON.stringify(o)); }, peers() { return [{ id, me: true, p: cur || {} }, ...[...P].map(([k, p]) => ({ id: k, me: false, p }))]; }, close() { closed = 1; ws && ws.close(); } }; const open = () => { ws = new WebSocket(u); ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m.hi) { id = m.hi; tries = 0; P.clear(); if (cur) ws.send(JSON.stringify(cur)); if (!done) { done = 1; res(L); } L.onstate && L.onstate(true); } else if (m.full) { closed = 1; if (!done) rej(new Error('Phòng đã đầy')); } else if (m.bye) P.delete(m.bye); else if (m.f) P.set(m.f, m.p); L.onchange && L.onchange(); }; ws.onclose = () => { if (closed) return; if (!done && tries >= 1) { closed = 1; rej(new Error('Không nối được máy chủ')); return; } tries++; L.onstate && L.onstate(false, 'đang nối lại...'); setTimeout(open, Math.min(4000, 400 * tries)); }; ws.onerror = () => { }; }; open(); }); };
   /* WebRTC qua PeerJS: bản đặt trên hosting tĩnh. Hình sao: một máy làm trạm (mang id của phòng) và chuyển tiếp presence.
      Trạm rớt thì các máy còn lại tự gọi lại; không ai bắt máy thì một máy nhận luôn id của phòng để làm trạm mới. */
-  Links.peer = async function (code, create, opt) {
+  // đường nối: hỏi địa chỉ ở hai nơi, và máy tiếp sóng công cộng của PeerJS cho mạng 4G chặn nối thẳng (cả UDP lẫn TCP). Không cần tài khoản.
+  const TU = ['eu-0', 'us-0'].map(x => 'turn:' + x + '.turn.peerjs.com:3478'), ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }, { urls: [...TU, TU[0] + '?transport=tcp'], username: 'peerjs', credential: 'peerjsp' }] };
+  const BLOCK = 'Đã thấy phòng nhưng mạng hai bên chặn nhau, hay gặp khi dùng 4G. Hãy vào chung một Wi-Fi, hoặc một người phát Wi-Fi từ điện thoại cho người kia, rồi vào phòng lại.';
+  /* note(lời): có thì khách kiên nhẫn chờ chủ phòng (điện thoại chủ đang mở Zalo/Messenger là trang bị treo); trả về false = người chơi đã thôi. */
+  Links.peer = async function (code, create, opt, note) {
+    opt = Object.assign({ config: ICE }, opt);
     if (!root.Peer) await new Promise((r, j) => { const s = document.createElement('script'); s.src = 'src/vendor/peerjs.min.js'; s.onload = r; s.onerror = () => j(new Error('Không tải được thư viện kết nối')); document.head.appendChild(s); });
     const base = 'dumam-v1-' + code.toLowerCase(), J = JSON.stringify, busy = c => c.dataChannel && c.dataChannel.bufferedAmount > 60000;
     return new Promise((res, rej) => {
-      const P = new Map(), C = new Map(); let cur = null, done = 0, bye = 0, hub = !!create, pr = null, id = '', tries = 0, tm = 0, rx = 0, late = 0;
+      const P = new Map(), C = new Map(); let cur = null, done = 0, bye = 0, hub = !!create, pr = null, id = '', tries = 0, tm = 0, rx = 0, late = 0, redo = 0, hid = 0; const t0 = Date.now(), arm = () => { clearTimeout(late); if (!done) late = setTimeout(() => fail(id && !hub ? BLOCK : 'Mạng yếu quá, chưa nối được. Thử lại nhé.'), 20000); };
       const say = (ok, m) => { L.onstate && L.onstate(ok, m); }, chg = () => { L.onchange && L.onchange(); }, send = (c, s) => { if (c.open) try { c.send(s); } catch (e) { } };
-      const L = { kind: 'peer', get hub() { return hub; }, set(o) { cur = o; const s = J([id, o]); for (const c of C.values()) if (!busy(c)) send(c, s); }, peers() { return [{ id, me: true, p: cur || {} }, ...[...P].map(([k, p]) => ({ id: k, me: false, p }))]; }, close() { bye = 1; clearTimeout(tm); clearTimeout(late); clearInterval(iv); pr && pr.destroy(); } };
+      const L = { kind: 'peer', get hub() { return hub; }, set(o) { cur = o; const s = J([id, o]); for (const c of C.values()) if (!busy(c)) send(c, s); }, peers() { return [{ id, me: true, p: cur || {} }, ...[...P].map(([k, p]) => ({ id: k, me: false, p }))]; }, close() { bye = 1; clearTimeout(tm); clearTimeout(late); clearInterval(iv); document.removeEventListener('visibilitychange', vis); pr && pr.destroy(); } };
+      // trang vừa được mở lại: báo danh lại ngay để bạn bè tìm thấy phòng
+      const vis = () => { if (document.hidden) { hid = Date.now(); return; } if (bye || !hub || !pr || pr.destroyed) return; try { if (!pr.disconnected && !C.size && hid && Date.now() - hid > 20000) pr.disconnect(); if (pr.disconnected) pr.reconnect(); } catch (e) { } }; document.addEventListener('visibilitychange', vis);
       const fin = () => { tries = 0; clearTimeout(tm); if (!done) { done = 1; clearTimeout(late); res(L); } else say(true); }, fail = m => { if (done || bye) return; L.close(); rej(new Error(m)); };
       const again = ms => { if (bye) return; clearTimeout(tm); tm = setTimeout(() => { if (bye) return; if (++tries > 80) { say(false, 'mất kết nối'); return; } if (tries % 2) dial(); else open(true); }, ms + Math.random() * 700); };
       const lost = c => { if (C.get(c.peer) !== c) return; C.delete(c.peer); if (hub) { P.delete(c.peer); for (const o of C.values()) send(o, J([c.peer, null])); chg(); } else { say(false, 'đang nối lại...'); again(250); } };
       const wire = c => {
         c.on('open', () => { if (!hub) { C.clear(); P.clear(); } C.set(c.peer, c); rx = Date.now(); if (cur) send(c, J([id, cur])); if (hub) for (const [k, p] of P) if (k !== c.peer) send(c, J([k, p])); if (!hub) fin(); });
         c.on('data', d => { let m; try { m = JSON.parse(d); } catch (e) { return; } if (!Array.isArray(m) || C.get(c.peer) !== c) return; rx = Date.now(); if (!hub && m[1] === null) P.delete(m[0]); else if (m[1]) { P.set(hub ? c.peer : m[0], m[1]); if (hub && !(m[1].i && m[1].st)) { const s = J([c.peer, m[1]]); for (const o of C.values()) if (o !== c && !busy(o)) send(o, s); } } chg(); });
-        c.on('close', () => lost(c)); c.on('error', () => lost(c));
+        const bad = () => { if (done || hub || bye) return lost(c); if (!redo++) { note && note('Mạng hơi khó, đang thử đường khác...'); dial(); } else fail(BLOCK); }; c.on('close', bad); c.on('error', bad);
       };
-      const dial = () => { if (!pr || pr.destroyed || pr.disconnected) { open(false); return; } wire(pr.connect(base, { reliable: false, serialization: 'raw' })); if (done) again(4000); };
+      const dial = () => { if (!pr || pr.destroyed || pr.disconnected) { open(false); return; } wire(pr.connect(base, { reliable: false, serialization: 'raw' })); if (done) again(4000); else arm(); };
       /* mở một Peer mới: asHub = xin id của phòng để làm trạm */
       const open = asHub => {
         const q = asHub ? new root.Peer(base, opt) : new root.Peer(opt); if (!asHub || !done) { if (pr && !pr.destroyed) pr.destroy(); pr = q; hub = asHub; } if (done) again(6000);
@@ -62,12 +69,12 @@
         q.on('connection', c => { if (hub && pr === q) wire(c); else c.close(); });
         q.on('disconnected', () => { if (bye || pr !== q || !hub) return; setTimeout(() => { if (!bye && pr === q && !q.destroyed && q.disconnected) try { q.reconnect(); } catch (e) { } }, 1500); });
         q.on('error', e => {
-          if (bye) return; const t = e.type; if (!done) { fail(t === 'unavailable-id' ? 'Mã phòng đang có người dùng' : t === 'peer-unavailable' ? 'Không thấy phòng ' + code.toUpperCase() + '. Kiểm tra lại mã nhé.' : /network|server|socket/.test(t) ? 'Không nối được máy chủ tìm phòng. Kiểm tra mạng rồi thử lại nhé.' : 'Lỗi kết nối (' + t + ')'); return; }
+          if (bye) return; const t = e.type; if (!done && t === 'peer-unavailable' && note && Date.now() - t0 < 80000) { clearTimeout(late); if (note('Chưa thấy phòng ' + code.toUpperCase() + '. Đang chờ chủ phòng mở lại game... Lâu quá thì kiểm tra lại mã nhé.') === false) { L.close(); rej(new Error('')); return; } tm = setTimeout(() => { if (!bye && !done) dial(); }, 1500); return; } if (!done) { if (redo && /webrtc|negotiation/.test(t)) return; fail(t === 'unavailable-id' ? 'Mã phòng đang có người dùng' : t === 'peer-unavailable' ? 'Không thấy phòng ' + code.toUpperCase() + '. Kiểm tra lại mã nhé.' : /network|server|socket/.test(t) ? 'Không nối được máy chủ tìm phòng. Kiểm tra mạng rồi thử lại nhé.' : 'Lỗi kết nối (' + t + ')'); return; }
           if (t === 'unavailable-id') { if (pr === q) { pr = null; hub = false; C.clear(); P.clear(); } q.destroy(); again(500); } else if (t === 'peer-unavailable') { if (!hub && !C.size) again(60); } else if (pr !== q) { q.destroy(); again(900); } else if (!hub && !C.size) again(900);
         });
       };
       const iv = setInterval(() => { if (hub || !done) return; for (const c of [...C.values()]) if (Date.now() - rx > 6000) { lost(c); try { c.close(); } catch (e) { } } }, 1000);
-      late = setTimeout(() => fail('Kết nối quá lâu, thử lại nhé.'), 15000); open(hub);
+      arm(); open(hub);
     });
   };
 

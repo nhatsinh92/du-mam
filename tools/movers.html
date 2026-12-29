@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#D9C39A"><canvas id="c" width="1400" height="1000"></canvas>
+<script src="../src/data.js"></script><script src="../src/art.js"></script><script src="../src/chars.js"></script><script src="../src/food.js"></script><script src="../src/stove.js"></script><script src="../src/movers.js"></script><script>
+const c = document.getElementById('c').getContext('2d'), M = DM.MOVE; DM.setArtScale(2.2); c.scale(1.75, 1.75); const t = 3.1, C = (k, o) => ({ kind: k, offset: o });
+[['bike', 0], ['bike', 1], ['car', 0], ['car', 1], ['cyclo', 0], ['cart', 0]].forEach(([k, o], i) => M.car(c, C(k, o / 7), 70 + i * 128, 80, i === 3 ? -1 : 1, 0, 0, t + i));
+[['bike', 0, 1], ['bike', 2, -1], ['car', 0, 1], ['car', 2, -1]].forEach(([k, o, y], i) => M.car(c, C(k, o / 7), 50 + i * 86, 180, 0, y, 0, t)); M.car(c, C('robo', 0), 400, 180, 1, 0, 0, t); M.car(c, C('crab', 0), 500, 180, 1, 0, 0, t); M.car(c, C('meteor', 0), 610, 205, 0, 1, 0, t); M.car(c, C('meteor', 0), 750, 180, 1, 0, 0, t);
+for (let i = 4; i >= 0; i--) M.lion(c, 290 - i * 58, 295, i, 5, t + .3, 1, 0); for (let i = 2; i >= 0; i--) M.lion(c, 390, 330 - 0 - (2 - i) * -0 - (i ? -i * 50 : 0) - 50, i, 3, t, 0, -1); for (let i = 2; i >= 0; i--) M.lion(c, 470, 330 - i * 50, i, 3, t, 0, 1); for (let i = 0; i < 4; i++) M.fish(c, 550 + i * 62, 270, i % 2 ? -1 : 1, i, t); for (let i = 0; i < 3; i++) M.ball(c, 560 + i * 90, 340, 32, i * .7);
+const it = { k: 'n', id: 'shrimp_b' }; for (let a = 0; a < 2; a++) [{ st: 1 }, { st: 2 }, { st: 3, it }, { st: 3 }].forEach((m, i) => M.thief(c, 60 + i * 90 + a * 390, 480, a, m, i % 2 ? -1 : 1, t + i * .1, null));
+</script>

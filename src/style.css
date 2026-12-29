@@ -13,7 +13,9 @@ button,input{font:inherit;color:inherit}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:12px}.grow{flex:1}.mut{color:var(--mut)}.ctr{text-align:center;justify-content:center}
 /* màn chính */
 .home{position:absolute;inset:0;display:grid;grid-template-columns:minmax(330px,44%) 1fr;pointer-events:none}
-.home .panel{pointer-events:auto;background:var(--red);border-right:5px solid var(--ink);padding:clamp(12px,2.6vh,30px) clamp(16px,3vw,44px);display:flex;flex-direction:column;gap:clamp(8px,1.7vh,16px);justify-content:safe center;overflow-y:auto;color:#fff;background-image:radial-gradient(circle at 50% 24%,#E8453C 0,#D62828 38%,#B81F24 100%)}
+.home .panel{pointer-events:auto;background:var(--red);border-right:5px solid var(--ink);padding:clamp(12px,2.6vh,30px) clamp(16px,3vw,44px);display:flex;flex-direction:column;gap:clamp(8px,1.7vh,16px);justify-content:safe center;overflow-y:auto;color:#fff;--gx:50%;--gy:27%;position:relative;background-image:repeating-conic-gradient(from 4deg at var(--gx) var(--gy),rgba(255,196,92,.17) 0 8.6deg,rgba(255,196,92,0) 9deg 17.6deg,rgba(255,196,92,.17) 18deg),radial-gradient(circle at var(--gx) var(--gy),#F0584A 0,#D62828 40%,#A81A20 100%)}
+.deco{position:absolute;top:0;left:0;right:0;pointer-events:none}.deco svg{display:block;width:100%;max-width:560px;margin:0 auto;overflow:visible}.deco .lt{animation:sway 3.4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}.home .logo{position:relative;animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-5px)}}@media (prefers-reduced-motion:reduce){.deco .lt,.home .logo{animation:none}}
+body.lo .home .panel{--gx:21%;--gy:46%}body.lo .deco{right:auto;width:43%}
 .home .logo{width:min(100%,460px);align-self:center;height:auto;display:block}
 .home .slogan{text-align:center;font-size:clamp(15px,1.5vw,19px);font-weight:700;color:#FFE9B8;margin-top:-6px}
 .seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}

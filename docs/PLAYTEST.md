@@ -34,3 +34,8 @@ Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tì
 - Âm thanh: chặn đỉnh êm dưới 0,97 (trước có lúc 1,25, dễ rè). `audiotest` đạt cả hai kiểu máy.
 - Tốc độ: 5-3 và 8-3 ngang bản trước (khoảng 11 đến 13 ms một khung khi vẽ bằng CPU).
 - Xem nhanh: `tools/food.html`, `tools/stove.html`.
+
+## Vòng hình ảnh 3 và mạng (29/12)
+- `src/movers.js`: vẽ lại xe máy, ô tô, xích lô, xe đẩy, robot, sao băng, cua, cá, bóng, lân, khỉ, người ngoài hành tinh. Xe máy và ô tô chạy dọc có dáng nhìn trước/sau. Xem `tools/movers.html`.
+- Màn hình chính: tia nắng, dây cờ và đèn lồng đung đưa (tắt khi máy bật giảm chuyển động).
+- Mạng: thêm máy tiếp sóng TCP; hai mạng chặn nhau thì báo rõ cách xử lý thay vì "quá lâu"; chủ phòng đang ở ứng dụng khác thì khách tự chờ tới 80 giây thay vì báo sai mã; chủ quay lại trang là phòng hiện lại ngay. Kiểm bằng `tools/joinfail.js`.
