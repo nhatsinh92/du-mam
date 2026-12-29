@@ -15,3 +15,8 @@ Cổng dịch chuyển: ký hiệu @, bước vào là sang cổng kia ngay; dò
 ## Vòng 5 (29/12): soi bản chạm trên điện thoại giả lập
 Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tìm được đều đã sửa: SE ngang không chọn được map; nhập sai mã phòng thành chủ phòng trống; lời hướng dẫn 1-1 tắt sớm; chạm lệch vài px mất cả hàng việc; chạm lại việc giữa hàng không bỏ được; tải lại trang mất phòng; khách không biết đang chờ chủ phòng; không báo ai rớt, ai lên làm chủ; vào lại thì trùng nhân vật; ném đồ cho bạn đang bận tay; màn thấp cắt nút; bot làm hộ ván học đầu.
 Đo trên 72 map (2 người): bot chỉ dùng chạm 44.085, bot thường 36.506.
+
+## Âm thanh (29/12, người chơi báo không nghe thấy gì)
+- Bản cũ chỉ bật tiếng ở `pointerdown`, mà điện thoại chỉ cho phát tiếng khi nhấc ngón tay. Màn hình chính im lặng, và sau cuộc gọi/khoá máy (iPhone báo `interrupted`) thì câm tới khi tải lại.
+- Nay: mở tiếng ở `pointerup/touchend/click`, hồi lại sau gián đoạn, dựng lại khi đồng hồ âm thanh đứng yên, iPhone gạt nút im lặng vẫn có tiếng (`audioSession = playback`, máy cũ dùng thẻ audio im lặng), Cài đặt có nút "Thử tiếng".
+- Kiểm: `node tools/audiotest.js` và `IOS=1 node tools/audiotest.js` (đo sóng ở đầu ra, cần trang ở :8099). Chạy ở mọi vòng cải thiện.
