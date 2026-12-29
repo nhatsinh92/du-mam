@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#E8D8BE"><canvas id="c" width="1400" height="1250"></canvas>
+<script src="../src/data.js"></script><script src="../src/art.js"></script><script src="../src/chars.js"></script><script src="../src/food.js" onerror="0"></script><script>
+const c = document.getElementById('c').getContext('2d'); DM.setArtScale(2.4); let i = 0; c.font = '12px sans-serif'; c.textAlign = 'center';
+for (const id in DM.NAMES) { const x = 52 + (i % 14) * 99, y = 50 + (i / 14 | 0) * 108; DM.icon(c, id, x, y, 1.9); c.fillStyle = '#3B2218'; c.fillText(id, x, y + 56); i++; } DM.icon(c, 'burnt', 52 + (i % 14) * 99, 50 + (i / 14 | 0) * 108, 1.9);
+i = 0; for (const r in DM.RECIPES) { const x = 60 + (i % 12) * 116, y = 620 + (i / 12 | 0) * 132; DM.dish(c, DM.RECIPES[r].parts, [r], x, y, 1.6); c.fillStyle = '#3B2218'; c.fillText(r, x, y + 62); i++; }
+i = 0; for (const [r, n] of [['phobo', 1], ['phobo', 2], ['phodb', 3], ['bmthit', 1], ['bmthit', 2], ['comtam', 2], ['goicuon', 2], ['lau', 2], ['lau', 3], ['bunrieu', 3]]) { DM.dish(c, DM.RECIPES[r].parts.slice(0, n), [r], 60 + i++ * 116, 1090, 1.5); } DM.plateStack(c, 4, 1240, 1110, 1.4); DM.dirtyStack(c, 3, 1330, 1110, 1.4);
+i = 0; for (const id of ['beef_c', 'egg_f', 'broth', 'rice_c', 'shrimp_b', 'tomato_c', 'fries', 'herb_c', 'bread']) DM.icon(c, id, 40 + i++ * 50, 1210, .86); i = 0; for (const r of ['phobo', 'bmthit', 'comtam', 'goicuon', 'lau', 'cahap']) DM.dish(c, DM.RECIPES[r].parts, [r], 540 + i++ * 60, 1210, .66);
+</script>

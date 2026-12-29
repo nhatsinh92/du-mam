@@ -27,3 +27,10 @@ Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tì
 - Cảnh: bóng chân quầy, vệt đèn lồng, nắng ở cửa, thảm và khăn trải bàn, cánh tủ.
 - Xem mẫu: `tools/chars.html` và `tools/chars.html#khach`. Mảng tô qua `vol()` được nhớ lại, tốc độ ngang bản cũ (`tools/perf.js 8-3`).
 - Trước khi đưa lên: `tools/pack.sh` (tự gắn `?v=` cho index.html).
+
+## Vòng hình ảnh 2: món ăn, nồi chảo, hiệu ứng nấu (29/12)
+- `src/food.js` vẽ lại toàn bộ nguyên liệu và 27 món; món đủ phần có cách bày riêng (bánh mì kẹp, phở có sợi, cá nguyên con...). `src/stove.js` vẽ nồi, chảo, vỉ, xửng, máy xay, thớt, bồn rửa, lửa, hơi, khói.
+- Hiệu ứng: nước sôi đổi màu theo món, chảo xóc đảo, dầu bắn, than hồng, mảnh cắt văng, sao và tia sáng khi xong món. Chữ thưởng tự xếp chồng, không đè nhau.
+- Âm thanh: chặn đỉnh êm dưới 0,97 (trước có lúc 1,25, dễ rè). `audiotest` đạt cả hai kiểu máy.
+- Tốc độ: 5-3 và 8-3 ngang bản trước (khoảng 11 đến 13 ms một khung khi vẽ bằng CPU).
+- Xem nhanh: `tools/food.html`, `tools/stove.html`.

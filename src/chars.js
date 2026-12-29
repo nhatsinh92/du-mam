@@ -13,6 +13,7 @@
   }
   // mỗi mảng chỉ tô một lần rồi dán lại: rẻ hơn nhiều trên điện thoại
   function vol(c, p, col, lw, k) { if (typeof p === 'string') p = P(p); const b = p.bx, X = (b[0] + b[2]) / 2, Y = (b[1] + b[3]) / 2; DM.blit(c, DM.sprite('v' + p.id + col + (lw || '') + '/' + (k || ''), Math.ceil(b[2] - b[0]) + 6, Math.ceil(b[3] - b[1]) + 6, g => { g.translate(-X, -Y); paint(g, p, col, lw, k); }), X, Y, 1); }
+  DM.VOL = { paint, vol, E, P };
   const limb = (c, x1, y1, x2, y2, col, w, bx, by) => { c.lineCap = 'round'; for (const [s, k] of [[INK, w + 4.8], [col, w]]) { c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo((x1 + x2) / 2 + (bx || 0), (y1 + y2) / 2 + (by || 0), x2, y2); c.strokeStyle = s; c.lineWidth = k; c.stroke(); } };
   const dot = (c, x, y, r, col) => { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = col; c.fill(); }, ov = (c, x, y, a, b, col) => { c.beginPath(); c.ellipse(x, y, a, b, 0, 0, TAU); c.fillStyle = col; c.fill(); };
 
