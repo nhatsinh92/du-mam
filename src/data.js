@@ -1,0 +1,88 @@
+/* Dữ liệu nguyên liệu, chế biến, món ăn. Thêm món = thêm dữ liệu, không sửa sim. */
+(function (root) {
+  'use strict';
+  const DM = root.DM = root.DM || {};
+  // Chữ thường trên map = thùng nguyên liệu (k dành cho bàn khách)
+  const CRATES = {
+    a: 'bread', b: 'beef', c: 'tomato', d: 'melon', e: 'egg', f: 'fish', g: 'rice', h: 'onion', i: 'paper',
+    j: 'tea', l: 'herb', m: 'pork', n: 'pho', o: 'dough', p: 'chicken', q: 'coffee', r: 'ice', s: 'milk',
+    t: 'shrimp', u: 'bun', v: 'bean', w: 'bone', x: 'mango', y: 'pearl', z: 'potato'
+  };
+  const NAMES = {
+    bread: 'bánh mì', beef: 'thịt bò', beef_c: 'bò thái', beef_f: 'bò áp chảo', beef_s: 'bò kho', tomato: 'cà chua', tomato_c: 'cà chua cắt',
+    melon: 'dưa hấu', melon_c: 'dưa cắt', melon_j: 'nước dưa', egg: 'trứng', egg_f: 'trứng ốp', fish: 'cá', fish_c: 'cá phi lê', fish_h: 'cá hấp', fish_f: 'cá chiên',
+    rice: 'gạo', rice_c: 'cơm', rice_h: 'xôi', onion: 'hành lá', onion_c: 'hành cắt', paper: 'bánh tráng', tea: 'lá trà', tea_b: 'trà',
+    herb: 'rau', herb_c: 'rau cắt', pork: 'thịt heo', pork_c: 'heo thái', pork_g: 'heo nướng', pho: 'bánh phở', pho_b: 'phở trụng',
+    dough: 'bột', dough_k: 'bột nhào', bao: 'bánh bao', crust: 'vỏ bánh nướng', chicken: 'gà', chicken_c: 'gà chặt', chicken_f: 'gà rán',
+    coffee: 'cà phê hạt', coffee_b: 'cà phê', ice: 'đá', ice_c: 'đá bào', milk: 'sữa', shrimp: 'tôm', shrimp_b: 'tôm luộc',
+    bun: 'bún', bun_b: 'bún trụng', bean: 'đậu xanh', bean_b: 'đậu nhừ', bone: 'xương', broth: 'nước dùng', mango: 'xoài', mango_c: 'xoài cắt', mango_j: 'xoài xay',
+    pearl: 'trân châu', pearl_b: 'trân châu chín', potato: 'khoai', potato_c: 'khoai cắt', fries: 'khoai chiên'
+  };
+  // verb theo trạm. burn: có cháy không. hot: có thể bốc lửa
+  const STATIONS = {
+    C: { verb: 'cut', name: 'thớt', active: true },
+    P: { verb: 'boil', name: 'nồi', cook: true, burn: true },
+    N: { verb: 'fry', name: 'chảo', cook: true, burn: true },
+    G: { verb: 'grill', name: 'vỉ nướng', cook: true, burn: true },
+    H: { verb: 'steam', name: 'xửng hấp', cook: true, burn: false },
+    X: { verb: 'blend', name: 'máy xay', cook: true, burn: false }
+  };
+  const T = {};
+  const tr = (from, verb, out, t, extra) => { T[from + '|' + verb] = Object.assign({ out, t }, extra || {}); };
+  tr('beef', 'cut', 'beef_c', 2); tr('tomato', 'cut', 'tomato_c', 1.6); tr('melon', 'cut', 'melon_c', 1.8); tr('fish', 'cut', 'fish_c', 2);
+  tr('onion', 'cut', 'onion_c', 1.4); tr('herb', 'cut', 'herb_c', 1.4); tr('pork', 'cut', 'pork_c', 2); tr('dough', 'cut', 'dough_k', 2.2);
+  tr('chicken', 'cut', 'chicken_c', 2.2); tr('mango', 'cut', 'mango_c', 1.8); tr('potato', 'cut', 'potato_c', 1.8);
+  tr('rice', 'boil', 'rice_c', 8); tr('tea', 'boil', 'tea_b', 5); tr('pho', 'boil', 'pho_b', 5); tr('bun', 'boil', 'bun_b', 5);
+  tr('shrimp', 'boil', 'shrimp_b', 5); tr('pearl', 'boil', 'pearl_b', 7); tr('bean', 'boil', 'bean_b', 7); tr('beef_c', 'boil', 'beef_s', 9);
+  tr('bone', 'boil', 'broth', 11, { n: 3 });
+  tr('egg', 'fry', 'egg_f', 4.5); tr('fish_c', 'fry', 'fish_f', 6); tr('chicken_c', 'fry', 'chicken_f', 7); tr('potato_c', 'fry', 'fries', 5.5); tr('beef_c', 'fry', 'beef_f', 5);
+  tr('pork_c', 'grill', 'pork_g', 7); tr('dough_k', 'grill', 'crust', 7);
+  tr('fish_c', 'steam', 'fish_h', 8); tr('dough_k', 'steam', 'bao', 9); tr('rice', 'steam', 'rice_h', 10);
+  tr('melon_c', 'blend', 'melon_j', 3); tr('mango_c', 'blend', 'mango_j', 3); tr('coffee', 'blend', 'coffee_b', 4); tr('ice', 'blend', 'ice_c', 2.5);
+  // vessel: đĩa | tô | ly (chỉ khác hình)
+  const R = {
+    dua: { name: 'Dưa hấu đĩa', v: 'dia', parts: ['melon_c'] },
+    goi: { name: 'Gỏi vườn', v: 'dia', parts: ['herb_c', 'tomato_c'] },
+    bmtrung: { name: 'Bánh mì trứng', v: 'dia', parts: ['bread', 'egg_f'] },
+    bmthit: { name: 'Bánh mì thịt nướng', v: 'dia', parts: ['bread', 'pork_g', 'herb_c'] },
+    bokho: { name: 'Bò kho bánh mì', v: 'to', parts: ['beef_s', 'bread'] },
+    bone_: { name: 'Bò né', v: 'dia', parts: ['beef_f', 'egg_f', 'bread'] },
+    comtam: { name: 'Cơm tấm sườn trứng', v: 'dia', parts: ['rice_c', 'pork_g', 'egg_f'] },
+    comga: { name: 'Cơm gà rán', v: 'dia', parts: ['rice_c', 'chicken_f'] },
+    phobo: { name: 'Phở bò', v: 'to', parts: ['pho_b', 'beef_c', 'broth'] },
+    phodb: { name: 'Phở đặc biệt', v: 'to', parts: ['pho_b', 'beef_c', 'broth', 'onion_c'] },
+    buncha: { name: 'Bún chả', v: 'to', parts: ['bun_b', 'pork_g', 'herb_c'] },
+    bunrieu: { name: 'Bún riêu tôm', v: 'to', parts: ['bun_b', 'broth', 'shrimp_b', 'tomato_c'] },
+    goicuon: { name: 'Gỏi cuốn', v: 'dia', parts: ['paper', 'shrimp_b', 'herb_c'] },
+    lau: { name: 'Lẩu tôm', v: 'to', parts: ['broth', 'shrimp_b', 'herb_c', 'tomato_c'] },
+    cahap: { name: 'Cá hấp hành', v: 'dia', parts: ['fish_h', 'onion_c'] },
+    cakhoai: { name: 'Cá khoai chiên', v: 'dia', parts: ['fish_f', 'fries'] },
+    khoai: { name: 'Khoai chiên', v: 'dia', parts: ['fries'] },
+    banhbao: { name: 'Bánh bao', v: 'dia', parts: ['bao'] },
+    xoiga: { name: 'Xôi gà', v: 'dia', parts: ['rice_h', 'chicken_f'] },
+    xoidau: { name: 'Xôi đậu xanh', v: 'dia', parts: ['rice_h', 'bean_b'] },
+    trungthu: { name: 'Bánh trung thu', v: 'dia', parts: ['crust', 'bean_b'] },
+    sinhtodua: { name: 'Nước ép dưa', v: 'ly', parts: ['melon_j'] },
+    sinhtoxoai: { name: 'Sinh tố xoài', v: 'ly', parts: ['mango_j', 'milk'] },
+    trada: { name: 'Trà đá', v: 'ly', parts: ['tea_b', 'ice'] },
+    trasua: { name: 'Trà sữa trân châu', v: 'ly', parts: ['tea_b', 'milk', 'pearl_b'] },
+    caphe: { name: 'Cà phê sữa', v: 'ly', parts: ['coffee_b', 'milk'] },
+    cheda: { name: 'Chè đậu đá bào', v: 'ly', parts: ['bean_b', 'ice_c', 'milk'] }
+  };
+  // chuỗi tạo ra từng nguyên liệu: {id: {from, verb, t}}
+  const MADE = {};
+  for (const k in T) { const [from, verb] = k.split('|'); MADE[T[k].out] = { from, verb, t: T[k].t, n: T[k].n || 1 }; }
+  function chain(id) { const out = []; let c = id; while (MADE[c]) { out.unshift(MADE[c]); c = MADE[c].from; } return out; }
+  function rawOf(id) { let c = id; while (MADE[c]) c = MADE[c].from; return c; }
+  for (const k in R) {
+    const r = R[k]; r.id = k; let steps = 0, cost = 6;
+    for (const p of r.parts) {
+      const ch = chain(p); cost += 2.2;
+      for (const s of ch) { steps++; cost += s.verb === 'cut' ? s.t + 1.6 : (2.4 + s.t * 0.22) / (s.n > 1 ? 2 : 1); }
+    }
+    r.steps = steps; r.cost = cost; r.price = Math.round((8 + 4 * r.parts.length + 3 * steps) / 5) * 5;
+  }
+  const VERB_TILE = { cut: 'C', boil: 'P', fry: 'N', grill: 'G', steam: 'H', blend: 'X' };
+  Object.assign(DM, { CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE });
+  if (typeof module !== 'undefined') module.exports = DM;
+})(typeof window !== 'undefined' ? window : globalThis);

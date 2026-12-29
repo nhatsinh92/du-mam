@@ -1,0 +1,25 @@
+// node tools/lint.js [mapId...]  — kiểm tra map có chơi được không
+const DM = require('../src/bot.js'), fs = require('fs'); const { W, H, RECIPES, CRATES, VERB_TILE } = DM;
+if (!DM.WORLDS) fs.readdirSync(__dirname + '/../src/maps').sort().forEach(f => require('../src/maps/' + f));
+function lint(map) {
+  const E = [], Wn = []; const bad = m => E.push(m), warn = m => Wn.push(m);
+  if (map.rows.length !== H) bad('phải có đúng 10 hàng, đang có ' + map.rows.length); map.rows.forEach((r, y) => { if (r.length !== W) bad(`hàng ${y} dài ${r.length} (cần 16): "${r}"`); }); if (map.over) { if (map.over.length > H) bad('over quá 10 hàng'); map.over.forEach((r, y) => { if (r.length > W) bad(`over hàng ${y} dài ${r.length} > 16`); }); }
+  for (const m of map.mech || []) if (m.type === 'phase') m.seq.forEach((s, i) => { if (s.rows) { if (s.rows.length !== H) bad(`pha ${i} có ${s.rows.length} hàng`); s.rows.forEach((r, y) => { if (r.length !== W) bad(`pha ${i} hàng ${y} dài ${r.length}: "${r}"`); for (let x = 0; x < W; x++) if ((r[x] === 'k') !== ((map.rows[y] || '')[x] === 'k')) bad(`pha ${i}: bàn khách phải cố định (${x},${y})`); }); } });
+  if (E.length) return { E, Wn }; const M = DM.compile(map); if (!M.doors.length) bad('thiếu cửa khách E'); if (!M.tables.length) bad('thiếu bàn k'); map.menu.forEach(r => { if (!RECIPES[r]) bad('không có món ' + r); }); if (E.length) return { E, Wn };
+  if ((map.rows.join('').match(/@/g) || []).length < 4) bad('cần đúng 4 ô xuất phát @');
+  const legal = '#.=CPNGHXDUTEYk~@'; M.phases.forEach((p, i) => { for (const ch of p.grid) if (legal.indexOf(ch) < 0 && !DM.isCrate(ch)) bad(`pha ${i}: ký tự lạ "${ch}"`); for (const ch of p.over) if (" ><^v*,s!{}AV123456789".indexOf(ch) < 0) bad(`over ký tự lạ "${ch}"`); });
+  // hợp các ô chạm tới được qua mọi pha, cổng mở, cầu gạt cả 2 phía, từ điểm xuất phát
+  const G = DM.create(map, { players: [{}], pre: 0 }), S = G.S, B = new DM.Brain(G); const reach = new Set(), touch = new Set(); const c0 = M.starts.map(([x, y]) => y * W + x); c0.forEach(c => reach.add(c));
+  const phs = M.phases.map((_, i) => i); let grow = true; const spread = () => { const q = [...reach]; const nb = B.topo().nb, wk = B.topo().walk; const seen = new Set(q.filter(c => wk[c])); const st = [...seen]; while (st.length) { const u = st.pop(); for (const [d, e] of nb[u]) for (const v of [d, e]) if (!seen.has(v)) { seen.add(v); st.push(v); } } let n = 0; seen.forEach(c => { if (!reach.has(c)) { reach.add(c); n++; } B.topo().adj; }); for (const c of seen) for (const d of [1, -1, W, -W]) { const t = c + d; if (t >= 0 && t < W * H && DM.interactive(DM.tile(G, t))) touch.add(S.ph + ':' + t); } return n; };
+  // với 1 người: cổng giữ được 9s nên coi là mở nếu chạm được nút
+  while (grow) { grow = false; for (const ph of phs) for (const sw of [0, 1]) for (const gt of [0, 1]) { S.ph = ph; S.sw = sw; S.gates = M.gates.map((g, i) => gt && g.plates && g.plates.some(([x, y]) => reach.has(y * W + x)) ? 9 : 0); B.stamp = ''; if (spread()) grow = true; } }
+  const tiles = {}; touch.forEach(k => { const [p, c] = k.split(':'); const ch = M.phases[+p].grid[+c]; (tiles[ch] = tiles[ch] || new Set()).add(+c); });
+  const need = new Set(['D']); map.menu.forEach(r => RECIPES[r] && RECIPES[r].parts.forEach(p => { DM.chain(p).forEach(s => need.add(VERB_TILE[s.verb])); const raw = DM.rawOf(p); const L = Object.keys(CRATES).find(k => CRATES[k] === raw); const fed = (map.mech || []).some(m => m.type === 'feed' && m.items.includes(raw)); if (!fed) need.add(L); })); if (map.dirty) need.add('U');
+  need.forEach(ch => { if (!tiles[ch]) bad(`trạm/thùng "${ch}" (${CRATES[ch] || (DM.STATIONS[ch] || {}).name || ch}) thiếu hoặc không ai tới được`); });
+  M.phases.forEach((p, i) => { for (let c = 0; c < W * H; c++) { const ch = p.grid[c]; if (DM.interactive(ch) && ch !== '=' && !(tiles[ch] && tiles[ch].has(c))) warn(`"${ch}" ở (${c % W},${c / W | 0}) pha ${i} không ai tới được (trang trí?)`); if (DM.isCrate(ch) && !M.useful[CRATES[ch]]) warn(`thùng ${CRATES[ch]} (${c % W},${c / W | 0}) không dùng trong thực đơn`); } });
+  M.tables.forEach((t, i) => { let ok = false; for (let j = 0; j < t.w; j++) if (tiles.k && tiles.k.has(t.y * W + t.x + j)) ok = true; if (!ok) bad(`bàn ${i} (${t.x},${t.y}) không ai tới được`); });
+  if (!tiles.T) warn('không có thùng rác T'); if (!(map.name && map.q)) warn('thiếu name/q'); if (map.menu.some(r => RECIPES[r].parts.includes('broth')) && (!tiles.P || tiles.P.size < 2)) warn('món nước dùng nên có ≥2 nồi');
+  return { E, Wn };
+}
+module.exports = lint;
+if (require.main === module) { const ids = process.argv.slice(2); let bad = 0; DM.WORLDS.forEach(w => w.maps.forEach(m => { if (ids.length ? !ids.some(i => m.id === i || m.id.startsWith(i + '-')) : w.id === 'test') return; const r = lint(m); if (r.E.length) bad++; if (r.E.length || r.Wn.length) console.log(m.id, m.name || '', r.E.map(e => '\n  LỖI ' + e).join(''), r.Wn.map(e => '\n  nhắc: ' + e).join('')); else console.log(m.id, m.name, 'OK'); })); process.exit(bad ? 1 : 0); }

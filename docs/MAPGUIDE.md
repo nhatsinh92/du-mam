@@ -1,0 +1,34 @@
+# Cách làm map ĐỦ MÂM!
+Mỗi thế giới là 1 file `src/maps/wN.js` (xem w1.js làm mẫu khung file). Map = dữ liệu:
+```js
+{ id:'2-1', name:'Sông Chia Đôi', q:'Câu gợi ý 1 dòng hiện trước ván (≤70 ký tự, nói với người chơi)',
+  menu:['goi','phobo'], time:180, party:2, dirty:false, diff:.6, rows:[10 chuỗi 16 ký tự], over:[...], mech:[...] }
+```
+- `party` số khách tối đa/bàn (1-4). `dirty:true` = có đĩa bẩn phải rửa (cần bồn U), `plates:n` giới hạn số đĩa. `diff` .45 (dễ) → .85 (khó): hệ số nhịp khách so với mức bão hoà của bot.
+- `pat` hệ số kiên nhẫn (mặc định 1). `burn` giây trước khi cháy (mặc định 9). `fast` hệ số nấu nhanh. `noThrow:true` cấm ném. `forget:5` phiếu chỉ hiện 5s. `guests:{vip:.2,slow:.15,group:.2}` khách đặc biệt. `waves:[{t:5,n:3},...]` khách theo đợt (thay cho nhịp thường).
+## Ký tự `rows`
+`#` tường/vật trang trí cao (chặn ném) · `.` sàn · `@` sàn + điểm xuất phát (cần ≥4) · `=` quầy (để được mọi thứ, chuyền tay qua được) · `C` thớt · `P` nồi · `N` chảo · `G` vỉ nướng · `H` xửng · `X` máy xay · `D` chồng đĩa · `U` bồn rửa · `T` thùng rác · `E` cửa khách (đặt ở mép map) · `k` bàn khách (1 ô = 2 ghế, `kk` liền ngang = 4 ghế) · `~` nước/vực (không đi được, ném qua được) · `Y` cần gạt.
+Thùng nguyên liệu: a bánh mì, b bò, c cà chua, d dưa hấu, e trứng, f cá, g gạo, h hành, i bánh tráng, j trà, l rau, m heo, n bánh phở, o bột, p gà, q cà phê, r đá, s sữa, t tôm, u bún, v đậu xanh, w xương, x xoài, y trân châu, z khoai.
+Tương tác được với ô kề 4 hướng. Góc phòng không với tới được: đừng đặt trạm ở góc.
+## Lớp `over` (10 chuỗi, dấu cách = không có gì)
+`> < ^ v` băng chuyền/dòng chảy (trên sàn: đẩy người; trên `=`: chở đồ sang ô kế) · `*` băng trơn · `,` bùn chậm · `!` mặt đường (chỉ để vẽ) · `s` ngoài trời (dính mưa) · `{ } A V` lối một chiều: chỉ đi trái/phải/lên/xuống · `1`..`9` cặp số: trên sàn = cổng dịch chuyển người, trên `=` = ống chuyển đồ. `over2` = lớp thay thế khi cần gạt Y bật (đảo băng chuyền...).
+## `mech`
+- `{type:'phase', warn:3, seq:[{t:25},{t:25,rows:[10 chuỗi],over:[...]}]}` đổi bố cục theo giờ, lặp vòng (seq[0] không có rows = dùng rows gốc). Bàn `k` phải giữ nguyên vị trí. Đồ trên trạm biến mất được cất và trả lại khi trạm hiện lại.
+- `{type:'car', path:[[x,y],[x,y],...], period:9, offset:4, speed:6, len:1.2, w:.9, kind:'bike|car|train|boat|lion|cart|cyclo'}` tông thì choáng 0.9s, không rơi đồ. path được bắt đầu ngoài map (-2 hoặc 17); đường đi nên là sàn, ở mép map để `.` cho xe chui ra (người không ra khỏi map được).
+- `{type:'gate', cells:[[x,y]], plates:[[x,y]], hold:2.5}` cửa mở khi có người đứng nút (ô của cells phải là '.'); hoặc `{type:'gate', cells, sw:1}` mở khi cần gạt ở trạng thái 1 (sw:0 = mở khi trạng thái 0).
+- `{type:'power', groups:[[[x,y],..],[[x,y],..]]}` + `Y`: chỉ 1 nhóm bếp có điện. · `{type:'sun', from:3, to:12, width:6, period:15}` trạm nấu chỉ chạy trong vệt nắng.
+- `{type:'wind', period:12, force:1.5, dirs:[[1,0],[0,0],[-1,0]]}` (hoặc mỗi dir là danh sách [[y0,dx,dy,y1],...] theo dải hàng). · `{type:'rain', period:45, dur:15}` + ô over `s`: bàn ngoài trời mất kiên nhẫn x2, vỉ G ngoài trời tắt.
+- `{type:'dark', r:2.6, lamps:[[x,y,r],...], period:25, dur:8}` tối (bỏ period = tối suốt). · `{type:'crumble', cells:[[x,y]..], uses:3, regrow:18}` cầu sập sau n lượt (cells phải là '.', giữ ≥1 lối khác hoặc nhiều cầu).
+- `{type:'feed', cell:[x,y], items:['herb','tomato'], period:2.5}` nhả nguyên liệu lên quầy/băng chuyền tại ô đó (tên trong src/data.js CRATES). · `{type:'shift', period:20}` đổi cặp 4 cổng dịch chuyển. · `{type:'fire'}` lửa lan sang bếp kề.
+## Món (id trong menu)
+dua goi bmtrung bmthit bokho bone_ comtam comga phobo phodb buncha bunrieu goicuon lau cahap cakhoai khoai banhbao xoiga xoidau trungthu sinhtodua sinhtoxoai trada trasua caphe cheda — công thức trong src/data.js.
+## Luật thiết kế
+1. Mỗi map trả lời MỘT câu hỏi phối hợp; khác hẳn map khác. Tối đa 2 cơ chế (map cuối được nhiều hơn).
+2. Một người chơi cũng phải tự đi hết được (có thể chậm). Linter kiểm tra.
+3. Lối đi chính rộng 2 ô; lối 1 ô chỉ khi đó là chủ đích. Có 4-8 bàn. Bếp phải có vài ô `=` trống để đặt tạm.
+4. Dùng hết không gian, bố cục đẹp, cân, đọc được ngay: cụm trạm hợp lý, không rải bừa. `#` cũng là chỗ trang trí tường/cây, đừng để khối # thừa quá lớn.
+5. Số trạm mỗi loại thường 2-3 cho 4 người. Món có nước dùng (phobo, phodb, bunrieu, lau) cần ≥2 nồi, tốt nhất 3.
+## Kiểm tra
+- `node tools/lint.js 2` (cả thế giới) hoặc `2-1`. Phải hết LỖI; các "nhắc" nên xử lý.
+- `node tools/tune.js 2-1 2-2` in báo cáo bot 1-4 người. Mục tiêu: bot giỏi không bỏ quá ~1.5 khách; số món tăng rõ theo số người (4 người ≥1.6 lần 1 người); không "ÍT MÓN"; spread không có số gần 0.
+- `node tools/stuck.js 2-1 4` tìm chỗ cả đội bot kẹt.
