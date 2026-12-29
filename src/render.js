@@ -1,7 +1,7 @@
 /* Dựng cảnh: sàn, khối, đồ vật, người, khách, xe, thời tiết, ánh sáng, HUD. Chỉ đọc state, không sửa. */
 (function (root) {
   'use strict';
-  const DM = root.DM, { W, H, shade, G2, RECIPES, STATIONS } = DM, { el, rr, pl, pt, ln, arc } = G2, T = 64, OY = 104, VW = W * T, VH = OY + H * T, INK = DM.PAL.ink, TAU = Math.PI * 2;
+  const DM = root.DM, { W, H, shade, G2, RECIPES, STATIONS } = DM, { el, rr, pl, pt, ln, arc } = G2, T = 64, OY = 78, VW = W * T, VH = OY + H * T, INK = DM.PAL.ink, TAU = Math.PI * 2;
   const FONT = '"Baloo 2","Nunito","Segoe UI",system-ui,sans-serif';
   const TH = DM.THEMES = {
     hem: { bg: '#F3C98B', floor: ['#EFD9B4', '#E6CCA2'], line: '#D3B483', wall: '#E9A93C', top: '#C9822B', trim: '#3F7D5A', ctr: '#9C5F34', ctop: '#E8D8BE', road: '#8D8377', light: ['#FFD98A', .10], night: 0, accent: '#D62828' },

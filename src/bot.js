@@ -22,7 +22,7 @@
     const R = []; for (let c = 0; c < n; c++) if (walk[c] && comp[c] < 0) { const f = reachF(c); comp[c] = k; for (let d = 0; d < n; d++) if (walk[d] && comp[d] < 0 && f[d] && reachF(d)[c]) comp[d] = k; R.push(f); k++; }
     // reach[comp] = tập ô đi tới được (kể cả một chiều)
     const adj = c => { const out = []; const x = c % W, y = c / W | 0; for (const [dx, dy] of N4) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const d = Y * W + X; if (walk[d] && !blockStand(G, d)) out.push(d); } return out; };
-    const touch = (kk, c) => adj(c).some(d => R[kk][d]);
+    const touch = (kk, c) => kk >= 0 && !!R[kk] && adj(c).some(d => R[kk][d]);
     // quầy chuyền: from vùng a -> vùng b qua ô đặt cell
     const hand = []; for (let c = 0; c < n; c++) { const ch = DM.tile(G, c); if (ch !== '=' && ch !== 'C') continue; const outs = follow(G, c); for (let a = 0; a < k; a++) if (touch(a, c)) for (const o of outs) for (let b = 0; b < k; b++) if (b !== a && touch(b, o) ) hand.push([a, b, c]); }
     this.tp = { walk, nb, comp, R, k, adj, touch, hand, gated }; this.hops = {}; return this.tp;
@@ -161,6 +161,11 @@
     if (G.M.cars.length) { const nowD = danger(G, p.x, p.y, 0, .5); if (!nowD && danger(G, DM.cx(first), DM.cy(first), 0, .62)) return this.idle(bt, p, out); }
     this.steer(p, out, tx, ty, .06); if (bt.sk.dash && p.dcd <= 0 && D.d[goal] > 3.5 && second >= 0 && Math.abs(p.fx * (tx - p.x) + p.fy * (ty - p.y)) > .6 && (Math.abs(p.fx) > .97 || Math.abs(p.fy) > .97) && !G.M.cars.length && !G.M.crumble && DM.over(G, bt.Dc) === ' ') { bt.d++; out.d = bt.d; }
     if (Math.hypot(p.x - bt.lx, p.y - bt.ly) < .02) { bt.stuck += DT; if (bt.stuck > .5) { const s = Math.sin(S.tick * .9 + i * 2); out.x += s; out.y += Math.cos(S.tick * 1.3 + i); } if (bt.stuck > 1.6) { bt.job = null; bt.stuck = 0; } } else bt.stuck = 0; bt.lx = p.x; bt.ly = p.y; return out;
+  };
+  /* đi từng bước tới ô c (đứng cạnh rồi quay mặt vào nếu c là trạm); null = không có đường. Dùng cho công cụ agent chơi. */
+  Brain.prototype.walk = function (i, c) {
+    const G = this.G, p = G.S.P[i], T = this.topo(), D = this.dist(p), at = DM.cellAt(p.x, p.y), out = { x: 0, y: 0 }; let goal = c; if (DM.solid(G, c)) { const s = standFor(T, D, c); if (!s) return null; goal = s.c; const dx = DM.cx(c) - p.x, dy = DM.cy(c) - p.y; if (at === goal && Math.hypot(DM.cx(goal) - p.x, DM.cy(goal) - p.y) < .3) { const h = Math.abs(dx) > Math.abs(dy); return [h ? Math.sign(dx) * .55 : 0, h ? 0 : Math.sign(dy) * .55]; } }
+    if (D.d[goal] > 1e8) return null; let tx = DM.cx(goal), ty = DM.cy(goal); if (at !== goal) { let q = goal, f = -1; while (D.prev[q] >= 0) { f = D.step[q]; if (D.prev[q] === at) break; q = D.prev[q]; } if (f < 0) return null; tx = DM.cx(f); ty = DM.cy(f); if (G.M.cars.length && !danger(G, p.x, p.y, 0, .5) && danger(G, tx, ty, 0, .62)) return [0, 0]; } this.steer(p, out, tx, ty, .05); return [out.x, out.y];
   };
   Brain.prototype.sig = function (p, j) { return p.h ? p.h.k + (p.h.id || (p.h.p || []).join()) : '-'; };
   Brain.prototype.still = function (bt, p) { const j = bt.job; if (this.sig(p, j) !== bt.sig) return false; if (j.c >= 0) { const r = DM.resolve(this.G, p, j.btn, j.c); return !!(r && r.a); } return true; };
