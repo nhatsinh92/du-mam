@@ -1,7 +1,7 @@
 /* Ứng dụng: màn hình, luồng chơi, lưu tiến độ. */
 (function (root) {
   'use strict';
-  const DM = root.DM, I = DM.input, Au = DM.audio, $ = s => document.querySelector(s), ui = $('#ui'), cv = $('#cv'), R = new DM.Renderer(cv), DPR = () => Math.min(2, root.devicePixelRatio || 1);
+  const DM = root.DM, I = DM.input, Au = DM.audio, $ = s => document.querySelector(s), ui = $('#ui'), cv = $('#cv'), R = new DM.Renderer(cv), DPR = () => Math.min(cap, root.devicePixelRatio || 1); let cap = 2, slow = 0;
   // ---------- lưu ----------
   const SK = 'dumam1'; let sv = {}; try { sv = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { }
   sv = Object.assign({ name: '', ch: 0, name2: '', ch2: 1, bots: 1, stars: {}, best: {}, last: '1-1', seen: {}, cid: Math.random().toString(36).slice(2, 10) }, sv); sv.opt = Object.assign({ sfx: .8, mus: .5, tips: 1, shake: 1, all: 0, sk: 'thuong' }, sv.opt); const save = () => { try { localStorage.setItem(SK, JSON.stringify(sv)); } catch (e) { } }; Au.vol({ sfx: sv.opt.sfx, mus: sv.opt.mus });
@@ -101,7 +101,7 @@
   // ---------- vòng lặp ----------
   let last = performance.now(), acc = 0, cnt3 = 0; const DT = 1 / 30;
   function tickAll() { I.poll(); const s = A.sess; if (!s) return; const inp = I.enabled && !A.pause ? I.read() : I.ctl.map(() => null).map((_, n) => { const q = I.read()[n]; return { x: 0, y: 0, a: q.a, b: q.b, d: q.d }; }); if (s.G && s.isHost && s.G.S.pre > 3.5) s.G.S.pre = 99; s.tick(inp); }
-  function frame(now) { requestAnimationFrame(frame); let dt = Math.min(.1, (now - last) / 1000); last = now; acc += dt; let n = 0; while (acc >= DT && n < 4) { acc -= DT; n++; tickAll(); if (A.att && A.scr === 'home') { const G = A.att.G; DM.step(G, G.S.P.map((p, i) => A.att.br.input(i, 'gioi'))); if (G.S.over) { attract(); break; } } } if (n === 4) acc = 0; draw(dt); }
+  function frame(now) { requestAnimationFrame(frame); let dt = Math.min(.1, (now - last) / 1000); last = now; acc += dt; let n = 0; slow = slow * .985 + dt * .015; if (slow > .03 && cap > 1 && A.scr === 'play' && !document.hidden) { cap = cap > 1.5 ? 1.5 : 1; slow = 0; resize(); } while (acc >= DT && n < 4) { acc -= DT; n++; tickAll(); if (A.att && A.scr === 'home') { const G = A.att.G; DM.step(G, G.S.P.map((p, i) => A.att.br.input(i, 'gioi'))); if (G.S.over) { attract(); break; } } } if (n === 4) acc = 0; draw(dt); }
   function draw(dt) {
     if (A.scr === 'play' && A.sess.G) { const G = A.sess.G, S = G.S; const mine = A.sess.mine(); const hints = {}; if (sv.opt.tips) mine.forEach((i, n) => { const L = I.label(n); hints[i] = { a: L.a, b: L.b }; }); R.draw(G, { me: mine, dt, theme: A.theme, hints, tips: sv.opt.tips && !I.touch, noShake: !sv.opt.shake, pre: S.pre }); R.events(G, mine.length === 1 ? mine[0] : -1, snd); if (S.pre <= 3.5 && briefEl) { briefEl.remove(); briefEl = null; cnt3 = 9; const f = document.activeElement; f && f.blur && f.blur(); } if (S.pre > 0 && S.pre <= 3.2) { const k = Math.ceil(S.pre); if (k !== cnt3) { cnt3 = k; Au.play('count'); } R.count(S.pre); } guide(G); if (!went && S.time < 40 && S.time > 0 && !S.pre) { went = 1; Au.music(DM.worldOf(G.M.id).id, true); } if (S.over && !resEl && !A.ended) { A.ended = 1; if (pzEl) resume(); setTimeout(() => { if (A.sess.G === G && A.scr === 'play') results(G); }, 1500); } }
     else if (A.att && A.scr === 'home') { R.draw(A.att.G, { me: [], dt, theme: A.att.th, noHud: 1, names: false, noShake: 1 }); R.seen = A.att.G.S.evn; }
