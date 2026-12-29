@@ -1,5 +1,5 @@
 # ĐỦ MÂM!
-Game nấu ăn phối hợp cho 1-4 người, cùng thể loại với Ready, Set, Cook!. 10 thế giới, 60 map ban ngày, mỗi map thêm một ca đêm lật gương khó hơn (mở khi đạt 2 sao). Thiếu một món, cả bàn chưa ai đụng đũa.
+Game nấu ăn phối hợp cho 1-4 người, cùng thể loại với Ready, Set, Cook!. 10 thế giới, 60 map ban ngày, mỗi map thêm một ca đêm lật gương khó hơn (mở khi đạt 2 sao). Chế độ Đổi gió trộn map với hai luật lạ và có một thử thách chung mỗi ngày. Thiếu một món, cả bàn chưa ai đụng đũa.
 
 ## Chơi
 - **Trên claude.ai:** mở trang artifact. Chơi một mình với bot, hoặc 2 người chung bàn phím, chạy ngay. Chơi online cần mọi người đăng nhập Claude và được chủ trang mời.

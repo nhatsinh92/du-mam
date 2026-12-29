@@ -246,7 +246,7 @@
     const S = G.S, M = G.M; let l = Math.hypot(ix, iy); if (l > 1) { ix /= l; iy /= l; l = 1; } if (l < .15) { ix = iy = 0; l = 0; }
     if (p.stun > 0) { ix = iy = 0; l = 0; }
     if (l) { p.fx = ix / l; p.fy = iy / l; }
-    const c = cellAt(p.x, p.y), o = over(G, c); let sp = SPEED * (o === ',' ? .55 : 1), ax = ix * sp, ay = iy * sp;
+    const c = cellAt(p.x, p.y), o = over(G, c); let sp = SPEED * (G.M.map.spd || 1) * (o === ',' ? .55 : 1), ax = ix * sp, ay = iy * sp;
     if (p.d > 0) { ax = p.fx * SPEED * 2.3; ay = p.fy * SPEED * 2.3; }
     const ice = o === '*', k = p.stun > 0 ? .12 : ice ? (l ? .075 : .03) : .55; p.vx += (ax - p.vx) * k; p.vy += (ay - p.vy) * k; if (!l && !ice && Math.hypot(p.vx, p.vy) < .05) p.vx = p.vy = 0;
     let vx = p.vx, vy = p.vy; const b = DIRS[o]; if (b) { vx += b[0] * (M.map.beltSpeed || 1.9); vy += b[1] * (M.map.beltSpeed || 1.9); }
@@ -397,7 +397,7 @@
     }
   }
   function returnPlate(G) { const S = G.S; for (const c in S.slots) if (S.slots[c].n !== undefined && S.slots[c].n < 90 && tile(G, +c) === 'D') { S.slots[c].n++; return; } }
-  function loadOf(G) { const b = DM.BALANCE && DM.BALANCE[G.M.id]; return G.load || (b && b.load[G.S.n - 1]) || G.M.map.load || .6; }
+  function loadOf(G) { const b = G.bal === undefined ? G.bal = DM.balOf(G.M.id) || null : G.bal; return G.load || (b && b.load[G.S.n - 1]) || G.M.map.load || .6; }
   function customers(G) {
     const S = G.S, M = G.M; S.T.forEach((t, i) => {
       const tb = M.tables[i], X = tb.x + tb.w / 2, Y = tb.y + .5;
@@ -412,7 +412,7 @@
     for (let c = 0; c < W * H; c++) { if (A[c] === B[c]) continue; const s = S.slots[c]; if (s) { if (A[c] === 'D' || A[c] === 'U' || isSlot(A[c])) S.stash[old + ':' + c + A[c]] = s; delete S.slots[c]; } for (const key in S.stash) { const j = key.indexOf(':'); if (key.slice(j + 1) === c + B[c]) { S.slots[c] = S.stash[key]; delete S.stash[key]; break; } } if (B[c] === 'D' && !S.slots[c]) S.slots[c] = { n: M.map.dirty ? 0 : 99 }; }
     for (const p of S.P) { const c = cellAt(p.x, p.y); if (solid(G, c)) { const wet = B[c] === '~'; unstick(G, p); if (wet) { p.stun = 1.2; p.st.fall++; ev(S, 'plop', p.x, p.y, p.i); } } }
   }
-  function starsOf(map, n, score) { const b = DM.BALANCE && DM.BALANCE[map.id], s = b && b.stars[n - 1]; if (!s) return 0; return score >= s[2] ? 3 : score >= s[1] ? 2 : score >= s[0] ? 1 : 0; }
+  function starsOf(map, n, score) { const b = DM.balOf(map.id), s = b && b.stars[n - 1]; if (!s) return 0; return score >= s[2] ? 3 : score >= s[1] ? 2 : score >= s[0] ? 1 : 0; }
 
   // ---------- Giải Xàm ----------
   const AWARDS = [
@@ -430,8 +430,26 @@
     N.mech = (m.mech || []).map(k => { const o = Object.assign({}, k); if (k.seq) o.seq = k.seq.map(s => Object.assign({}, s, s.rows ? { rows: s.rows.map(fr) } : {}, s.over ? { over: s.over.map(fr) } : {})); if (k.path) o.path = fc(k.path); if (k.cells) o.cells = fc(k.cells); if (k.plates) o.plates = fc(k.plates); if (k.lamps) o.lamps = fc(k.lamps); if (k.cell) o.cell = fc([k.cell])[0]; if (k.groups) o.groups = k.groups.map(fc); if (k.pads) o.pads = k.pads.map(([a, b, x, y]) => [fx(a), b, fx(x), y]); if (k.type === 'sun') { o.from = W - k.from; o.to = W - k.to; } if (k.dirs) o.dirs = k.dirs.map(d => d.length > 2 || Array.isArray(d[0]) ? d.map(r => [r[0], -r[1], ...r.slice(2)]) : [-d[0], d[1]]); return o; });
     return NIGHT[m.id] = N;
   }
-  DM.mapById = id => { id = String(id); const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
-  DM.worldOf = id => { const b = String(id).replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
+  /* Đổi gió: map + các luật lạ. id = id gốc + 'x' + chữ cái từng luật, vd 3-2xdg */
+  const TW = {
+    r: { n: 'Lật gương', d: 'Bếp đảo trái sang phải.', k: 1, ok: () => true, f: m => { const q = night(m), N = Object.assign({}, m, { rows: q.rows, over: q.over, over2: q.over2, mech: q.mech, q: q.q }); return N; } },
+    t: { n: 'Sàn dầu mỡ', d: 'Cả quán trơn như đổ mỡ.', k: .68, ok: m => !/[*<>^v{}AV]/.test([m.over, ...(m.mech || []).flatMap(k => (k.seq || []).map(s => s.over))].join()) && !/jump|crumble/.test(JSON.stringify(m.mech || '')), f: m => { const ic = (rows, ov) => rows.map((r, y) => r.padEnd(W, ' ').split('').map((c, x) => { const o = ((ov || [])[y] || '').padEnd(W, ' ')[x]; return o === ' ' && (c === '.' || c === '@') ? '*' : o; }).join('')); const N = Object.assign({}, m, { over: ic(m.rows, m.over) }); N.mech = (m.mech || []).map(k => k.seq ? Object.assign({}, k, { seq: k.seq.map(s => Object.assign({}, s, { over: ic(s.rows || m.rows, s.over || m.over) })) }) : k); return N; } },
+    d: { n: 'Cúp đèn', d: 'Chỉ thấy quanh mình và quanh bếp đang nấu.', k: .85, ok: m => !(m.mech || []).some(k => k.type === 'dark'), f: m => Object.assign({}, m, { mech: (m.mech || []).concat([{ type: 'dark', r: 2.6, lamps: [[8, 5, 2.4]] }]) }) },
+    g: { n: 'Khách đói meo', d: 'Khách mất kiên nhẫn nhanh hơn hẳn.', k: .85, ok: () => true, f: m => Object.assign({}, m, { pat: (m.pat || 1) * .74 }) },
+    v: { n: 'Toàn khách VIP', d: 'Trả gấp đôi, nhưng chờ kém.', k: 1.1, ok: m => !(m.guests && m.guests.vip >= .4), f: m => Object.assign({}, m, { guests: Object.assign({}, m.guests, { vip: .6 }) }) },
+    f: { n: 'Phiếu chớp nhoáng', d: 'Phiếu chỉ hiện 7 giây. Nhớ lấy!', k: .85, ok: m => !m.forget, f: m => Object.assign({}, m, { forget: 7 }) },
+    c: { n: 'Chân thần tốc', d: 'Ai cũng chạy nhanh gấp rưỡi.', k: 1.12, ok: () => true, f: m => Object.assign({}, m, { spd: 1.4 }) },
+    h: { n: 'Lửa lớn', d: 'Nấu nhanh gấp đôi, cháy cũng nhanh hơn hẳn.', k: .72, ok: m => !m.fast, f: m => Object.assign({}, m, { fast: 2, burn: (m.burn || 9) * .6 }) }
+  };
+  const TWC = {};
+  function twist(m, ks) { ks = ks.split('').filter((k, i, L) => TW[k] && L.indexOf(k) === i).sort((a, b) => (b === 'r') - (a === 'r')).join(''); if (!ks) return m; const id = m.id + 'x' + ks; if (TWC[id]) return TWC[id]; let N = m, k = 1; for (const c of ks) { N = TW[c].f(N); k *= TW[c].k; } return TWC[id] = Object.assign({}, N, { id, base: m.id, night: 0, twist: ks.split('').map(c => ({ k: c, n: TW[c].n, d: TW[c].d })), tk: k }); }
+  function mapOf(id) { const b = DM.BALANCE || {}; const m = /x/.test(id) ? DM.mapById(id) : null; if (!m) return b[id]; const q = b[m.base]; return q && { load: q.load, stars: q.stars.map(s => s.map(v => Math.round(v * m.tk / 5) * 5)) }; }
+  const balC = {}; DM.balOf = id => /x/.test(id) ? balC[id] || (balC[id] = mapOf(id)) : (DM.BALANCE || {})[id];
+  DM.twistOf = (m, r) => { const L = Object.keys(TW).filter(k => TW[k].ok(m)), a = L[Math.floor(r() * L.length)]; const L2 = L.filter(k => k !== a), b = L2[Math.floor(r() * L2.length)]; return twist(m, a + b); };
+  DM.daily = d => { const s = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(); let q = (s * 48271) % 2147483647; const r = () => (q = (q * 48271) % 2147483647) / 2147483647; r(); r(); const L = DM.WORLDS.filter(w => w.id !== 'test').flatMap(w => w.maps); return DM.twistOf(L[Math.floor(r() * L.length)], r); };
+  DM.twist = twist; DM.TWISTS = TW;
+  DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
+  DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
   Object.assign(DM, { HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;

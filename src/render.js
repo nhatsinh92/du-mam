@@ -281,7 +281,7 @@
 
   // ---------- HUD ----------
   R.prototype.hud = function (c, G, t, dt, o) {
-    const S = G.S, M = G.M; this.scoreV += (S.score - this.scoreV) * Math.min(1, dt * 8); const bal = DM.BALANCE && DM.BALANCE[M.id], st = (bal && bal.stars[S.n - 1]) || [100, 200, 300];
+    const S = G.S, M = G.M; this.scoreV += (S.score - this.scoreV) * Math.min(1, dt * 8); const bal = this.balId === M.id ? this.bal : (this.balId = M.id, this.bal = DM.balOf(M.id)), st = (bal && bal.stars[S.n - 1]) || [100, 200, 300];
     // đồng hồ
     const low = S.time < 10 && S.time > 0, pulse = low ? 1 + Math.abs(Math.sin(t * 6)) * .1 : 1; c.save(); c.translate(56, 42); c.scale(pulse, pulse); rr(c, -48, -30, 96, 58, 16, S.time < 40 ? '#E63B2E' : '#FFF3DC', 3.4); const mm = Math.floor(Math.ceil(S.time) / 60), ss = Math.ceil(S.time) % 60; txt(c, mm + ':' + String(ss).padStart(2, '0'), 0, 1, 32, S.time < 40 ? '#fff' : INK); c.restore();
     const nw = DM.nextWave(G); if (nw && nw.in < 22 && S.time > 0) { const f = nw.in < 6 && Math.floor(t * 4) % 2; rr(c, 8, 98, 132, 46, 13, f ? '#FFD54A' : '#FFF3DC', 3.2); txt(c, (M.map.waveTag || 'Khách tới') + ' ' + Math.ceil(nw.in) + 's', 16, 111, 15, INK, 'left'); txt(c, 'nhiều', 16, 130, 13, '#7A5A3A', 'left'); DM.dish(c, RECIPES[nw.dish].parts, [nw.dish], 84, 127, .5); }
