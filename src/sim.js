@@ -272,6 +272,7 @@
     if (interactive(ch) && isSlot(ch)) { const s = S.slots[c]; if ((!s || !s.it) && canPlace(G, c, it)) { setSlot(S, c, it, f.by); ev(S, 'put', cx(c), cy(c)); pipe(G, c); return; } if (s && s.it && s.it.k === 'd' && canJoin(G.M, s.it.p, it.id)) { s.it.p.push(it.id); s.it.by |= it.by; ev(S, 'join', cx(c), cy(c)); return; } }
     if (ch === '~' || (G.M.crAt[c] && S.cr[c] < 0)) { ev(S, 'plop', f.x, f.y); return; }
     let x = f.x, y = f.y; if (c < 0 || solid(G, c)) { const q = { x: f.x - f.dx * .5, y: f.y - f.dy * .5, vx: 0, vy: 0 }; if (solid(G, cellAt(q.x, q.y))) unstick(G, q); x = q.x; y = q.y; }
+    for (let k = 0; k < 8 && S.floor.some(o => Math.hypot(o.x - x, o.y - y) < .34); k++) { const a = k * 2.4 + 1, X = x + Math.cos(a) * .42, Y = y + Math.sin(a) * .42, q = cellAt(X, Y); if (q >= 0 && !solid(G, q) && tile(G, q) !== '~' && !(G.M.crAt[q] && S.cr[q] < 0)) { x = X; y = Y; } }
     S.floor.push({ id: S.fid++, it, x, y, t: 0 }); if (S.floor.length > 14) S.floor.shift(); ev(S, 'drop', x, y);
   }
 
@@ -370,6 +371,8 @@
     else if (r.w === 'scrape' || r.w === 'dump') { s.wk = (s.wk || 0) + DT; if (S.tick % 10 === 0) ev(S, 'chop', cx(c), cy(c), 'burnt'); if (s.wk >= 1.4) { clearSlot(S, c); p.work = -1; ev(S, 'trash', cx(c), cy(c)); } }
     else if (r.w === 'fire') { s.wk = (s.wk || 0) + DT; if (S.tick % 6 === 0) ev(S, 'spray', cx(c), cy(c)); if (s.wk >= 1.3) { clearSlot(S, c); (S.wet = S.wet || {})[c] = S.tick + 240; p.work = -1; p.st.fire++; ev(S, 'out', cx(c), cy(c)); } }
   }
+  // đoán chỗ rơi nếu ném bây giờ (để vẽ vòng ngắm)
+  function aimEnd(G, p) { let x = p.x, y = p.y, t = 0, tp = 0; while (t < .46) { t += DT; const nx = x + p.fx * 9.5 * DT, ny = y + p.fy * 9.5 * DT, c = cellAt(nx, ny), ch = c < 0 ? '#' : tile(G, c); if (ch === '#' || ch === 'E') break; x = nx; y = ny; if (G.M.floorPortals.length && !tp) { const lk = portalLink(G, c); if (lk >= 0) { x = cx(lk); y = cy(lk); tp = 1; } } if (t > .12 && STATIONS[ch] && ch !== 'C' && !(G.S.slots[c] && G.S.slots[c].it) && canPlace(G, c, p.h)) return { x: cx(c), y: cy(c) - .25, hit: 1 }; } const c = cellAt(x, y); return { x, y, bad: tile(G, c) === '~' || (G.M.crAt[c] && G.S.cr[c] < 0) }; }
   function flying(G) {
     const S = G.S; for (let i = S.fly.length - 1; i >= 0; i--) {
       const f = S.fly[i]; f.t += DT; const sp = 9.5, nx = f.x + f.dx * sp * DT, ny = f.y + f.dy * sp * DT, c = cellAt(nx, ny); let done = false;
@@ -451,6 +454,6 @@
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
-  Object.assign(DM, { HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { aimEnd, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

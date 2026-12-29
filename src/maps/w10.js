@@ -42,10 +42,10 @@
           '#=c=T##~~~#==###'],
         over: ['', '', '     >>>>>', '     >>>>>', '     >>>>>', '      >>>>', '     >>>>>', '     >>>>>', '     >>>>>', ''],
         mech: [{ type: 'phase', warn: 3, seq: [{ t: 16, name: 'Triều rút' }, { t: 16, name: 'Triều dâng', over: ['', '', '     <<<<<', '     <<<<<', '      <<<<<', '      <<<<<', '     <<<<<', '     <<<<<', '     <<<<<', ''] }] }] },
-      { id: '10-4', name: 'Bốn Vỏ Ốc', q: 'Người bay theo vòng, đồ chui ống tắt. Ở yên hay bay theo món?', menu: ['cahap', 'sinhtoxoai'], time: 200, party: 2, dirty: true, diff: .8,
+      { id: '10-4', name: 'Bốn Vỏ Ốc', q: 'Người bay theo vòng, đồ chui ống tắt. Ở yên hay bay theo món?', menu: ['cahap', 'sinhtoxoai'], time: 200, party: 2, dirty: true, pat: 1.12, diff: .8,
         rows: [
           '################',
-          '#fhxC=#~~=HHHXs#',
+          '#fhxC=#~~=HHDXs#',
           'C......~~......X',
           'C..@..=~~=..@..=',
           '#~~~###~~###~~~#',
@@ -55,7 +55,7 @@
           '#......~~......#',
           '##=D=T####=U=T##'],
         over: ['', '     1   1', '', '         3     2', '', '', '', '      3  2', '', ''],
-        mech: [{ type: 'jump', pads: [[6, 2, 9, 2], [12, 2, 12, 6], [9, 8, 6, 8], [1, 6, 1, 3]] }] },
+        mech: [{ type: 'jump', pads: [[6, 2, 9, 2], [13, 3, 13, 6], [9, 8, 6, 8], [1, 6, 1, 3]] }] },
       { id: '10-5', name: 'Vực San Hô', q: 'Đường sáng ngược dòng, đường tối giấu xoáy. Bưng món đi lối nào?', menu: ['lau', 'cakhoai'], time: 200, party: 2, dirty: true, diff: .82, beltSpeed: 2.8,
         rows: [
           '################',

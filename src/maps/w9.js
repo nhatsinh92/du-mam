@@ -15,10 +15,10 @@
           '#..............E',
           '#XXDDUU=########'],
         mech: [{ type: 'jump', pads: [[6, 2, 9, 2], [6, 4, 9, 6], [6, 6, 14, 6], [9, 3, 5, 3]] }] },
-      { id: '9-2', name: 'Kho Trong Lồng Cọp', q: 'Kho nằm trong lồng, nhún mới vào được. Ai ở trong chuyền ra?', menu: ['bone_', 'caphe'], time: 190, party: 2, dirty: true, pat: 1.1, diff: .74,
+      { id: '9-2', name: 'Kho Trong Lồng Cọp', q: 'Vào lồng bên trái, ra bên phải, vòng rất xa. Ai ở trong chuyền ra?', menu: ['bone_', 'caphe'], time: 190, party: 2, dirty: true, pat: 1.1, diff: .74,
         rows: [
           '################',
-          '#CC=#baqseb#=NN#',
+          '#CC=#baqseb#CNN#',
           '#...=......=...#',
           '#...#......#...#',
           '#...##====##...#',
@@ -27,7 +27,7 @@
           '#.k..k.kk.k..k.#',
           'T..............T',
           '#XX=###EE###=XX#'],
-        mech: [{ type: 'jump', pads: [[5, 5, 6, 3], [10, 5, 9, 3], [5, 3, 3, 3], [10, 3, 12, 3]] }] },
+        mech: [{ type: 'jump', pads: [[5, 5, 6, 3], [10, 3, 12, 3]] }] },
       { id: '9-3', name: 'Bóng Quanh Sân Khấu', q: 'Bóng lăn vòng quanh nồi. Nhún qua đầu bóng hay canh kẽ mà băng?', menu: ['bunrieu', 'khoai'], time: 200, party: 2, dirty: true, diff: .78,
         rows: [
           '################',
