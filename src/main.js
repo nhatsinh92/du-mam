@@ -70,7 +70,7 @@
   const someone = (link, ms) => new Promise(r => { const t0 = Date.now(), me = sv.cid + sessionStorageId(), f = () => { if (link.peers().some(p => !p.me && p.p && p.p.c && p.p.c !== me)) r(true); else if (Date.now() - t0 > ms) r(false); else setTimeout(f, 80); }; f(); });
   async function enter(code, create, own, alive) {
     if (health) await Promise.race([health, new Promise(r => setTimeout(r, 2500))]); const k = kindOf(); let link;
-    if (k === 'peer') { if (own) { create = true; try { link = await DM.Links.peer(code, true, root.DUMAM_PEER); } catch (e) { create = false; } } link = link || await DM.Links.peer(code, create, root.DUMAM_PEER); }
+    if (k === 'peer') { if (own) { try { link = await DM.Links.peer(code, true, root.DUMAM_PEER); create = !await someone(link, 5000); } catch (e) { link = null; } } link = link || await DM.Links.peer(code, create, root.DUMAM_PEER); }
     else { link = await (k === 'room' ? DM.Links.room(code) : DM.Links.ws(code)); if (!create && !await someone(link, k === 'ws' ? 2500 : 6000)) { if (own) create = true; else { link.close(); throw new Error('Không thấy phòng ' + code.toUpperCase() + '. Kiểm tra lại mã nhé.'); } } }
     if (alive && !alive()) { link.close(); return false; } A.code = code; newSess(link, create); remember(create); A.want = ''; home(); return true;
   }
