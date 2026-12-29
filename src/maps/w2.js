@@ -50,7 +50,7 @@
           '#dlC=CC........#',
           '################'],
         over: ['', '       >>>>>>>v', '       >>>>>>vv', '            vvv', '            vvv', '            vvv', '            vvv', '       <<<<<<vv', '       <<<<<<<<', ''] },
-      { id: '2-4', name: 'Ghe Hàng', q: 'Ba ghe thay nhau cập bến rồi đi mất. Trữ gì trước?', menu: ['goicuon', 'goi', 'dua'], time: 190, load: .5, party: 2, diff: .62,
+      { id: '2-4', name: 'Ghe Hàng', q: 'Ba ghe thay nhau cập bến rồi đi mất. Trữ gì trước?', menu: ['goicuon', 'goi', 'dua'], time: 190, load: .5, party: 2, diff: .6,
         rows: [
           '################',
           'E..k..k..k..k..#',
@@ -83,10 +83,10 @@
           'T..............C',
           '#~tit~~~~~~cdc~#',
           '#~~~~~~~~~~~~~~#'] }] }] },
-      { id: '2-5', name: 'Bốn Chiếc Xuồng', q: 'Ván cầu chỉ đi một chiều. Mỗi người giữ một xuồng?', menu: ['phobo', 'goi'], time: 200, load: .5, party: 2, diff: .56,
+      { id: '2-5', name: 'Bốn Chiếc Xuồng', q: 'Ván cầu chỉ đi một chiều. Mỗi người giữ một xuồng?', menu: ['phobo', 'goi'], time: 200, load: .5, party: 2, diff: .55, pat: 1.1,
         rows: [
           '################',
-          '#wnb=CC~==PPP==#',
+          '#wnbCCC~==PPP==#',
           'l.....@........#',
           'c..@...=..@..@.#',
           '~~.~====~~==~.~~',
