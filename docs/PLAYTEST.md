@@ -68,6 +68,7 @@ Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tì
 
 Một agent chơi 11 map qua phòng hai máy (iPhone 13 dọc, Pixel 7 ngang, iPhone SE ngang), chỉ 5-5 trọn ván. Đã sửa:
 - Nút GỌI/NÉM nằm giữa ô bếp ở góc (7-2 che bồn rửa duy nhất). Nay nút tự dò chỗ ít đè nhất dọc mép màn.
+- `tools/btntest.js`: quét 180 map trên 3 cỡ máy, không còn nút nào nằm trên tâm ô bếp.
 - Vòng "đang cầm gì" bị phiếu món che: chuyển sang bên phải.
 - Màn kết quả nói lý do hụt sao từ số liệu ván; danh hiệu trêu chỉ dùng khi từ 3 lần; nút gọn một hàng.
 - Khách mời có nút "Chơi tiếp nhé!" báo chủ phòng, "Rời phòng" phải bấm hai lần.
