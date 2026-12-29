@@ -113,7 +113,7 @@
   R.prototype.puff = function (x, y, n, col, sp, sz, life) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = (sp || 60) * (.4 + Math.random() * .8); this.add({ k: 'p', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, col: Array.isArray(col) ? col[i % col.length] : col, r: (sz || 5) * (.6 + Math.random() * .7), life: (life || .5) * (.7 + Math.random() * .6), g: 0 }); } };
   R.prototype.text = function (s, x, y, col, size) { this.add({ k: 't', s, x, y, col, size: size || 26, life: 1.25 }); };
   DM.NOTE = a => a.indexOf('part:') === 0 ? 'Còn thiếu ' + (DM.NAMES[a.slice(5)] || '').toLowerCase() : NO[a] || 'Không được';
-  const NO = { hands: 'Tay đang bận', noplate: 'Hết đĩa sạch!', sinkplate: 'Đĩa sạch ở bồn rửa', raw: 'Chưa chế biến', join: 'Không hợp món', cooking: 'Đang nấu...', dish: 'Cần tô/đĩa', burnt: 'Cháy rồi, cạo đi!', fire: 'Đang cháy!', path: 'Chưa có đường tới đó', mate: 'Bạn ấy đang bận tay', place: 'Không đặt được', wrong: 'Sai món', part: 'Món chưa đủ', full: 'Đầy tay', wash: 'Đĩa chưa rửa', keep: 'Đừng vứt đĩa!', nothrow: 'Cấm ném ở quán này', busy: 'Chỗ này bận', aim: 'Quay ra chỗ trống để ném' };
+  const NO = { board: 'Thớt trống, đi lấy đồ đã', q4: 'Đủ 4 việc rồi, chờ chút',  hands: 'Tay đang bận', noplate: 'Hết đĩa sạch!', sinkplate: 'Đĩa sạch ở bồn rửa', raw: 'Chưa chế biến', join: 'Không hợp món', cooking: 'Đang nấu...', dish: 'Cần tô/đĩa', burnt: 'Cháy rồi, cạo đi!', fire: 'Đang cháy!', path: 'Chưa có đường tới đó', mate: 'Bạn ấy đang bận tay', place: 'Không đặt được', wrong: 'Sai món', part: 'Món chưa đủ', full: 'Đầy tay', wash: 'Đĩa chưa rửa', keep: 'Đừng vứt đĩa!', nothrow: 'Cấm ném ở quán này', busy: 'Chỗ này bận', aim: 'Quay ra chỗ trống để ném' };
   R.prototype.events = function (G, me, snd) {
     const S = G.S; if (this.seen < 0) { this.seen = S.evn; return; }
     for (const e of S.ev) { if (e[0] <= this.seen) continue; this.seen = e[0]; const [, , type, ex, ey, a, b] = e, x = ex * T, y = ey * T; if (snd) snd(type, a, b, ex, me);
@@ -233,7 +233,7 @@
     DM.chef(c, x, y, { ch: p.ch, fx: p.fx, fy: p.fy, t: q.t, mv: p.mv && p.stun <= 0, h: p.h, menu: G.M.menu, stun: p.stun > 0, work: p.work >= 0, blink: (q.t % 3.4) < .12, k: .86 });
     if (p.jp > 0 && this.th === TH.thuycung) { el(c, x, y - 28, 44, 46, 'rgba(190,240,255,.28)', 0); arc(c, x, y - 28, 45, 0, TAU, '#fff', 3); el(c, x - 18, y - 50, 8, 5, 'rgba(255,255,255,.9)', 0); }
     if (o.me.indexOf(i) >= 0) { const by = y - 84 - (p.ch % 6 === 1 || p.ch % 6 === 0 ? 8 : 0) + Math.sin(q.t * 4) * 2; pl(c, [x - 8, by, x + 8, by, x, by + 9], col, 2.6); }
-    if (o.names !== false && G.S.n > 1) { txt(c, p.name, x, y + 21, 13, '#fff', 'center', 800, 3.4); }
+    if (o.names !== false && G.S.n > 1) { txt(c, p.bot && !/^Bot /.test(p.name) ? p.name + ' (bot)' : p.name, x, y + 21, 13, '#fff', 'center', 800, 3.4); }
   };
   /* điều khiển chạm: hàng việc, chỗ nên chạm, đường ném */
   R.prototype.tapMarks = function (c, G, o, t) {

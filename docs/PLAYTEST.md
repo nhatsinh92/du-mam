@@ -11,3 +11,7 @@ Lệnh: `node /home/user/game/tools/play.js <cổng> look <p>` xem đầy đủ.
 Chơi tới HẾT GIỜ rồi báo cáo.
 
 Cổng dịch chuyển: ký hiệu @, bước vào là sang cổng kia ngay; dòng 'Cổng dưới sàn' ghi cặp nối và giờ đổi. Bấm A khi tay đang cầm đồ lên chỗ đã có đồ = đổi tay (có báo).
+
+## Vòng 5 (29/12): soi bản chạm trên điện thoại giả lập
+Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tìm được đều đã sửa: SE ngang không chọn được map; nhập sai mã phòng thành chủ phòng trống; lời hướng dẫn 1-1 tắt sớm; chạm lệch vài px mất cả hàng việc; chạm lại việc giữa hàng không bỏ được; tải lại trang mất phòng; khách không biết đang chờ chủ phòng; không báo ai rớt, ai lên làm chủ; vào lại thì trùng nhân vật; ném đồ cho bạn đang bận tay; màn thấp cắt nút; bot làm hộ ván học đầu.
+Đo trên 72 map (2 người): bot chỉ dùng chạm 44.085, bot thường 36.506.
