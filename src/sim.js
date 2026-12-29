@@ -146,8 +146,8 @@
       if (h.k === 'd') return canJoin(M, h.p, id) ? { a: 'crateadd', id } : { no: 'join' }; return { no: 'hands' };
     }
     if (ch === 'D') {
-      const n = s ? s.n : 0; if (!h) return n > 0 ? { a: 'plate' } : { no: 'noplate' };
-      if (h.k === 'n') return canJoin(M, [], h.id) ? (n > 0 ? { a: 'plateadd' } : { no: 'noplate' }) : { no: 'raw' };
+      const n = s ? s.n : 0, np = n > 0 ? '' : Object.keys(G.S.slots).some(k => G.S.slots[k].c > 0) ? 'sinkplate' : 'noplate'; if (!h) return n > 0 ? { a: 'plate' } : { no: np };
+      if (h.k === 'n') return canJoin(M, [], h.id) ? (n > 0 ? { a: 'plateadd' } : { no: np }) : { no: 'raw' };
       if (h.k === 'd' && !h.p.length) return { a: 'plateback' }; return { no: 'hands' };
     }
     if (ch === 'U') {
@@ -210,7 +210,7 @@
       case 'trash': if (h.k === 'd') { p.h.p = []; } else p.h = null; p.st.trash++; ev(S, 'trash', x, y); break;
       case 'take': p.h = by(p, takeFrom(S, c)); ev(S, 'take', x, y, p.h.id || ''); break;
       case 'put': { setSlot(S, c, by(p, h), p.i); p.h = null; if (STATIONS[ch] && STATIONS[ch].cook) { p.st.cook++; ev(S, 'cook', x, y, ch); } else ev(S, 'put', x, y); pipe(G, c); break; }
-      case 'swap': { const it = takeFrom(S, c); setSlot(S, c, by(p, h), p.i); p.h = by(p, it); ev(S, STATIONS[ch] && STATIONS[ch].cook ? 'cook' : 'put', x, y, ch); break; }
+      case 'swap': { const it = takeFrom(S, c); setSlot(S, c, by(p, h), p.i); p.h = by(p, it); ev(S, STATIONS[ch] && STATIONS[ch].cook ? 'cook' : 'put', x, y, ch); ev(S, 'swap', x, y, p.i); break; }
       case 'join': { const d = S.slots[c].it; d.p.push(h.id); d.by |= h.by; by(p, d); p.h = null; joined(G, p, d, x, y); break; }
       case 'scoop': { const s = S.slots[c], it = s.it; h.p.push(it.id); h.by |= it.by; by(p, h); if (it.n > 1) it.n--; else clearSlot(S, c); joined(G, p, h, x, y); break; }
       case 'pour': { const d = S.slots[c].it; h.p.forEach(q => d.p.push(q)); d.by |= h.by; h.p = []; h.by = 1 << p.i; joined(G, p, d, x, y); break; }

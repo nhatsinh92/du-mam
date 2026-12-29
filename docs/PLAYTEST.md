@@ -9,3 +9,5 @@ Lệnh: `node /home/user/game/tools/play.js <cổng> look <p>` xem đầy đủ.
 - Lệnh `do` CHẶN tới khi chuỗi của bạn xong và đồng đội cũng đang ra lệnh; gửi chuỗi 2-6 lệnh mỗi lần. Đặt timeout của Bash 180000. Đừng chờ lâu giữa hai lượt: quá 4 phút im lặng thì bot chơi thay bạn.
 - Không đọc mã nguồn, không sửa file nào. Chơi bằng những gì người chơi thấy.
 Chơi tới HẾT GIỜ rồi báo cáo.
+
+Cổng dịch chuyển: ký hiệu @, bước vào là sang cổng kia ngay; dòng 'Cổng dưới sàn' ghi cặp nối và giờ đổi. Bấm A khi tay đang cầm đồ lên chỗ đã có đồ = đổi tay (có báo).

@@ -17,10 +17,10 @@
           '################'],
         over: ['', '', '', '', '', '!!!!!!!!!!!!!!!!', '!!!!!!!!!!!!!!!!'] },
       { id: '3-2', name: 'Giữ Cửa Giùm!', q: 'Cửa chỉ mở khi có người đứng nút. Ai chịu đứng?', menu: ['comga', 'goi'], time: 180, party: 2, dirty: true, diff: .6,
-        mech: [{ type: 'gate', cells: [[10, 7], [10, 8]], plates: [[9, 3], [13, 3]], hold: 2.4 }],
+        mech: [{ type: 'gate', cells: [[10, 7], [10, 8]], plates: [[9, 2], [13, 3]], hold: 3.2 }],
         rows: [
           '################',
-          '#gplc#PP=N#....#',
+          '#gplc#PPNC#....#',
           'C....=....N.k.k#',
           'C.@..=.@..#....E',
           'C....=....#....#',
