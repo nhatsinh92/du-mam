@@ -47,7 +47,7 @@
     S.floor.forEach((f, i) => items.push(f.it.k === 'd' ? { w: 'floor', f, dish: 1, it: f.it, u: null } : { w: 'floor', f, id: f.it.id, it: f.it, u: null }));
     const lim = Math.min(dem.length, S.n * 2 + 2); const act = dem.slice(0, lim);
     // ghép đĩa có sẵn với order
-    const ds = items.filter(i => i.dish && i.it.p.length).sort((a, b) => b.it.p.length - a.it.p.length); for (const d of ds) for (const m of dem) { if (m.dish) continue; const rp = RECIPES[m.r].parts; if (d.it.p.every(q => rp.indexOf(q) >= 0)) { m.dish = d; d.u = m; if (act.indexOf(m) < 0) act.push(m); break; } }
+    const ds = items.filter(i => i.dish && i.it.p.length).sort((a, b) => b.it.p.length - a.it.p.length); const mem = this.pair = this.pair || new WeakMap(); for (const d of ds) { const k = mem.get(d.it), m = k && dem.find(q => q.key === k); if (m && !m.dish && d.it.p.every(q => RECIPES[m.r].parts.indexOf(q) >= 0)) { m.dish = d; d.u = m; if (act.indexOf(m) < 0) act.push(m); } } for (const d of ds) if (!d.u) for (const m of dem) { if (m.dish) continue; const rp = RECIPES[m.r].parts; if (d.it.p.every(q => rp.indexOf(q) >= 0)) { m.dish = d; d.u = m; mem.set(d.it, m.key); if (act.indexOf(m) < 0) act.push(m); break; } }
     const ns = items.filter(i => !i.dish); for (const m of act) { m.miss = RECIPES[m.r].parts.filter(q => !m.dish || m.dish.it.p.indexOf(q) < 0).map(q => ({ part: q, src: null, m })); }
     for (const pass of [0, 1]) for (const m of act) for (const q of m.miss) { if (q.src) continue; let b = null, bs = -1; for (const it of ns) { if (it.u || !derives(it.id, q.part)) continue; if (pass === 0 && it.id !== q.part) continue; const s = stage(it.id) * 2 + (it.w === 'hand' ? 1 : 0) - (it.cooking ? .5 : 0); if (s > bs) { bs = s; b = it; } } if (b) { b.u = q; q.src = b; } }
     return { dem: act, all: dem, items, ns };
@@ -68,7 +68,7 @@
     const go = (c, btn, key, x) => ({ c, btn, key, v: 0, ...(x || {}) });
     // đặt tạm / chuyền sang vùng khác
     const pass = target => { const h = this.hop(me, target); if (h.n === 0 || h.n === 99 || !h.via) return -1; return near(h.via.filter(c => empty(c) && DM.canPlace(G, c, p.h || { k: 'n' }))); };
-    const dropSpot = () => { const L = cells((ch, c) => ch === '=' && empty(c) && !belt(c) && G.M.pairs[c] === undefined); let c = near(L); if (c < 0) c = near(cells((ch, c) => ch === 'C' && empty(c) && p.h.k !== 'b')); return c; };
+    const dropSpot = () => { const L = cells((ch, c) => ch === '=' && empty(c) && !belt(c) && G.M.pairs[c] === undefined); let c = near(L); if (c < 0) { if (p.h.k === 'd' && !p.h.p.length) { c = near(cells(ch => ch === 'D' || ch === 'U')); if (c >= 0) return c; } const cc = cells((ch, c) => ch === 'C' && empty(c) && p.h.k !== 'b'); if (cc.length > 1 || p.h.k !== 'd') c = near(cc); if (c < 0) c = near(cc); } return c; };
     const drop = () => { const c = dropSpot(); return c >= 0 ? go(c, 'a', 'drop' + c, { res: 1 }) : null; };
     const bring = (list, btn, x) => { // tới trạm gần nhất tới được; không thì chuyền
       const c = near(list); if (c >= 0) return go(c, btn, 'c' + c, Object.assign({ res: 1 }, x)); let bv = -1, bn = 99; for (const l of list) { const h = this.hop(me, l); if (h.n < bn) { bn = h.n; bv = l; } } if (bv >= 0 && bn < 99) { const v = pass(bv); if (v >= 0) return go(v, 'a', 'c' + v, { res: 1 }); return null; } return null; };
@@ -105,7 +105,7 @@
     }
     // ---- tay trống ----
     function isReady(q) { return !!q.src && q.src.w === 'slot' && q.src.id === q.part && !q.src.cooking; }
-    for (const k in S.slots) { const s = S.slots[k], c = +k; if (s.fire) add(c, 'b', 14, 'fire' + c); else if (s.burnt) add(c, 'b', 5, 'fire' + c); }
+    for (const k in S.slots) { const s = S.slots[k], c = +k; if (s.fire) add(c, 'b', 14, 'fire' + c); else if (s.burnt) add(c, 'b', S.n === 1 ? 7.5 : 6.5, 'fire' + c); }
     for (const [t, i] of urgent) add(tc(i), 'a', 9 + Math.max(0, 14 - t.pat) * .5, 'order' + i);
     const canGet = c => { const L = []; for (let k = 0; k < T.k; k++) if (T.touch(k, c)) L.push(k); return L; };
     const better = (c, target) => { const mh = this.hop(me, target).n; if (mh === 0) return true; if (mh === 99) return false; return canGet(c).every(k => this.hop(k, target).n >= mh); };

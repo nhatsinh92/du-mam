@@ -112,6 +112,8 @@
   }
   const ready = (G, c, s) => { const ch = tile(G, c); return !(STATIONS[ch] && STATIONS[ch].cook) || !!s.done; };
 
+  // còn thiếu thành phần nào để hợp với một món bàn này đang đợi
+  function lack(t, ps) { let b = null; t.o.forEach((o, i) => { if (t.g[i]) return; const R = RECIPES[o].parts; if (!ps.every(q => R.indexOf(q) >= 0)) return; const m = R.filter(q => ps.indexOf(q) < 0); if (!b || m.length < b.length) b = m; }); return b && b.length ? ':' + b[0] : ''; }
   /* MỘT hàm quyết định cho cả sim, viền sáng, icon gợi ý, bot và test. Trả {a} hợp lệ, {no} bị từ chối, null = không liên quan */
   function resolve(G, p, btn, c) {
     const M = G.M, S = G.S, ch = tile(G, c), h = p.h, s = S.slots[c];
@@ -121,7 +123,7 @@
       if (t.st === 'dirty') { if (!h) return { a: 'clear', ti }; if (h.k === 'b' && h.n + t.dn <= 6) return { a: 'clear', ti }; return { no: 'full' }; }
       if (t.st === 'food') {
         if (!h || h.k !== 'd' || !h.p.length) return h ? { no: 'raw' } : null;
-        const r = matchRecipe(M, h.p); if (!r) return { no: 'part' };
+        const r = matchRecipe(M, h.p); if (!r) return { no: 'part' + lack(t, h.p) };
         for (let i = 0; i < t.o.length; i++) if (!t.g[i] && t.o[i] === r) return { a: 'serve', ti, i }; return { no: 'wrong' };
       }
       return null;
@@ -274,7 +276,7 @@
   }
 
   function shout(G, p) {
-    const S = G.S, M = G.M; if (p.scd > 0) return; p.scd = 7; p.st.shout++; let say = null, w = 9;
+    const S = G.S, M = G.M; if (p.tgt >= 0 && tile(G, p.tgt) === 'k' && S.n > 1) { const ti = M.tableAt[p.tgt], t = S.T[ti]; if (t.st === 'food') { t.cl = t.cl === p.i + 1 ? 0 : p.i + 1; ev(S, 'claim', p.x, p.y, ti, p.i); if (t.cl) { p.say = ['mine', ti]; p.sayT = 1.8; } return; } } if (p.scd > 0) return; p.scd = 7; p.st.shout++; let say = null, w = 9;
     for (const c in S.slots) { const s = S.slots[c]; if (s.fire) say = ['fire']; }
     if (!say) S.T.forEach((t, i) => { const q = t.pat / t.pm; if ((t.st === 'order' || t.st === 'food') && q < .3 && q < w) { w = q; say = ['hurry', i]; } });
     if (!say) S.T.forEach((t, i) => { if (!say && t.st === 'order') say = ['order', i]; });
@@ -283,12 +285,15 @@
   }
 
   // ---------- khách ----------
-  function pickRecipe(G) { const S = G.S, M = G.M; let r; for (let k = 0; k < 4; k++) { r = M.menu[Math.floor(rnd(S) * M.menu.length)]; if (!(S.last[0] === r && S.last[1] === r)) break; } S.last = [r, S.last[0]]; return r; }
+  /* đợt khách kế tiếp: {i, in, dish}. Món chủ đạo báo trước để cả bếp nấu sẵn */
+  function nextWave(G) { const w = G.M.map.waves; if (!w) return null; const el = now(G.S), i = w.findIndex(q => q.t > el); return i < 0 ? null : { i, in: w[i].t - el, dish: waveDish(G, i) }; }
+  function waveDish(G, i) { const m = G.M.menu; return m[(i * (m.length > 2 ? 2 : 1) + G.M.map.waves.length) % m.length]; }
+  function pickRecipe(G) { const S = G.S, M = G.M; let r; if (M.map.waves && S.waveI > 0 && rnd(S) < .65) return waveDish(G, S.waveI - 1); for (let k = 0; k < 4; k++) { r = M.menu[Math.floor(rnd(S) * M.menu.length)]; if (!(S.last[0] === r && S.last[1] === r)) break; } S.last = [r, S.last[0]]; return r; }
   function dwell(G) { return G.M.map.dirty ? 3 : 0; }
   function spawn(G, ti, size) {
     const S = G.S, M = G.M, t = S.T[ti], tb = M.tables[ti], g = M.map.guests || {}; let type = '', u = rnd(S); for (const k in g) { if (u < g[k]) { type = k; break; } u -= g[k]; }
     if (type === 'group') size = Math.max(2, size); size = Math.min(size, tb.cap); t.type = type; t.o = []; t.g = []; const same = pickRecipe(G); for (let i = 0; i < size; i++) { t.o.push(type === 'group' ? same : (i ? pickRecipe(G) : same)); t.g.push(0); }
-    let bd = 99; let di = 0; M.doors.forEach((d, i) => { const e = Math.hypot(d[0] - tb.x, d[1] - tb.y); if (e < bd) { bd = e; di = i; } }); t.st = 'walk'; t.t = Math.min(5, bd / 3.2 + .3); t.tw = t.t; t.door = di; t.pm = 34 * patK(G, t); t.pat = t.pm; t.paid = 0; t.dn = 0; t.look = Math.floor(rnd(S) * 9999); ev(S, 'enter', M.doors[di] ? M.doors[di][0] + .5 : 0, M.doors[di] ? M.doors[di][1] + .5 : 0, ti);
+    let bd = 99; let di = 0; M.doors.forEach((d, i) => { const e = Math.hypot(d[0] - tb.x, d[1] - tb.y); if (e < bd) { bd = e; di = i; } }); t.cl = 0; t.st = 'walk'; t.t = Math.min(5, bd / 3.2 + .3); t.tw = t.t; t.door = di; t.pm = 34 * patK(G, t); t.pat = t.pm; t.paid = 0; t.dn = 0; t.look = Math.floor(rnd(S) * 9999); ev(S, 'enter', M.doors[di] ? M.doors[di][0] + .5 : 0, M.doors[di] ? M.doors[di][1] + .5 : 0, ti);
     let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost + dwell(G); }); return cost + 3;
   }
   function guests(G) {
@@ -355,7 +360,7 @@
     const S = G.S; if (p.tgt >= 0) { const r = resolve(G, p, 'b', p.tgt); if (r && r.a) { apply(G, p, r, p.tgt); return true; } if (r && r.no) { if (last) ev(S, 'no', cx(p.tgt), cy(p.tgt), r.no, p.i); return last; } }
     // nhớ mục tiêu vừa lướt qua ~0,2 giây: bấm LÀM hơi trễ vẫn trúng thớt thay vì ném đồ
     if (S.tick - (p.lbt || -99) <= 6 && Math.hypot(p.x - cx(p.lb), p.y - cy(p.lb)) < 1.45) { const r = resolve(G, p, 'b', p.lb); if (r && r.a) { p.tgt = p.lb; p.vx *= .25; p.vy *= .25; apply(G, p, r, p.lb); return true; } }
-    if (!last) return false; if (p.h && p.h.k === 'n') { if (!G.M.map.noThrow) throwItem(G, p); else ev(S, 'no', p.x, p.y, 'nothrow', p.i); return true; }
+    if (!last) return false; if (p.h && p.h.k === 'n') { const ch = p.tgt >= 0 ? tile(G, p.tgt) : ''; if (ch && (isCrate(ch) || ch === 'D' || ch === 'U' || ch === 'T' || ch === 'k')) { ev(S, 'no', cx(p.tgt), cy(p.tgt), 'aim', p.i); return true; } if (!G.M.map.noThrow) throwItem(G, p); else ev(S, 'no', p.x, p.y, 'nothrow', p.i); return true; }
     shout(G, p); return true;
   }
   function working(G, p) {
@@ -417,6 +422,6 @@
   ];
   function awards(S) { const used = {}, out = []; const cand = []; for (const p of S.P) for (const a of AWARDS) { const v = p.st[a[0]]; if (v < a[3]) continue; const tot = S.P.reduce((q, r) => q + r.st[a[0]], 0) || 1; const lead = S.P.every(r => r.st[a[0]] <= v); cand.push({ p: p.i, a, v: Math.round(v), sc: (lead ? 2 : 0) + v / tot + (a[3] <= 2 && a[0] !== 'dist' && a[0] !== 'take' ? .5 : 0) - (a[0] === 'dist' || a[0] === 'take' ? 1 : 0) }); } cand.sort((x, y) => y.sc - x.sc); const got = {}; for (const c of cand) { if (got[c.p] || used[c.a[0]]) continue; got[c.p] = 1; used[c.a[0]] = 1; out[c.p] = { title: c.a[1], text: c.a[2].replace('{v}', c.v) }; } S.P.forEach(p => { if (!out[p.i]) out[p.i] = { title: 'Linh Hồn Của Quán', text: 'có mặt là vui rồi' }; }); return out; }
 
-  Object.assign(DM, { HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

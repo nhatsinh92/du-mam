@@ -16,7 +16,7 @@
           '################'],
         over: ['', '', '      }', '      }', ' AA    AA    VV', '', '', '', '', ''] },
       { id: '8-2', name: 'Cả Họ Kéo Tới', q: 'Khách tới từng đợt, cả bàn gọi cùng một món. Dồn mẻ nào trước?', menu: ['banhbao', 'xoiga', 'trada'], time: 210, party: 3, dirty: true, plates: 12, diff: .82,
-        guests: { group: 1 }, waves: [{ t: 2, n: 3 }, { t: 52, n: 4 }, { t: 102, n: 4 }, { t: 152, n: 4 }],
+        guests: { group: 1 }, waveName: 'CẢ HỌ TỚI!', waveTag: 'Đợt tới', waves: [{ t: 2, n: 3 }, { t: 52, n: 4 }, { t: 102, n: 4 }, { t: 152, n: 4 }],
         rows: [
           '################',
           '#og=CC=p=NN=Pjr#',

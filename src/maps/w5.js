@@ -55,14 +55,14 @@
           '################'] },
       // Bếp xương sống giữa toa, khách mua qua cửa sổ hai bên, tới theo từng ga
       { id: '5-4', name: 'Ga Xép', q: 'Mỗi ga khách ùa tới một lượt. Lúc tàu chạy thì nấu sẵn!', menu: ['bmtrung', 'bmthit', 'sinhtoxoai'], time: 190, party: 2, dirty: true, diff: .7, pat: 1.35,
-        waves: [{ t: 4, n: 5 }, { t: 40, n: 7 }, { t: 78, n: 7 }, { t: 116, n: 8 }, { t: 152, n: 6 }],
+        waveName: 'TÀU TỚI GA!', waveTag: 'Tàu tới', waves: [{ t: 4, n: 4 }, { t: 40, n: 7 }, { t: 80, n: 7 }, { t: 120, n: 8 }, { t: 156, n: 6 }],
         rows: [
           '#######EE#######',
           '#=#k#=k==k=#k#=#',
           '#..............#',
           '#..@........@..#',
           'D..aeNN==CClm..U',
-          'D..TsXX==GGax..U',
+          'U..TsXX==GGax..D',
           '#..@........@..#',
           '#..............#',
           '#=#k#=k==k=#k#=#',
