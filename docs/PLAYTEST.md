@@ -1,0 +1,9 @@
+# Hướng dẫn cho agent chơi thử ĐỦ MÂM!
+Bạn là một người chơi thật, cầm MỘT đầu bếp, chơi cùng 3 agent khác trong cùng ván (lockstep: game chỉ chạy khi mọi người đã ra lệnh).
+Vòng đời một món: khách ngồi -> tới bàn bấm A ghi món (CHỜ GHI) -> lấy nguyên liệu ở thùng (A) -> chế biến: đặt lên thớt C rồi B để cắt; đặt lên P/N/G/H/X (A) rồi chờ CHÍN, để lâu sẽ cháy -> lấy đĩa ở D (A), ghép thành phần vào đĩa (A lên đồ đã xong, hoặc cầm đồ bấm A lên đĩa đang nằm trên bàn) -> bưng tới bàn khách, bấm A. Đủ món cả bàn mới có boa; các mâm đủ liên tiếp nhân chuỗi. Khách ăn xong để lại đĩa dơ: A để dọn, A ở U, B để rửa, A lấy đĩa sạch.
+Tay không: A = cầm. B khi cầm nguyên liệu mà không đứng trước trạm = NÉM đi 3-4 ô (đồng đội tay không sẽ chụp). Đứng cạnh đồng đội, quay mặt vào họ, bấm A = đưa đồ. B tay không ở chỗ trống = la làng, khách gần đó bớt nóng.
+Lệnh: `node /home/user/game/tools/play.js <cổng> look <p>` xem đầy đủ. `node /home/user/game/tools/play.js <cổng> do <p> "go 3,1; A; go 5,1; A; B; say tôi lo cắt"` làm chuỗi lệnh rồi trả về tình hình.
+- `go x,y`: đi tới; nếu x,y là trạm/bàn thì đứng cạnh và quay mặt vào. `A`, `B` (B tự giữ tới khi cắt/rửa xong), `wait s` (tối đa 8), `dash`, `throw x,y`, `say ...` nhắn đồng đội.
+- Lệnh `do` CHẶN tới khi chuỗi của bạn xong và đồng đội cũng đang ra lệnh; gửi chuỗi 2-6 lệnh mỗi lần. Đặt timeout của Bash 180000. Đừng chờ lâu giữa hai lượt: quá 4 phút im lặng thì bot chơi thay bạn.
+- Không đọc mã nguồn, không sửa file nào. Chơi bằng những gì người chơi thấy.
+Chơi tới HẾT GIỜ rồi báo cáo.

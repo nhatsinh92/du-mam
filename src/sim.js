@@ -359,7 +359,7 @@
     if (r.w === 'cut') { const tr = TRANS[s.it.id + '|cut']; s.pr += DT; if (S.tick % 8 === 0) ev(S, 'chop', cx(c), cy(c), s.it.id); if (s.pr >= tr.t) { s.it = by(p, { k: 'n', id: tr.out, by: s.it.by }); s.pr = 0; p.work = -1; p.st.cut++; ev(S, 'cutdone', cx(c), cy(c), tr.out); } }
     else if (r.w === 'wash') { s.pr += DT; if (S.tick % 12 === 0) ev(S, 'wash', cx(c), cy(c)); if (s.pr >= 1.5) { s.pr = 0; s.d--; s.c++; p.st.wash++; ev(S, 'washed', cx(c), cy(c)); if (!s.d) p.work = -1; } }
     else if (r.w === 'scrape' || r.w === 'dump') { s.wk = (s.wk || 0) + DT; if (S.tick % 10 === 0) ev(S, 'chop', cx(c), cy(c), 'burnt'); if (s.wk >= 1.4) { clearSlot(S, c); p.work = -1; ev(S, 'trash', cx(c), cy(c)); } }
-    else if (r.w === 'fire') { s.wk = (s.wk || 0) + DT; if (S.tick % 6 === 0) ev(S, 'spray', cx(c), cy(c)); if (s.wk >= 1.3) { s.fire = 0; s.wk = 0; s.ov = 0; if (!s.it) clearSlot(S, c); p.work = -1; p.st.fire++; ev(S, 'out', cx(c), cy(c)); } }
+    else if (r.w === 'fire') { s.wk = (s.wk || 0) + DT; if (S.tick % 6 === 0) ev(S, 'spray', cx(c), cy(c)); if (s.wk >= 1.3) { clearSlot(S, c); (S.wet = S.wet || {})[c] = S.tick + 240; p.work = -1; p.st.fire++; ev(S, 'out', cx(c), cy(c)); } }
   }
   function flying(G) {
     const S = G.S; for (let i = S.fly.length - 1; i >= 0; i--) {
@@ -375,7 +375,7 @@
     const S = G.S, M = G.M, burn = M.map.burn || 9; 
     for (const k in S.slots) {
       const c = +k, s = S.slots[k]; if (!s.it && !s.fire) continue; const ch = tile(G, c), st = STATIONS[ch];
-      if (s.fire) { s.ft = (s.ft || 0) + DT; if (M.fire && s.ft > 4.5) { s.ft = 0; for (const d of [1, -1, W, -W]) { const o = c + d; if (STATIONS[tile(G, o)] && STATIONS[tile(G, o)].burn && !(S.slots[o] && S.slots[o].fire)) { const q = slot(S, o); q.fire = 1; q.burnt = q.it ? 1 : 0; if (q.it) q.it = { k: 'n', id: 'burnt', by: 0 }; ev(S, 'fire', cx(o), cy(o)); break; } } } continue; }
+      if (s.fire) { s.ft = (s.ft || 0) + DT; if (M.fire && s.ft > 4.5) { s.ft = 0; for (const d of [1, -1, W, -W]) { const o = c + d; if (STATIONS[tile(G, o)] && STATIONS[tile(G, o)].burn && !(S.slots[o] && S.slots[o].fire) && !(S.wet && S.wet[o] > S.tick)) { const q = slot(S, o); q.fire = 1; q.burnt = q.it ? 1 : 0; if (q.it) q.it = { k: 'n', id: 'burnt', by: 0 }; ev(S, 'fire', cx(o), cy(o)); break; } } } continue; }
       if (st && st.cook && active(G, c)) {
         const spd = M.map.fast || 1;
         if (!s.done && !s.burnt) { const tr = TRANS[s.it.id + '|' + st.verb]; if (tr) { s.pr += DT * spd; if (s.pr >= tr.t) { s.it = { k: 'n', id: tr.out, by: s.it.by }; if (tr.n) s.it.n = tr.n; s.done = 1; s.ov = 0; s.pr = 0; ev(S, 'ding', cx(c), cy(c), tr.out); } } }
