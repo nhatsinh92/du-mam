@@ -16,7 +16,7 @@
     for (let c = 0; c < n; c++) walk[c] = DM.solid(G, c) ? 0 : 1;
     const gated = {}; G.M.gates.forEach((g, i) => { if (!DM.gateOpen(G, i)) g.cells.forEach(([x, y]) => { gated[y * W + x] = i; }); });
     for (let c = 0; c < n; c++) { const L = []; nb.push(L); if (!walk[c]) continue; const x = c % W, y = c / W | 0, o1 = DM.ONEWAY[DM.over(G, c)], blt = DM.DIRS[DM.over(G, c)];
-      for (const [dx, dy] of N4) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const d = Y * W + X; if (!walk[d]) continue; if (o1 && (dx * o1[0] < 0 || dy * o1[1] < 0)) continue; const o2 = DM.ONEWAY[DM.over(G, d)]; if (o2 && (dx * o2[0] < 0 || dy * o2[1] < 0)) continue; let e = d; const pk = DM.portalLink(G, d); if (pk >= 0) e = pk; let w = 1; const b2 = DM.DIRS[DM.over(G, d)]; for (const b of [blt, b2]) if (b) w += -(b[0] * dx + b[1] * dy) * .22 + .08; if (DM.over(G, d) === ',') w += .8; if (G.M.crAt[d]) w += .6; L.push([d, e, w]); } }
+      for (const [dx, dy] of N4) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const d = Y * W + X; if (!walk[d]) continue; if (o1 && (dx * o1[0] < 0 || dy * o1[1] < 0)) continue; const o2 = DM.ONEWAY[DM.over(G, d)]; if (o2 && (dx * o2[0] < 0 || dy * o2[1] < 0)) continue; let e = d; const pk = DM.portalLink(G, d); if (pk >= 0) e = pk; let w = 1; const jt = G.M.jumpAt[d]; if (jt !== undefined) { e = jt; w = 2; } const b2 = DM.DIRS[DM.over(G, d)]; for (const b of [blt, b2]) if (b) w += -(b[0] * dx + b[1] * dy) * .22 + .08; if (DM.over(G, d) === ',') w += .8; if (G.M.crAt[d]) w += .6; L.push([d, e, w]); } }
     // vùng liên thông mạnh xấp xỉ: vùng = tập tới được 2 chiều
     const comp = new Int16Array(n).fill(-1); let k = 0; const reachF = c => { const seen = new Uint8Array(n), q = [c]; seen[c] = 1; while (q.length) { const u = q.pop(); for (const [, v] of nb[u]) if (!seen[v]) { seen[v] = 1; q.push(v); } } return seen; };
     const R = []; for (let c = 0; c < n; c++) if (walk[c] && comp[c] < 0) { const f = reachF(c); comp[c] = k; for (let d = 0; d < n; d++) if (walk[d] && comp[d] < 0 && f[d] && reachF(d)[c]) comp[d] = k; R.push(f); k++; }
@@ -27,7 +27,7 @@
     const hand = []; for (let c = 0; c < n; c++) { const ch = DM.tile(G, c); if (ch !== '=' && ch !== 'C') continue; const outs = follow(G, c); for (let a = 0; a < k; a++) if (touch(a, c)) for (const o of outs) for (let b = 0; b < k; b++) if (b !== a && touch(b, o) ) hand.push([a, b, c]); }
     this.tp = { walk, nb, comp, R, k, adj, touch, hand, gated }; this.hops = {}; return this.tp;
   };
-  function blockStand(G, c) { return false; }
+  function blockStand(G, c) { return G.M.jumpAt[c] !== undefined; }
   function follow(G, c) { const out = [c]; const p = G.M.pairs[c]; if (p !== undefined) return [p]; let u = c, g = 0; while (g++ < 40) { const b = DM.DIRS[DM.over(G, u)]; if (!b || DM.tile(G, u) !== '=') break; const v = u + b[0] + b[1] * W; if (!DM.isSlot(DM.tile(G, v)) || out.indexOf(v) >= 0) break; if (DM.tile(G, v) !== '=') break; out.push(v); u = v; } return out.length > 1 ? out.slice(1) : out; }
   // số chặng chuyền tay từ vùng a tới khi chạm được ô đích
   Brain.prototype.hop = function (a, cell) { const T = this.topo(), key = a + ':' + cell; if (this.hops[key]) return this.hops[key]; let res = null; const from = {}, q = [a]; from[a] = null; while (q.length) { const u = q.shift(); if (T.touch(u, cell)) { let n = 0, v = u, first = null; while (from[v]) { first = from[v]; v = from[v][0]; n++; } res = { n, via: first ? T.hand.filter(h => h[0] === a && h[1] === first[1]).map(h => h[2]) : null }; break; } for (const h of T.hand) if (h[0] === u && !(h[1] in from)) { from[h[1]] = h; q.push(h[1]); } } return this.hops[key] = res || { n: 99 }; };
@@ -142,7 +142,7 @@
   function danger(G, x, y, a, b) { const t = DM.now(G.S); for (const car of G.M.cars) for (let u = a; u <= b; u += .12) { const cs = DM.carState(car, t + u); if (!cs.on) continue; for (let s = cs.s - car.len; s <= cs.s; s += .5) { if (s < 0 || s > car.L) continue; const q = DM.carPoint(car, s); if (Math.hypot(q.x - x, q.y - y) < car.w / 2 + .5) return true; } } return false; }
 
   Brain.prototype.input = function (i, skill) {
-    const G = this.G, S = G.S, p = S.P[i], bt = this.bot(i, skill), DT = 1 / 30, out = { x: 0, y: 0, a: bt.a, b: bt.bb, d: bt.d }; if (S.over || S.pre > 0) return out; if (p.stun > 0) return out; const T = this.topo();
+    const G = this.G, S = G.S, p = S.P[i], bt = this.bot(i, skill), DT = 1 / 30, out = { x: 0, y: 0, a: bt.a, b: bt.bb, d: bt.d }; if (S.over || S.pre > 0) return out; if (p.stun > 0 || p.jp > 0) return out; const T = this.topo();
     if (p.work >= 0) { bt.job = null; bt.wait = bt.sk.re; this.claims[i] = 'c' + p.work; return out; }
     if (bt.cool > 0) bt.cool -= DT;
     if (bt.wait > 0) { bt.wait -= DT; return this.idle(bt, p, out); }

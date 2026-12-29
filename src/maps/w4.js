@@ -56,7 +56,7 @@
           'D...........kk.#',
           '#T=CCC=###UU==T#'] },
       { id: '4-5', name: 'Cáp Treo Tới Bến', q: 'Khách lên theo từng cabin. Làm sẵn gì trước khi cáp tới?', menu: ['trungthu', 'trasua'], time: 190, pat: 1.2, party: 2, dirty: true, diff: .65,
-        waves: [{ t: 3, n: 3 }, { t: 45, n: 5 }, { t: 90, n: 5 }, { t: 135, n: 6 }],
+        waves: [{ t: 3, n: 3 }, { t: 38, n: 4 }, { t: 76, n: 5 }, { t: 114, n: 5 }, { t: 150, n: 5 }],
         rows: [
           '################',
           '#ovjys=GGG=....#',
