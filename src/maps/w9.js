@@ -15,7 +15,7 @@
           '#..............E',
           '#XXDDUU=########'],
         mech: [{ type: 'jump', pads: [[6, 2, 9, 2], [6, 4, 9, 6], [6, 6, 14, 6], [9, 3, 5, 3]] }] },
-      { id: '9-2', name: 'Kho Trong Lồng Cọp', q: 'Kho nằm trong lồng, nhún mới vào được. Ai ở trong chuyền ra?', menu: ['bone_', 'caphe'], time: 190, party: 2, dirty: true, diff: .74,
+      { id: '9-2', name: 'Kho Trong Lồng Cọp', q: 'Kho nằm trong lồng, nhún mới vào được. Ai ở trong chuyền ra?', menu: ['bone_', 'caphe'], time: 190, party: 2, dirty: true, pat: 1.1, diff: .74,
         rows: [
           '################',
           '#CC=#baqseb#=NN#',
@@ -76,7 +76,7 @@
           { type: 'car', kind: 'ball', path: [[10, 11], [10, -2]], period: 26, offset: 18.8, speed: 4, len: 1, w: 1 },
           { type: 'car', kind: 'ball', path: [[5, -2], [5, 11]], period: 26, offset: 21, speed: 4, len: 1, w: 1 },
           { type: 'car', kind: 'ball', path: [[10, 11], [10, -2]], period: 26, offset: 22.4, speed: 4, len: 1, w: 1 }] },
-      { id: '9-6', name: 'Đêm Diễn Ba Vòng', q: 'Cả đoàn gọi một món! Dồn hết về vòng nào, ai canh hai vòng kia?', menu: ['xoiga', 'buncha', 'cheda'], time: 210, party: 3, dirty: true, diff: .88, guests: { group: .6 },
+      { id: '9-6', name: 'Đêm Diễn Ba Vòng', q: 'Cả đoàn gọi một món! Dồn hết về vòng nào, ai canh hai vòng kia?', menu: ['xoiga', 'buncha', 'cheda'], time: 210, party: 3, dirty: true, plates: 14, diff: .88, guests: { group: .6 },
         rows: [
           '################',
           '#gpNN#umlG#vrsX#',
