@@ -251,8 +251,8 @@
     const c = cellAt(p.x, p.y), o = over(G, c); let sp = SPEED * (G.M.map.spd || 1) * (o === ',' ? .55 : 1), ax = ix * sp, ay = iy * sp;
     if (p.d > 0) { ax = p.fx * SPEED * 2.3; ay = p.fy * SPEED * 2.3; }
     const ice = o === '*', k = p.stun > 0 ? .12 : ice ? (l ? .075 : .03) : .55; p.vx += (ax - p.vx) * k; p.vy += (ay - p.vy) * k; if (!l && !ice && Math.hypot(p.vx, p.vy) < .05) p.vx = p.vy = 0;
-    let vx = p.vx, vy = p.vy; const b = DIRS[o]; if (b) { vx += b[0] * (M.map.beltSpeed || 1.9); vy += b[1] * (M.map.beltSpeed || 1.9); }
-    if (M.wind && p.stun <= 0) { const w = windAt(G, c); vx += w[0]; vy += w[1]; }
+    let vx = p.vx, vy = p.vy; const b = p.work < 0 && DIRS[o]; if (b) { vx += b[0] * (M.map.beltSpeed || 1.9); vy += b[1] * (M.map.beltSpeed || 1.9); }
+    if (M.wind && p.stun <= 0 && p.work < 0) { const w = windAt(G, c); vx += w[0]; vy += w[1]; }
     const ow = ONEWAY[o]; if (ow) { if (vx * ow[0] < 0) vx = 0; if (vy * ow[1] < 0) vy = 0; }
     let nx = p.x + vx * DT, ny = p.y + vy * DT; const nc = cellAt(nx, ny), no = ONEWAY[over(G, nc)];
     if (no && nc !== c) { if ((nx - p.x) * no[0] < 0) nx = p.x; if ((ny - p.y) * no[1] < 0) ny = p.y; }

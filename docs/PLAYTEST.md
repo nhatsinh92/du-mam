@@ -39,3 +39,13 @@ Agent chơi trọn 1-1 dọc bằng chạm: 17 món, 477k, 3 sao. 12 điểm tì
 - `src/movers.js`: vẽ lại xe máy, ô tô, xích lô, xe đẩy, robot, sao băng, cua, cá, bóng, lân, khỉ, người ngoài hành tinh. Xe máy và ô tô chạy dọc có dáng nhìn trước/sau. Xem `tools/movers.html`.
 - Màn hình chính: tia nắng, dây cờ và đèn lồng đung đưa (tắt khi máy bật giảm chuyển động).
 - Mạng: thêm máy tiếp sóng TCP; hai mạng chặn nhau thì báo rõ cách xử lý thay vì "quá lâu"; chủ phòng đang ở ứng dụng khác thì khách tự chờ tới 80 giây thay vì báo sai mã; chủ quay lại trang là phòng hiện lại ngay. Kiểm bằng `tools/joinfail.js`.
+
+## Vòng: người mới chơi, thế giới 13, bếp hết kẹt
+
+- Một agent đóng vai người chưa từng chơi, chỉ chạm, chơi 1-1 đến 1-3 và báo 12 chỗ khó hiểu. Đã sửa cả 12: lời dạy từng bước đi theo một món (`src/coach.js`), câu báo lỗi nói rõ phải làm gì, nhắc xoay ngang máy, ô "đang cầm" ở mép trái, kết quả 0 sao có mẹo, bảng Cách chơi có nút Đóng ở trên.
+- Lỗi thật tìm được: đứng trước quầy mà không quay mặt vào được trên map có gió hoặc nước chảy; gió đẩy người đang cắt.
+- 32 map được nới mốc sao cho người chơi vụng (72 map x 1, 2, 4 người: không còn ca nào dưới 0,7 sao).
+- Thế giới 13 "Đồi Cát Mũi Né": cát lún, vòng đua jeep, gió đổi chiều, cồn cát trôi, bão cát, hoàng hôn. Tổng 78 map ngày.
+- Lỗi thật của bot: để đĩa chiếm hết thớt rồi cả đội đứng cầm đồ. Bot giờ dọn thớt, và chỉ đổ rác khi không còn quầy trống. So trên 156 cấu hình x 5 ván: tổng điểm 730.745 lên 735.281, không còn ván nào dưới nửa mức giữa (trước đó 1-3 bốn người có ván 374, ván thường khoảng 1.090).
+- Kiểm tra: lint 78 map, bấm loạn 156 ván, chạm 78 map, mạng PeerJS, vào phòng lỗi, âm thanh thường và kiểu iPhone đều đạt. Chưa thử trên điện thoại thật.
+- 11-4, 3-2, 3-3 chưa có lời dạy từng bước (map có cổng hoặc điện), nên ở đó tắt lời dạy.

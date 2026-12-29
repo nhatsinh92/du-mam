@@ -70,7 +70,7 @@
     const go = (c, btn, key, x) => ({ c, btn, key, v: 0, ...(x || {}) });
     // đặt tạm / chuyền sang vùng khác
     const pass = target => { const h = this.hop(me, target); if (h.n === 0 || h.n === 99 || !h.via) return -1; return near(h.via.filter(c => empty(c) && DM.canPlace(G, c, p.h || { k: 'n' }))); };
-    const dropSpot = () => { const L = cells((ch, c) => ch === '=' && empty(c) && !belt(c) && G.M.pairs[c] === undefined); let c = near(L); if (c < 0) { if (p.h.k === 'd' && !p.h.p.length) { c = near(cells(ch => ch === 'D' || ch === 'U')); if (c >= 0) return c; } const cc = cells((ch, c) => ch === 'C' && empty(c) && p.h.k !== 'b'); if (cc.length > 1 || p.h.k !== 'd') c = near(cc); if (c < 0) c = near(cc); } return c; };
+    const dropSpot = () => { const L = cells((ch, c) => ch === '=' && empty(c) && !belt(c) && G.M.pairs[c] === undefined); let c = near(L); if (c < 0) { if (p.h.k === 'd' && !p.h.p.length) { c = near(cells(ch => ch === 'D' || ch === 'U')); if (c >= 0) return c; } const cc = cells((ch, c) => ch === 'C' && empty(c) && p.h.k !== 'b'); if (cc.length > 1 || p.h.k !== 'd') c = near(cc); } return c; };
     const drop = () => { const c = dropSpot(); return c >= 0 ? go(c, 'a', 'drop' + c, { res: 1 }) : null; };
     const bring = (list, btn, x) => { // tới trạm gần nhất tới được; không thì chuyền
       const c = near(list); if (c >= 0) return go(c, btn, 'c' + c, Object.assign({ res: 1 }, x)); let bv = -1, bn = 99; for (const l of list) { const h = this.hop(me, l); if (h.n < bn) { bn = h.n; bv = l; } } if (bv >= 0 && bn < 99) { const v = pass(bv); if (v >= 0) return go(v, 'a', 'c' + v, { res: 1 }); return null; } return null; };
@@ -113,6 +113,7 @@
     const canGet = c => { const L = []; for (let k = 0; k < T.k; k++) if (T.touch(k, c)) L.push(k); return L; };
     const better = (c, target) => { const mh = this.hop(me, target).n; if (mh === 0) return true; if (mh === 99) return false; return canGet(c).every(k => this.hop(k, target).n >= mh); };
     const noBoard = !cells((ch, c) => ch === 'C' && empty(c) && this.hop(me, c).n < 99).length, needCut = K.dem.some(m => m.miss.some(q => { const id = q.src ? q.src.id : DM.rawOf(q.part); const s1 = id !== q.part && nextStep(id, q.part); return s1 && s1.verb === 'cut' && !(q.src && q.src.w === 'slot' && DM.tile(G, q.src.c) === 'C'); }));
+    if (noBoard && needCut) for (const c of cells((ch, c) => ch === 'C' && S.slots[c] && S.slots[c].it && S.slots[c].it.k === 'd')) add(c, 'a', 3.2, 'c' + c); // đĩa chiếm hết thớt: dọn ra
     for (const m of K.dem) {
       const u = 6 + Math.max(0, 30 - m.pat) * .12; const T1 = M.tables[m.ti].y * W + M.tables[m.ti].x, full = m.dish && m.dish.it.p.length === RECIPES[m.r].parts.length;
       if (full) { if (m.dish.w === 'slot' && better(m.dish.c, tc(m.ti))) add(m.dish.c, 'a', u + 5, 'dish' + m.key); continue; }
@@ -152,7 +153,7 @@
     if (bt.cool > 0) bt.cool -= DT;
     if (bt.wait > 0) { bt.wait -= DT; return this.idle(bt, p, out); }
     if (bt.job) { bt.job.age = (bt.job.age || 0) + DT; if (bt.job.age > 7 || (bt.job.age > .5 && Math.floor(bt.job.age / .5) !== Math.floor((bt.job.age - DT) / .5) && !this.still(bt, p))) { bt.job = null; } }
-    if (!bt.job) { if ((S.tick + i * 3) % 5) return this.idle(bt, p, out); this.claims[i] = null; const j = this.choose(bt); if (!j) { bt.wait = .15; bt.idl = (bt.idl || 0) + 1; if (bt.idl > 12 && p.scd <= 0 && p.tgt < 0 && !p.h) { bt.idl = 0; bt.bb++; out.b = bt.bb; } return this.idle(bt, p, out); } bt.idl = 0; bt.job = j; bt.sig = this.sig(p, j); this.claims[i] = j.key; }
+    if (!bt.job) { if ((S.tick + i * 3) % 5) return this.idle(bt, p, out); this.claims[i] = null; let j = this.choose(bt); if (j || !p.h) bt.jam = 0; else if (++bt.jam > 14 + i * 9) { j = this.unjam(p); if (j) bt.jam = 0; } if (!j) { bt.wait = .15; bt.idl = (bt.idl || 0) + 1; if (bt.idl > 12 && p.scd <= 0 && p.tgt < 0 && !p.h) { bt.idl = 0; bt.bb++; out.b = bt.bb; } return this.idle(bt, p, out); } bt.idl = 0; bt.job = j; bt.sig = this.sig(p, j); this.claims[i] = j.key; }
     const j = bt.job, D = (bt.D && bt.Dc === DM.cellAt(p.x, p.y) && bt.Ds === this.stamp && bt.Dt === p.tp) ? bt.D : (bt.D = this.dist(p)); bt.Dc = DM.cellAt(p.x, p.y); bt.Ds = this.stamp; bt.Dt = p.tp;
     let goal; if (j.c === -2) { if (S.floor.indexOf(j.f) < 0 && !S.floor.some(f => f.id === j.f.id)) { bt.job = null; return out; } goal = DM.cellAt(j.f.x, j.f.y); if (Math.hypot(j.f.x - p.x, j.f.y - p.y) < .6) { bt.a++; out.a = bt.a; bt.job = null; bt.wait = .2 + bt.sk.re; return out; } }
     else if (j.c === -3) { goal = j.cell; if (bt.Dc === goal) { if (j.age > (j.quick || S.n === 1 ? .2 : 4) && S.gates.some(g => g > 0)) { bt.job = null; } return this.steer(p, out, goal % W + .5, (goal / W | 0) + .5, .12); } }
@@ -171,6 +172,12 @@
   Brain.prototype.walk = function (i, c) {
     const G = this.G, p = G.S.P[i], T = this.topo(), D = this.dist(p), at = DM.cellAt(p.x, p.y), out = { x: 0, y: 0 }; let goal = c; if (DM.solid(G, c)) { const s = standFor(T, D, c); if (!s) return null; goal = s.c; const dx = DM.cx(c) - p.x, dy = DM.cy(c) - p.y; if (at === goal && Math.hypot(DM.cx(goal) - p.x, DM.cy(goal) - p.y) < .3) { const h = Math.abs(dx) > Math.abs(dy); return [h ? Math.sign(dx) * .55 : 0, h ? 0 : Math.sign(dy) * .55]; } }
     if (D.d[goal] > 1e8) return null; let tx = DM.cx(goal), ty = DM.cy(goal); if (at !== goal) { let q = goal, f = -1; while (D.prev[q] >= 0) { f = D.step[q]; if (D.prev[q] === at) break; q = D.prev[q]; } if (f < 0) return null; if (DM.solid(G, f)) return [0, 0]; tx = DM.cx(f); ty = DM.cy(f); if (G.M.cars.length && !danger(G, p.x, p.y, 0, .5) && danger(G, tx, ty, 0, .62)) return [0, 0]; } this.steer(p, out, tx, ty, .05); return [out.x, out.y];
+  };
+  // hết chỗ đặt, cầm đồ đứng mãi: đi đổ rác để bếp chạy tiếp (chỉ khi không còn quầy trống nào)
+  Brain.prototype.unjam = function (p) {
+    const G = this.G, S = G.S, T = this.topo(), D = this.dist(p); if (p.h.k === 'b') return null; let t = -1, bd = 1e8;
+    for (let c = 0; c < W * H; c++) { const ch = DM.tile(G, c); if (ch === '=' && !(S.slots[c] && S.slots[c].it) && G.M.pairs[c] === undefined) { const s = standFor(T, D, c); if (s) return null; } if (ch === 'T') { const s = standFor(T, D, c); if (s && s.d < bd) { bd = s.d; t = c; } } }
+    return t < 0 ? null : { c: t, btn: 'a', key: 'trash', u: 0 };
   };
   Brain.prototype.sig = function (p, j) { return p.h ? p.h.k + (p.h.id || (p.h.p || []).join()) : '-'; };
   Brain.prototype.still = function (bt, p) { const j = bt.job; if (this.sig(p, j) !== bt.sig) return false; if (j.c >= 0) { const r = DM.resolve(this.G, p, j.btn, j.c); return !!(r && r.a); } return true; };

@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#8FB9A8"><canvas id=c width=1500 height=1700></canvas>
+<script src="../src/data.js"></script><script src="../src/art.js"></script><script src="../src/chars.js"></script><script src="../src/food.js"></script><script src="../src/stove.js"></script><script src="../src/movers.js"></script><script src="../src/scenery.js"></script><script>
+// bảng xem cảnh hai bên: mỗi hàng một thế giới
+const g = document.getElementById('c').getContext('2d'); DM.setArtScale(2); let r = 0; const col = ['#F5CB8A', '#5FA6A6', '#1E1745', '#BFDDE8', '#3D6B58', '#7D5560', '#120F38', '#5C111C', '#46245A', '#0D4F7A', '#33683C', '#0F1A40'];
+Object.keys(DM.SCENE.SET).forEach((k, i) => { const X = (i % 2) * 750, Y = (i / 2 | 0) * 283; const cv = DM.SCENE.make({ w: 140, h: 1000, s: 1.02, x0: 140, y0: 0, x1: 140, y1: 1000, theme: k, th: { bg: col[i] } }); g.fillStyle = col[i]; g.fillRect(X, Y, 750, 283); DM.SCENE.SET[k].forEach((n, j) => { /* vẽ riêng từng vật */ const L = DM.SCENE.SET[k], one = DM.SCENE.SET.tmp = [n]; const o = DM.SCENE.make({ w: 146, h: 260, s: 1.2, x0: 146, y0: 0, x1: 146, y1: 260, theme: 'tmp', th: { bg: col[i] } }); g.drawImage(o, X + j * 148, Y + 10); }); });
+</script>

@@ -1,0 +1,61 @@
+/* Thầy dạy bếp: nhìn trạng thái ván rồi nói MỘT việc nên làm kế tiếp cho người chơi i, và chỉ đúng ô phải chạm.
+   Đi theo một món tới lúc bưng ra mới chuyển món khác. Chỉ đọc, không đụng luật chơi. */
+(function (root) {
+  'use strict';
+  const DM = root.DM || (typeof require !== 'undefined' ? require('./tap.js') : {}), { W, H, STATIONS, TRANS, RECIPES, CRATES } = DM;
+  const VB = { cut: 'cắt', boil: 'luộc', fry: 'chiên', grill: 'nướng', steam: 'hấp', blend: 'xay' }, AT = { C: 'thớt', P: 'nồi', N: 'chảo', G: 'vỉ nướng', H: 'xửng hấp', X: 'máy xay' };
+  const nm = id => (DM.NAMES[id] || id).toLowerCase(), raw = id => nm(DM.rawOf(id)), up = s => s[0].toUpperCase() + s.slice(1), dish = r => RECIPES[r].name.toLowerCase();
+  const verbOf = (id, to) => { const ch = DM.chain(to); let c = DM.rawOf(to); for (const s of ch) { if (c === id) return s.verb; c = Object.keys(DM.MADE).find(k => DM.MADE[k] === s); } return ''; };
+  // nguyên liệu id còn phải làm gì nữa để thành một phần của món nào đó trong thực đơn
+  function next(M, id, only) { for (const r of M.menu) { if (only && r !== only) continue; for (const q of RECIPES[r].parts) { if (q === id) return { r, part: q, verb: '' }; const v = verbOf(id, q); if (v) return { r, part: q, verb: v }; } } return null; }
+  /* câu báo lỗi nói luôn phải làm gì */
+  DM.why = function (G, i, c, no) {
+    const M = G.M, p = G.S.P[i], h = p && p.h, ch = c >= 0 ? DM.tile(G, c) : ''; if (!h) return '';
+    if (h.k === 'n') { const n = next(M, h.id), v = n && n.verb; if (no === 'raw') return v ? `${up(raw(h.id))} phải ${VB[v]} đã` : n ? 'Cho lên đĩa đã' : 'Món này không cần'; if (no === 'place' && STATIONS[ch] || no === 'place' && ch === 'C') return !n ? 'Món này không cần' : v ? `${up(raw(h.id))} phải ${VB[v]} trước` : 'Xong rồi, cho lên đĩa đi'; if (no === 'join') return v ? `${up(raw(h.id))} phải ${VB[v]} đã` : ''; }
+    if (h.k === 'd') { if (no === 'raw' && !h.p.length) return 'Đĩa còn trống mà!'; if (no === 'join' && DM.isCrate(ch)) { const id = CRATES[ch], n = next(M, id); return n && n.verb ? `${up(nm(id))} phải ${VB[n.verb]} đã. Để đĩa xuống quầy trống` : 'Món này không cần thêm'; } if (no === 'keep') return 'Đừng vứt đĩa! Để lên quầy trống'; if (no === 'join') return 'Hai thứ này không chung một món'; }
+    return '';
+  };
+  const xy = (G, c) => { if (DM.tile(G, c) === 'k') { const t = G.M.tables[G.M.tableAt[c]]; return [t.x + t.w / 2, t.y, t.y * W + t.x]; } return [c % W + .5, c / W | 0, c]; };
+  /* → {t: câu, c: ô (hoặc -1), f: món rơi} ; m = trí nhớ giữa các lần gọi */
+  DM.coach = function (G, i, m) {
+    const M = G.M, S = G.S, p = S.P[i], h = p.h, tap = m.kb ? 'Bấm' : 'Chạm'; let D = null; const near = L => { let b = -1, d = 1e9; for (const c of L) { const q = Math.abs(c % W + .5 - p.x) + Math.abs((c / W | 0) + .5 - p.y) * 1.02; if (q < d) { d = q; b = c; } } return b; };
+    const cells = f => { const L = []; for (let c = 0; c < W * H; c++) if (f(DM.tile(G, c), c, S.slots[c])) L.push(c); return L; }, say = (t, c) => ({ t, c: c === undefined ? -1 : c }), go = (t, L) => { const c = Array.isArray(L) ? near(L) : L; return c < 0 ? null : say(t, c); };
+    const empties = () => cells((ch, c, s) => ch === '=' && !(s && s.it)), tabs = f => { const L = []; S.T.forEach((t, k) => { if (f(t, k)) L.push(M.tables[k].y * W + M.tables[k].x); }); return L; };
+    const want = {}; S.T.forEach(t => { if (t.st === 'food') t.o.forEach((r, k) => { if (!t.g[k]) want[r] = (want[r] || 0) + 1; }); }); const wants = Object.keys(want);
+    if (p.work >= 0) { const w = DM.tile(G, p.work); return say(w === 'U' ? 'Đang rửa...' : w === 'C' ? 'Đang cắt, chờ chút...' : 'Đang làm...', p.work); }
+    const burnt = cells((ch, c, s) => s && (s.fire || s.burnt)); if (burnt.length && !h) { const c = near(burnt); return say(S.slots[c].fire ? 'Cháy rồi! Chạm vào bếp để dập lửa' : 'Đồ cháy khét: chạm vào để cạo sạch', c); }
+    if (h && h.k === 'b') return go(tap + ' vào bồn rửa: bỏ đĩa dơ vào rồi rửa', cells(ch => ch === 'U'));
+    // giữ nguyên một món cho tới khi xong
+    if (m.r && !want[m.r] && !(h && h.k === 'd' && h.p.length)) m.r = null; if (h && h.k === 'd' && h.p.length) { const fit = M.menu.filter(r => h.p.every(q => RECIPES[r].parts.includes(q))); if (!fit.includes(m.r)) m.r = fit.find(r => want[r]) || fit[0] || null; } else if (h && h.k === 'n') { const ok = r => next(M, h.id, r); if (!m.r || !ok(m.r)) m.r = wants.find(ok) || M.menu.find(ok) || m.r; } if (!m.r && wants.length) m.r = wants.sort((a, b) => RECIPES[a].parts.length - RECIPES[b].parts.length || want[b] - want[a])[0];
+    const r = m.r, parts = r ? RECIPES[r].parts : [], order = tabs(t => t.st === 'order'), done = (c, s) => s && s.it && s.it.k === 'n' && (DM.tile(G, c) === '=' || DM.tile(G, c) === 'C' || s.done);
+    const ready = q => cells((ch, c, s) => done(c, s) && s.it.id === q && !DM.isCrate(ch)), crate = id => cells(ch => DM.isCrate(ch) && CRATES[ch] === id), plate = f => cells((ch, c, s) => s && s.it && s.it.k === 'd' && ch !== 'D' && f(s.it.p)), stack = () => { const a = cells((ch, c, s) => ch === 'D' && s && s.n > 0); return a.length ? a : cells((ch, c, s) => ch === 'U' && s && s.c > 0); };
+    if (h && h.k === 'd') {
+      if (h.p.length && parts.length && parts.every(q => h.p.includes(q))) { const L = tabs(t => t.st === 'food' && t.o.some((o, k) => o === r && !t.g[k])); if (L.length) { const c = near(L); return say(`${up(dish(r))} xong! ${tap} vào bàn ${M.tableAt[c] + 1} để bưng ra`, c); } return order.length ? go(`${up(dish(r))} xong rồi! ${tap} vào bàn vẫy tay để ghi món`, order) : say('Món đã sẵn! Chờ khách gọi rồi bưng ra'); }
+      const miss = parts.filter(q => !h.p.includes(q)); for (const q of miss) { const L = ready(q); if (L.length) return go(`${tap} vào ${nm(q)} để cho lên đĩa`, L); } for (const q of miss) if (!DM.chain(q).length) { const L = crate(q); if (L.length) return go(`${tap} vào thùng ${nm(q)} để thêm lên đĩa`, L); }
+      if (!r && order.length) return go(`${tap} vào bàn vẫy tay để ghi món`, order); const q = miss[0]; if (q) { const cook = cells((ch, c, s) => s && s.it && s.it.k === 'n' && !done(c, s) && miss.some(z => verbOf(s.it.id, z) || s.it.id === z)); if (cook.length) return say(`Đang nấu ${raw(q)}, chờ chín rồi múc lên đĩa`, near(cook)); }
+      const e = empties(); return go(q ? `Chưa có ${raw(q)} chín. Để đĩa xuống quầy trống rồi đi làm`.replace(' chín', DM.chain(q).some(s => s.verb !== 'cut') ? ' chín' : ' cắt sẵn') : `${tap} vào quầy trống để đặt đĩa xuống`, e.length ? e : cells(ch => ch === 'D'));
+    }
+    if (h && h.k === 'n') {
+      const n = next(M, h.id, r) || next(M, h.id); if (!n) return go(`Không dùng tới ${nm(h.id)}. ${tap} vào thùng rác để bỏ`, cells(ch => ch === 'T'));
+      if (n.verb) { const st = DM.VERB_TILE[n.verb], fr = cells((ch, c, s) => ch === st && !(s && s.it) && DM.active(G, c)); if (fr.length) return go(n.verb === 'cut' ? `${tap} vào thớt để cắt ${raw(h.id)}` : `${tap} vào ${AT[st]} để ${VB[n.verb]} ${raw(h.id)}`, fr); return go(`${up(AT[st])} đang bận. Để tạm lên quầy trống`, empties()) || say(`Chờ ${AT[st]} trống`); }
+      const P = plate(ps => ps.length && DM.canJoin(M, ps, h.id)), P0 = P.length ? P : plate(ps => !ps.length); if (P.length) return go(`${tap} vào đĩa đang làm dở để thêm ${nm(h.id)}`, P); const K = stack(); if (K.length) return go(`${tap} vào chồng đĩa để lên đĩa`, K); if (P0.length) return go(`${tap} vào đĩa trống để lên đĩa`, P0); return go('Hết đĩa sạch! Để tạm lên quầy trống', empties()) || say('Hết đĩa sạch!');
+    }
+    // tay không
+    const take = q => go(`${/_c$/.test(q) ? 'Cắt' : 'Chín'} xong rồi! ${tap} vào ${nm(q)} để cầm lên`.replace('Chín xong', 'Chín'), ready(q));
+    const full = plate(ps => ps.length && wants.some(o => DM.matchRecipe(M, ps) === o)); if (full.length) return go(`${tap} vào món đã xong để cầm lên`, full);
+    if (r) {
+      const base = plate(ps => ps.length && ps.every(q => parts.includes(q)))[0], have = base === undefined ? [] : S.slots[base].it.p, miss = parts.filter(q => !have.includes(q));
+      const fl = S.floor.find(f => f.it && f.it.k === 'n' && miss.some(q => f.it.id === q || verbOf(f.it.id, q))); if (fl) return { t: `${up(nm(fl.it.id))} rơi dưới sàn, ${tap.toLowerCase()} để nhặt`, c: -1, f: fl };
+      const soup = miss.find(q => cells((ch, c, s) => s && s.it && s.it.k === 'n' && s.it.id === q && s.done && DM.needDish(s.it)).length); if (soup) { const K = base === undefined ? stack() : [base]; if (K.length) return go(base === undefined ? `Nước dùng chín rồi! ${tap} vào chồng đĩa lấy tô để múc` : `${tap} vào tô đang làm dở để đi múc nước dùng`, K); }
+      const hot = miss.filter(q => DM.chain(q).length), R = hot.find(q => ready(q).length), wait = []; let todo = null;
+      for (const q of hot) { if (ready(q).length) continue; const cut = cells((ch, c, s) => ch === 'C' && s && s.it && s.it.k === 'n' && verbOf(s.it.id, q) === 'cut'); if (cut.length) return go(`${tap} vào thớt để cắt ${raw(q)}`, cut); const mid = cells((ch, c, s) => done(c, s) && ch !== 'C' && verbOf(s.it.id, q) || ch === 'C' && s && s.it && s.it.k === 'n' && verbOf(s.it.id, q) && verbOf(s.it.id, q) !== 'cut'); if (mid.length) return go(`${tap} vào ${nm(S.slots[near(mid)].it.id)} để cầm lên`, mid); const ck = cells((ch, c, s) => s && s.it && s.it.k === 'n' && !done(c, s) && (s.it.id === q || verbOf(s.it.id, q))); if (ck.length) { wait.push(q); D = near(ck); } else if (!todo) todo = q; }
+      if (R && !todo) return take(R); if (todo) { const L = crate(DM.rawOf(todo)); if (L.length) return go(`Làm ${dish(r)}: ${tap.toLowerCase()} vào thùng ${raw(todo)}`, L); } if (R) return take(R);
+      if (order.length) return go(`Trong lúc chờ: ${tap.toLowerCase()} vào bàn vẫy tay để ghi món`, order); if (wait.length) { const w = verbOf(S.slots[D].it.id, wait[0]); return say(`Đang ${VB[w] || 'nấu'} ${raw(wait[0])}, chờ hiện dấu xanh rồi lấy`, D); }
+      const c0 = miss.find(q => !DM.chain(q).length); if (base !== undefined) return say(`${tap} vào đĩa đang làm dở để cầm lên`, base); if (c0) { const K = stack(); if (K.length) return go(`${tap} vào chồng đĩa để lấy đĩa`, K); }
+    }
+    if (order.length) return go(`Khách vẫy tay kìa! ${tap} vào bàn để ghi món`, order);
+    const dirty = tabs(t => t.st === 'dirty'); if (dirty.length) return go(`${tap} vào bàn dơ để dọn đĩa`, dirty); const wsh = cells((ch, c, s) => ch === 'U' && s && s.d > 0); if (wsh.length) return go(`${tap} vào bồn để rửa đĩa`, wsh);
+    return S.T.some(t => t.st === 'walk') ? say('Khách đang vào bàn...') : say(m.kb ? 'Khách sắp vào...' : 'Chạm vào đâu, bếp đi tới đó. Khách sắp vào...');
+  };
+  DM.coachXY = xy; if (typeof module !== 'undefined') module.exports = DM;
+})(typeof window !== 'undefined' ? window : globalThis);

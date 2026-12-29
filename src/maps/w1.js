@@ -26,7 +26,7 @@
           'E..k..k..k..k..#',
           '#..............#',
           '################'] },
-      { id: '1-3', name: 'Quán Quanh Cột', q: 'Cả đội chạy vòng quanh gốc đa: cùng chiều hay ngược chiều?', menu: ['dua', 'goi'], time: 170, load: .5, party: 2, diff: .58,
+      { id: '1-3', name: 'Quán Quanh Cột', q: 'Cả đội chạy vòng quanh bếp giữa: cùng chiều hay ngược chiều?', menu: ['dua', 'goi'], time: 170, load: .5, party: 2, diff: .58,
         rows: [
           '################',
           '#..............#',
