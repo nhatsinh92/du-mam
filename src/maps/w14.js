@@ -27,7 +27,7 @@
           'E...kk....kk...E',
           '#..............#',
           '#T=UU=#==#=UU=T#'] },
-      { id: '14-3', name: 'Thuyền Chở Mâm', q: 'Cầu thì xa. Tự bưng mâm vòng qua cầu, hay gửi thuyền cho người bên kia đón?', menu: ['comga', 'trada'], time: 195, party: 2, dirty: true, diff: .7, beltT: .27,
+      { id: '14-3', boat: 12, name: 'Thuyền Chở Mâm', q: 'Cầu thì xa. Bưng mâm vòng qua cầu, hay gửi thuyền? Đĩa đi thuyền được thưởng thêm.', menu: ['comga', 'trada'], time: 195, party: 2, dirty: true, diff: .7, beltT: .27,
         rows: [
           '#######~~#######',
           '#gpCC=.........#',

@@ -8,6 +8,9 @@
 
   function Tap(G, i, o) { this.G = G; this.i = i; this.C = o && o.own ? { a: 0, b: 0, d: 0 } : C; this.q = []; this.o = Object.assign({ lag: 0, dash: 1 }, o); this.br = new DM.Brain(G); this.br.padCost = 4; this.note = null; this.n = 0; this.stuck = 0; this.lx = this.ly = 0; this.seq = 0; this.cool = 0; }
 
+  DM.tabLift = function (M, m) { if (m.lf !== undefined) return m.lf; let v = 0; if (m.y < H - 1) for (let x = m.x; x < m.x + m.w; x++) { const q = M.phases[0].grid[(m.y + 1) * W + x]; if (!'.~Ek'.includes(q)) v = Math.max(v, q === '#' ? 6 : 16); } return m.lf = v; };
+  /* chỗ đặt bong bóng gọi món (toạ độ sân). Bàn một ô ở sát mép mà ô trên là trạm bếp thì bong bóng dạt vào phía sàn, khỏi che trạm. */
+  DM.bubAt = (G, i) => { const M = G.M, m = M.tables[i], tb = G.S.T[i], Y = Math.max(-16, m.y * 64 - 34 - DM.tabLift(M, m)), n = tb.st === 'food' ? tb.o.length - tb.g.filter(v => v).length : 1, w = tb.st === 'food' ? Math.max(44, n * 37 + 8) : 48, g = M.phases[G.S.ph].grid, up = m.y > 0 ? g[(m.y - 1) * W + m.x] : '#'; let side = 0; if (m.w === 1 && (m.x < 1 || m.x > W - 2) && !'#. ~E'.includes(up)) side = m.x < 1 ? 1 : -1; return { x: side ? m.x * 64 + 32 + side * (32 + 10 + w / 2) : (m.x + m.w / 2) * 64, y: Y, w, side }; };
   // ---------- chọn đúng thứ người chơi muốn chạm (ngón tay to hơn ô) ----------
   function useful(G, p, c) { const a = DM.resolve(G, p, 'a', c), b = DM.resolve(G, p, 'b', c); return isB(a) || isB(b); }
   Tap.prototype.hit = function (x, y) {
@@ -21,6 +24,9 @@
       const dx = Math.max(X - x, 0, x - X - 1), dy = Math.max(y0 - y, 0, y - y1), d = Math.hypot(dx, dy); if (d > .6) continue;
       const s = d * 1.6 + Math.hypot(X + .5 - x, Y + .4 - y) * .25 + (useful(G, p, c) ? 0 : .3); if (s < bs) { bs = s; best = { k: 'cell', c, d }; }
     }
+    // bong bóng gọi món dạt vào sàn: chạm nó cũng là chạm bàn đó; phà thì chạm khách trên bến cũng tính
+    for (let i = 0; i < S.T.length; i++) { const m = G.M.tables[i], tb = S.T[i]; if (tb.st !== 'food' && tb.st !== 'order') continue; const B = DM.bubAt(G, i); if (B.side && Math.abs(x * 64 - B.x) < B.w / 2 + 4 && y * 64 > B.y - 38 && y * 64 < B.y + 20) return { k: 'cell', c: m.y * W + m.x }; }
+    if (G.M.map.pha && (x < -.15 || x > W + .15)) { let b = -1, bd = 1.7; G.M.tables.forEach((m, i) => { if (!m.ship || (m.x < W / 2) !== (x < 0)) return; const d = Math.abs(m.y + .4 - y) - (S.T[i].st === 'food' ? .4 : 0); if (d < bd) { bd = d; b = m.y * W + m.x; } }); if (b >= 0) return { k: 'cell', c: b, d: 0 }; }
     const inW = cx >= 0 && cy >= 0 && cx < W && cy < H, fc = inW ? cy * W + cx : -1, floor = inW && !DM.solid(G, fc);
     if (!p.h && !this.q.length) { let f = null, fd = .4; for (const e of S.floor) { const d = Math.hypot(e.x - x, e.y - y); if (d < fd) { fd = d; f = e; } } if (f) return { k: 'item', x: f.x, y: f.y }; }
     if (best && best.d < .02) return best;
@@ -86,7 +92,7 @@
   /* đứng yên: trên sàn trôi thì đi ngược lại để giữ chỗ */
   Tap.prototype.drift = function (p) { const G = this.G, c = DM.cellAt(p.x, p.y), b = DM.DIRS[DM.over(G, c)], w = G.M.wind ? DM.windAt(G, c) : [0, 0], v = 4.7 * (G.M.map.spd || 1), f = b ? G.M.map.beltSpeed || 1.9 : 0; return [((b ? b[0] * f : 0) + w[0]) / v, ((b ? b[1] * f : 0) + w[1]) / v]; };
   Tap.prototype.hold = function (out, p) { const w = this.drift(p); if (Math.hypot(w[0], w[1]) > .15) { out.x = -w[0]; out.y = -w[1]; } };
-  Tap.prototype.end = function (j, why) { if (why) this.note = { s: why, id: j.id }; const i = this.q.indexOf(j); if (i >= 0) this.q.splice(i, 1); };
+  Tap.prototype.end = function (j, why) { if (why) this.note = { s: why, id: j.id, c: j.k === 'cell' ? j.c : -1 }; const i = this.q.indexOf(j); if (i >= 0) this.q.splice(i, 1); };
 
   Tap.prototype.input = function () {
     const G = this.G, S = G.S, p = S.P[this.i], out = { x: 0, y: 0, a: this.C.a, b: this.C.b, d: this.C.d, s: this.C.s | 0 }; this.age = (this.age || 0) + DT; if (!p || S.over || S.pre > 0) return out; const more = this.q.length > 1; const j = this.q[0]; if (j) j.age += DT;
@@ -120,6 +126,6 @@
   // chưa có đường (thuyền chưa cập bến, cửa đóng...): đứng chờ một lúc rồi bỏ
   Tap.prototype.stay = function (j, p, out, why, max) { j.idle = 1; j.w8 = (j.w8 || 0) + DT; this.hold(out, p); if (j.w8 > max || this.q.length > 1) this.end(j, why); return out; };
   /* ô đáng chạm ngay lúc này, để vẽ mũi tên gợi ý */
-  Tap.can = function (G, i) { const S = G.S, p = S.P[i], L = []; if (!p) return L; for (let c = 0; c < W * H; c++) { const ch = DM.tile(G, c); if (!DM.interactive(ch) || ch === 'T' || ch === 'Y') continue; const s = S.slots[c]; if (ch === 'k') { const M = G.M, ti = M.tableAt[c], tb = M.tables[ti]; if (tb.y * W + tb.x !== c) continue; if (isB(DM.resolve(G, p, 'a', c))) L.push([tb.x + tb.w / 2, tb.y - .55]); continue; } if (s && (s.fire || s.burnt) && !(p.h && s.burnt && !s.fire)) { L.push([c % W + .5, (c / W | 0) - .35]); continue; } if (!p.h) { if (s && s.done && s.it && !DM.needDish(s.it)) L.push([c % W + .5, (c / W | 0) - .35]); else if (ch === 'C' && isB(DM.resolve(G, p, 'b', c))) L.push([c % W + .5, (c / W | 0) - .35]); else if (ch === 'U' && s && s.d > 0) L.push([c % W + .5, (c / W | 0) - .35]); continue; } if (DM.isCrate(ch)) { const r = DM.resolve(G, p, 'a', c); if (r && r.a === 'crateadd') L.push([c % W + .5, (c / W | 0) - .35]); continue; } const a = DM.resolve(G, p, 'a', c), b = DM.resolve(G, p, 'b', c); if (ch === '=' ? a && (a.a === 'join' || a.a === 'scoop' || a.a === 'pour') : isB(a) && a.a !== 'swap' && a.a !== 'plateback' && !(ch === 'C' && a.a === 'put' && !isB(b))) L.push([c % W + .5, (c / W | 0) - .35]); } return L; };
+  Tap.can = function (G, i) { const S = G.S, p = S.P[i], L = []; if (!p) return L; for (let c = 0; c < W * H; c++) { const ch = DM.tile(G, c); if (!DM.interactive(ch) || ch === 'T' || ch === 'Y') continue; const s = S.slots[c]; if (ch === 'k') { const M = G.M, ti = M.tableAt[c], tb = M.tables[ti]; if (tb.y * W + tb.x !== c) continue; if (isB(DM.resolve(G, p, 'a', c))) L.push([tb.x + tb.w / 2, tb.y - .55]); continue; } if (s && (s.fire || s.burnt) && !(p.h && s.burnt && !s.fire)) { L.push([c % W + .5, (c / W | 0) - .35]); continue; } if (!p.h) { if (s && s.done && s.it && !DM.needDish(s.it)) L.push([c % W + .5, (c / W | 0) - .35]); else if (ch === 'C' && isB(DM.resolve(G, p, 'b', c))) L.push([c % W + .5, (c / W | 0) - .35]); else if (ch === 'U' && s && s.d > 0) L.push([c % W + .5, (c / W | 0) - .35]); continue; } if (p.h.id === 'wood') { if (DM.roomCui(G, c) && DM.fuel(G, c) < G.M.map.cui * .5) L.push([c % W + .5, (c / W | 0) - .35]); continue; } if (DM.isCrate(ch)) { const r = DM.resolve(G, p, 'a', c); if (r && r.a === 'crateadd') L.push([c % W + .5, (c / W | 0) - .35]); continue; } const a = DM.resolve(G, p, 'a', c), b = DM.resolve(G, p, 'b', c); if (ch === '=' ? a && (a.a === 'join' || a.a === 'scoop' || a.a === 'pour') : isB(a) && a.a !== 'swap' && a.a !== 'plateback' && !(ch === 'C' && a.a === 'put' && !isB(b))) L.push([c % W + .5, (c / W | 0) - .35]); } return L; };
   Tap.count = C; Tap.canThrow = canThrow; DM.Tap = Tap; if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

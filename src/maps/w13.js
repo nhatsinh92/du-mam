@@ -16,7 +16,7 @@
           '##UU==#==#==UU##'],
         slow: .3, over: ['', '', '', '', '   ,, ,,,, ,,', '   ,, ,  , ,,', '   ,, ,,,, ,,', '', '', ''] },
       { id: '13-2', name: 'Vòng Đua Jeep', q: 'Bếp nằm giữa đường đua. Xe chạy xuôi rồi lại chạy ngược. Nghe còi thì nép vào đâu?', menu: ['bmthit', 'cahap'], time: 190, party: 2, dirty: true, diff: .68,
-        mech: [{ type: 'car', kind: 'jeep', path: [[-2, 2], [14, 2], [14, 7], [-2, 7]], period: 17, offset: 5, speed: 5.4, len: 1.6, w: .9 }, { type: 'car', kind: 'jeep', path: [[-2, 7], [14, 7], [14, 2], [-2, 2]], period: 17, offset: 13.5, speed: 5.4, len: 1.6, w: .9 }],
+        mech: [{ type: 'car', kind: 'jeep', path: [[-2, 2], [14, 2], [14, 7], [-2, 7]], period: 12, offset: 4, speed: 5.4, len: 1.6, w: .9 }, { type: 'car', kind: 'jeep', path: [[-2, 7], [14, 7], [14, 2], [-2, 2]], period: 12, offset: 10, speed: 5.4, len: 1.6, w: .9 }],
         rows: [
           '################',
           '#..k..kk..kk.k.#',

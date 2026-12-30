@@ -25,6 +25,8 @@ Tương tác được với ô kề 4 hướng. Góc phòng không với tới �
 - Đơn giao: map có `ship: 34` (giây giữa hai đơn) và bàn `k` một ô mang ký hiệu `$` ở lớp over thành quầy giao. Đơn tự vào phiếu (khỏi ghi), 2 đến 3 món, giao đủ gói thưởng 40%, không để lại đĩa dơ. · `glow: 1` với `dark` có đèn trôi: đèn soi trúng bàn thì khách không sốt ruột, bưng lúc đó ăn thêm 60%. · `countdown: 1`: đếm ngược và pháo hoa cuối ván. · Theme `saigon`.
 - Bưng cùng lúc: map có `sync: 12` thì bàn từ 2 khách trở lên bắt đầu đếm 12 giây từ đĩa đầu; đủ món trước khi hết giờ được thêm 60% tiền món. Hợp với `guests: {group: .6}` (cả bàn gọi một món). Bot biết gom món rồi mới bưng (bàn 2 đến 3 khách). · Theme `truong`.
 - Phà: map có `pha: { run: 20, stop: 15 }` thì phà chạy 20 giây, đậu 15 giây, bến trái rồi bến phải luân phiên. Bàn `k` một ô mang `$` thành cửa sổ mạn: cột trái là bến trái, cột phải là bến phải, chỉ nhận món lúc phà đậu đúng bên. Khách báo món khi phà vừa rời bến kia, đủ gói thưởng 40%, lỡ chuyến thì mất đơn, không trừ điểm. Mỗi mạn nên có hai cửa sổ, một chỗ đặt món gần đó. Đo số đơn lỡ bằng sự kiện `lo`.
+- Bếp củi: map có `cui: 13` (giây một khúc cháy) và `cui0` (giây củi sẵn mỗi bếp) thì P, N, G, H chỉ nấu khi còn củi. Củi chỉ hao khi bếp đang có đồ, chứa tối đa 2 khúc. Cần ô `W` (đống củi) hoặc băng chuyền thả `wood`. Hết củi thì món dừng, không cháy khét. Bot tự châm.
+- Thuyền: map có `boat: 12` thì đĩa đi hết băng chuyền được thêm 12 một lần.
 ## Món (id trong menu)
 dua goi bmtrung bmthit bokho bone_ comtam comga phobo phodb buncha bunrieu goicuon lau cahap cakhoai khoai banhbao xoiga xoidau trungthu sinhtodua sinhtoxoai trada trasua caphe cheda — công thức trong src/data.js.
 ## Luật thiết kế

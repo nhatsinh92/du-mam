@@ -30,7 +30,7 @@
           '################'],
         over: ['', '', '$              $', '', '', '', '$              $', '', '', ''] },
       { id: '17-3', name: 'Dừa Lăn Trên Boong', q: 'Phà chở dừa, dừa lăn khắp boong. Băng qua lúc nào để kịp cập bến?', menu: ['bmthit', 'cheda'], time: 200, party: 2, dirty: true, diff: .7, pha: { run: 21, stop: 16 },
-        mech: [{ type: 'car', kind: 'ball', path: [[-2, 5], [17, 5]], period: 15, offset: 4, speed: 4.4, len: .9, w: .9 }, { type: 'car', kind: 'ball', path: [[17, 5], [-2, 5]], period: 15, offset: 11.5, speed: 4.4, len: .9, w: .9 }],
+        mech: [{ type: 'car', kind: 'ball', path: [[-2, 5], [17, 5]], period: 9, offset: 3, speed: 4.4, len: .9, w: .9 }, { type: 'car', kind: 'ball', path: [[17, 5], [-2, 5]], period: 9, offset: 7.5, speed: 4.4, len: .9, w: .9 }],
         rows: [
           '################',
           '#amlCCGGG=PPvrs#',
@@ -81,8 +81,8 @@
           'k..............k',
           '................',
           'k..............k',
-          'E.kk.kk..kk.kk.E',
-          'D..............D',
+          'D.kk.kk..kk.kk.D',
+          'E..............E',
           '#T=UU=PPP==UU=T#'],
         over: ['', '', '', '', '$              $', '!!!!!!!!!!!!!!!!', '$              $', '', '', ''] }
     ]

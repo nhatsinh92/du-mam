@@ -6,7 +6,7 @@
   const CRATES = {
     a: 'bread', b: 'beef', c: 'tomato', d: 'melon', e: 'egg', f: 'fish', g: 'rice', h: 'onion', i: 'paper',
     j: 'tea', l: 'herb', m: 'pork', n: 'pho', o: 'dough', p: 'chicken', q: 'coffee', r: 'ice', s: 'milk',
-    t: 'shrimp', u: 'bun', v: 'bean', w: 'bone', x: 'mango', y: 'pearl', z: 'potato'
+    t: 'shrimp', u: 'bun', v: 'bean', w: 'bone', x: 'mango', y: 'pearl', z: 'potato', W: 'wood'
   };
   const NAMES = {
     bread: 'bánh mì', beef: 'thịt bò', beef_c: 'bò thái', beef_f: 'bò áp chảo', beef_s: 'bò kho', tomato: 'cà chua', tomato_c: 'cà chua cắt',
@@ -16,7 +16,7 @@
     dough: 'bột', dough_k: 'bột nhào', bao: 'bánh bao', crust: 'vỏ bánh nướng', chicken: 'gà', chicken_c: 'gà chặt', chicken_f: 'gà rán',
     coffee: 'cà phê hạt', coffee_b: 'cà phê', ice: 'đá', ice_c: 'đá bào', milk: 'sữa', shrimp: 'tôm', shrimp_b: 'tôm luộc',
     bun: 'bún', bun_b: 'bún trụng', bean: 'đậu xanh', bean_b: 'đậu nhừ', bone: 'xương', broth: 'nước dùng', mango: 'xoài', mango_c: 'xoài cắt', mango_j: 'xoài xay',
-    pearl: 'trân châu', pearl_b: 'trân châu chín', potato: 'khoai', potato_c: 'khoai cắt', fries: 'khoai chiên'
+    pearl: 'trân châu', pearl_b: 'trân châu chín', potato: 'khoai', potato_c: 'khoai cắt', fries: 'khoai chiên', wood: 'củi'
   };
   // verb theo trạm. burn: có cháy không. hot: có thể bốc lửa
   const STATIONS = {

@@ -91,6 +91,9 @@
     for (const [t, i] of urgent) { const c = tc(i), s = st(c); if (s && !claimed['order' + i] && (s.d < 2.2 || (h && t.pat < 9 && s.d < 8))) return go(c, 'a', 'order' + i); }
 
     if (h && h.k === 'b') { const c = near(cells(ch => ch === 'U')); if (c >= 0) return go(c, 'a', 'sink'); const j = bring(cells(ch => ch === 'U'), 'a'); return j || drop(); }
+    // ---- bếp củi: khúc củi trên tay thì tiếp cho bếp cần nhất; tay không thì đi lấy cho bếp sắp tắt ----
+    const cui = S.cui ? cells((ch, c) => DM.roomCui(G, c) && !(S.slots[c] && S.slots[c].fire)).map(c => { const s = S.slots[c], it = s && s.it, f = DM.fuel(G, c), tr = it && !s.done && !s.burnt && TRANS[it.id + '|' + STATIONS[DM.tile(G, c)].verb], left = tr ? tr.t - s.pr : 0; return { c, v: tr && f <= 0 ? 11 : tr && f < left ? 8.5 : f <= 0 ? 6.4 : f < 5 ? 4.6 : 0 }; }).sort((a, b) => b.v - a.v) : [];
+    if (h && h.id === 'wood') { let L = cui.filter(q => q.v > 0 && !claimed['c' + q.c]); if (!L.length) L = cui; if (L.length) { const top = L.filter(q => q.v >= L[0].v - 2.2).map(q => q.c), j = bring(top, 'a', { res: 0 }); if (j) return j; } const cr = near(cells(ch => ch === 'W')); return cr >= 0 ? go(cr, 'a', 'back') : drop(); }
     if (h && h.k === 'n') {
       const mine = K.ns.find(i => i.w === 'hand' && i.p === p.i), q = mine && mine.u;
       if (!q) { const useful = K.all.length < 1 || M.useful[h.id]; const dc = dropSpot(), free = cells((ch, c) => ch === '=' && empty(c) && !belt(c)).length; const cr = near(cells(ch => CRATES[ch] === h.id && DM.isCrate(ch))); if (cr >= 0 && !MADE[h.id]) return go(cr, 'a', 'back'); if (useful && free > 5 && dc >= 0) return go(dc, 'a', 'drop' + dc, { res: 1 }); const tr = near(cells(ch => ch === 'T')); return tr >= 0 ? go(tr, 'a', 'trash') : drop(); }
@@ -101,6 +104,8 @@
       const stp = nextStep(h.id, q.part), ch0 = VERB_TILE[stp.verb]; const fr = cells((ch, c) => ch === ch0 && empty(c) && !(S.slots[c] && S.slots[c].burnt) && (ch0 === 'C' || DM.active(G, c)));
       if (!fr.length) fr.push(...cells((ch, c) => ch === ch0 && empty(c)));
       let j = null; if (fr.length) j = bring(fr, stp.verb === 'cut' ? 'b' : 'a'); if (j) { if (stp.verb === 'cut' && DM.tile(G, j.c) !== 'C') j.btn = 'a'; return j; }
+      // thớt đầy đồ thái sẵn, quầy cũng hết chỗ: đổi lấy một phần trên thớt để thái món đang thiếu, không thì cả bếp chờ nhau
+      if (stp.verb === 'cut' && dropSpot() < 0) { const o = TRANS[h.id + '|cut'].out, sw = near(cells((ch, c) => { const s = S.slots[c]; return ch === 'C' && s && s.it && s.it.k === 'n' && MADE[s.it.id] && s.it.id !== o && !K.ns.some(i => i.w === 'slot' && i.id === o); })); if (sw >= 0) return go(sw, 'a', 'c' + sw); }
       const all = cells(ch => ch === ch0); if (!all.some(c => st(c))) { j = bring(all, 'a'); if (j) return j; } if (bt.hold === undefined) bt.hold = 0; if (bt.hold++ > 4) { bt.hold = 0; return drop(); } return null;
     }
     if (h && h.k === 'd') {
@@ -120,6 +125,7 @@
     function isReady(q) { return !!q.src && q.src.w === 'slot' && q.src.id === q.part && !q.src.cooking; }
     for (const m of S.mk) if ((m.st === 1 || m.st === 2) && m.c >= 0) { const s = st(m.c); if (s && s.d < 7) add(m.c, 'a', 8.5, 'mk' + m.c); }
     for (const k in S.slots) { const s = S.slots[k], c = +k; if (s.fire) add(c, 'b', 14, 'fire' + c); else if (s.burnt) add(c, 'b', S.n === 1 ? 7.5 : 6.5, 'fire' + c); }
+    if (cui.length) { let skip = S.P.filter(q => q !== p && q.h && q.h.id === 'wood').length; for (const q of cui) { if (q.v <= 0) break; if (skip-- > 0) continue; for (const c of cells((ch, c) => ch === 'W' || S.slots[c] && S.slots[c].it && S.slots[c].it.id === 'wood')) if (this.hop(me, q.c).n < 99) add(c, 'a', q.v + (K.dem.length ? 0 : -3), 'cui' + q.c); } }
     for (const [t, i] of urgent) add(tc(i), 'a', 9 + Math.max(0, 14 - t.pat) * .5, 'order' + i);
     const canGet = c => { const L = []; for (let k = 0; k < T.k; k++) if (T.touch(k, c)) L.push(k); return L; };
     const better = (c, target) => { const mh = this.hop(me, target).n; if (mh === 0) return true; if (mh === 99) return false; return canGet(c).every(k => this.hop(k, target).n >= mh); };
