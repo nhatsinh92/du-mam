@@ -87,6 +87,8 @@
     // luật bưng cùng lúc: còn thư thả thì gom đủ món của bàn rồi mới bưng đĩa đầu
     const early = ti => !DM.docked(G, ti);   // phà chưa cập bên đó: để món sẵn trên quầy gần cửa sổ
     const waitAll = ti => { if (early(ti)) return true; const t = S.T[ti]; if (!M.map.sync || S.n < 2 || t.o.length < 2 || t.o.length > 3 || t.g.some(v => v) || t.pat / t.pm < .5 || S.time < 25) return false; return K.all.filter(q => q.ti === ti && q.dish && q.dish.it.p.length === RECIPES[q.r].parts.length).length < t.o.length; };
+    // cháy: tay đang cầm đồ vẫn dập được, ai gần nhất thì tới
+    if (h) for (const k in S.slots) if (S.slots[k].fire && !claimed['fire' + k]) { const s = st(+k); if (s && s.d < 7) return go(+k, 'b', 'fire' + k); }
     // ghi món tiện đường (tay cầm gì cũng được)
     for (const [t, i] of urgent) { const c = tc(i), s = st(c); if (s && !claimed['order' + i] && (s.d < 2.2 || (h && t.pat < 9 && s.d < 8))) return go(c, 'a', 'order' + i); }
 

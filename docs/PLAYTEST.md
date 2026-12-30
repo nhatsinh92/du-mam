@@ -114,4 +114,6 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Bếp có tiếng nền theo món đang nấu: xèo, sôi, hơi nước, máy xay.
 - Chỉ dẫn: cầm đĩa vẫn nhắc cháy và nhắc đi múc món chín; lo khách sắp giận trước; bàn mà bạn khác đứng gần hơn thì để bạn đó ghi. Khung chữ tự dời để không che nhân vật, khách và chỗ cần chạm.
 - Chạm món đang nấu bằng tay không thì được nhắc đi lấy đồ đựng ngay, không phải đứng đợi.
-- Chưa làm: 5 phiếu cùng lúc thì hình nguyên liệu còn bé; bot dập lửa chậm (trung bình 4,4 giây).
+
+- Khi có từ 4 phiếu ở cột bên: hai bàn gấp nhất và phiếu đang làm hiện đủ nguyên liệu, phiếu còn lại chỉ hiện món. Máy bảng: đồng hồ không còn bị nút tạm dừng đè.
+- Khách ăn vơi dần, uống cạn còn ly không; đồ dơ đang bưng và trong bồn có đúng ly, đĩa; rửa có miếng bọt biển. Bot dập lửa cả khi đang cầm đồ (trung bình 3,5 giây xuống 2,8 giây).
