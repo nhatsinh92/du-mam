@@ -117,3 +117,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 
 - Khi có từ 4 phiếu ở cột bên: hai bàn gấp nhất và phiếu đang làm hiện đủ nguyên liệu, phiếu còn lại chỉ hiện món. Máy bảng: đồng hồ không còn bị nút tạm dừng đè.
 - Khách ăn vơi dần, uống cạn còn ly không; đồ dơ đang bưng và trong bồn có đúng ly, đĩa; rửa có miếng bọt biển. Bot dập lửa cả khi đang cầm đồ (trung bình 3,5 giây xuống 2,8 giây).
+
+### Soi hình ở cỡ điện thoại
+- Một agent đoán tên khi chỉ nhìn hình: 27 món đoán gần hết, 9 trên 60 nguyên liệu sai hoặc lưỡng lự. Đã vẽ lại: bún (bó sợi thắt lạt), lá trà (hộp thiếc), rau cắt (mảnh xà lách), đậu xanh (bao mở miệng), đậu nhừ (bát), trân châu (hũ) và trân châu chín (đống viên đen), cà phê hạt, nước dùng (muôi), bò thái, bò áp chảo, bò kho, cá hấp, cá chiên, gà.
+- Xôi đậu xanh nay dùng xôi vàng giống nguyên liệu trên phiếu.
+- Gạo sống chìm dưới nước, cơm chín phồng khỏi miệng nồi. Thịt nướng giữ màu sống lâu hơn. Đá bào thấy rõ trong máy xay.
+- Bếp mất điện và thiết bị trong vùng tối bớt đen. Mũi tên chỉ dẫn không che bếp ở hàng trên.
