@@ -201,3 +201,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Tài xế nhận đủ gói thì mừng, không còn ngồi nhai ở quầy giao.
 - Tiếng: phin nhỏ giọt tách tách, khách nhai và húp. Đã đo: các tiếng này vẫn phát khi bếp chưa bật gì.
 - Phòng 4 máy, hai tiếng, chơi trọn 15-1.
+
+### Đồ đựng trống và nóc nhà
+- Quán có gỏi cuốn, bò né, lẩu...: đĩa vừa lấy lên từng hóa ngay thành khay gỗ, chảo gang dù còn trống. Giờ đồ trống giữ đúng dáng đĩa, tô, ly như trên chồng, có món vào mới đổi.
+- Phao cứu sinh trên phà, ô thông gió trên nóc toa không còn bị cắt nửa ở mép dưới.
+- Soi lại 24 màn đang chơi, bảng kết quả, danh sách map, bảng giới thiệu trên máy ngang và dọc.
+- Phòng 4 máy, hai tiếng, chơi trọn 11-6.

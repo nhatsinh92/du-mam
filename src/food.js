@@ -264,22 +264,23 @@ crust_: c => { V(c, 'M-15 -6Q-18 -2 -15 1Q-18 6 -13 9Q-8 13.6 0 12.4Q8 13.6 13 9
     phodb: [(c, q) => bowlC(c, '#8E2230', '#FFC93C', q ? '#D98F2E' : '#F3EEE2')], bunrieu: [(c, q) => bowlC(c, '#3E9A78', '#FFF3DC', q ? '#E9AC4A' : '#F3EEE2')],
     bokho: [(c, q, b) => { pot3(c); if (!b) { ov(c, 0, -3.6, 25, 10.8, '#7A2F10'); ov(c, 0, -3, 24.4, 10, '#E9C6A4'); } }], lau: [(c, q) => noilau(c, q ? 2 : 0), 0, ongkhoi]
   };
-  function draw(c, parts, r, menu) {
-    const d = doneIn(parts, menu), v = RS[r].v, ve = VE[r]; if (v === 'ly') return glass(c, parts, d); const L = parts.length;
+  function draw(c, parts, r, menu, kieu) {
+    const d = doneIn(parts, menu), v = RS[r].v, ve = parts.length || kieu ? VE[r] : 0; if (v === 'ly') return glass(c, parts, d); const L = parts.length;
     if (d && OWN[d]) return HERO[d](c); if (v === 'to') { const br = parts.indexOf('broth') >= 0, R = parts.filter(q => q !== 'broth'), bs = parts.indexOf('beef_s') >= 0; if (ve) ve[0](c, br, bs); else { bowlB(c); bowlR(c, br ? '#E9AC4A' : bs ? '#B9481B' : 0); } inBowl(c, () => { const Y = LAY[R.length] || LAY[4]; R.forEach((q, i) => p(c, q, Y[i][0], Y[i][1] * .7 - 5, Y[i][2])); }); if (ve && ve[2]) ve[2](c); if (br && !R.length) hot(c); return; }
     if (d && HERO[d]) { plate(c); return HERO[d](c); } if (ve) ve[0](c); else plate(c); const Y = LAY[L] || LAY[4], dy = ve ? ve[1] : 0; parts.forEach((q, i) => at(c, Y[i][0], Y[i][1] - 1 + dy, 0, Y[i][2], () => onP(q)(c)));
   }
   // chỉ vẽ thành món hoàn chỉnh khi quán có bán món đó; không thì vẫn là đĩa đang làm dở
   const doneIn = (parts, menu) => { const d = DONE[keyOf(parts)]; return d && (!menu || menu.indexOf(d) >= 0) ? d : ''; };
   // kiểu đồ đựng đang hiện trên tay (nồi lẩu, khay, tô, đĩa, ly...), để biết lúc nào nó đổi
-  DM.vesLook = (parts, menu, ev) => { const r = doneIn(parts, menu) || DM.recFor(menu, parts, ev) || 'dua'; return VE[r] ? r : RS[r].v; };
-  DM.dish = (c, parts, menu, x, y, k, ev) => { const mn = menu && menu.length ? menu : Object.keys(RS), dn = doneIn(parts, menu), r = dn || DM.recFor(mn, parts, ev) || 'dua', b = dn || (VE[r] ? r : RS[r].v); DM.blit(c, DM.sprite('d' + b + keyOf(parts) + (dn ? '!' : ''), 86, 88, g => draw(g, parts, r, menu)), x, y, k); };
+  /* còn trống thì là đĩa, tô, ly thường như trên chồng; có món vào mới đổi sang khay, chảo gang, nồi lẩu. kieu = 1: xin đúng kiểu riêng của món dù còn trống */
+  DM.vesLook = (parts, menu, ev, kieu) => { const r = doneIn(parts, menu) || DM.recFor(menu, parts, ev) || 'dua'; return VE[r] && (parts.length || kieu) ? r : RS[r].v; };
+  DM.dish = (c, parts, menu, x, y, k, ev, kieu) => { const mn = menu && menu.length ? menu : Object.keys(RS), dn = doneIn(parts, menu), r = dn || DM.recFor(mn, parts, ev) || 'dua', b = dn || (VE[r] && (parts.length || kieu) ? r : RS[r].v); DM.blit(c, DM.sprite('d' + b + keyOf(parts) + (dn ? '!' : ''), 86, 88, g => draw(g, parts, r, menu, kieu)), x, y, k); };
   /* món đang được ăn: giữ nguyên hình, vơi dần từ bên phải (ly thì cạn từ trên xuống); u = 1 là còn đồ đựng dính vụn */
   DM.eaten = (c, r, u, x, y, k) => {
     const n = Math.round(Math.max(0, Math.min(1, u)) * 6), ly = RS[r].v === 'ly', to = RS[r].v === 'to'; if (!n) return DM.dish(c, RS[r].parts, [r], x, y, k);
     DM.blit(c, DM.sprite('an' + r + n, 86, 88, g => {
       if (ly) { draw(g, RS[r].parts, r, [r]); const m = g.getTransform(), a = g.globalCompositeOperation; g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(232,243,246,.76)'; g.fillRect(-43, -44, 86, 22 + n * 7); g.globalCompositeOperation = a; g.setTransform(m); return; }
-      draw(g, [], r, [r]); if (n < 6) { const X = 34 - n * 11; g.save(); g.beginPath(); g.moveTo(-50, -50); g.lineTo(X, -50); for (let i = 0; i < 6; i++) g.quadraticCurveTo(X - 11, -42 + i * 16, X + (i % 2) * 2, -34 + i * 16); g.lineTo(-50, 50); g.closePath(); g.clip(); draw(g, RS[r].parts, r, [r]); g.restore(); }
+      draw(g, [], r, [r], 1); if (n < 6) { const X = 34 - n * 11; g.save(); g.beginPath(); g.moveTo(-50, -50); g.lineTo(X, -50); for (let i = 0; i < 6; i++) g.quadraticCurveTo(X - 11, -42 + i * 16, X + (i % 2) * 2, -34 + i * 16); g.lineTo(-50, 50); g.closePath(); g.clip(); draw(g, RS[r].parts, r, [r]); g.restore(); }
       const Y = to ? -2 : 3; if (to && r !== 'lau' && n > 2) { /* chút nước còn đọng đáy tô */ g.globalAlpha = Math.min(1, (n - 2) / 3); ov(g, 2, 0, 14, 5, '#D79A48'); ov(g, 3, .6, 10.6, 3.4, '#EBC07A'); g.globalAlpha = 1; } for (const [a, b, q, col] of [[15, 2, 1.7, '#C98A3E'], [9, -3, 1.3, '#8FA83A'], [18, -3, 1.2, '#D9503A'], [-2, 3, 1.6, '#C98A3E'], [-9, -2, 1.3, '#B9703A'], [-14, 2, 1.4, '#8FA83A'], [3, -4, 1.2, '#8A5A33']]) if (a > 34 - n * 11 || n > 5) ov(g, a, Y + b, q * 1.4, q, col);
     }), x, y, k);
   };
