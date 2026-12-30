@@ -51,7 +51,7 @@
     comga: { name: 'Cơm gà rán', v: 'dia', parts: ['rice_c', 'chicken_f'] },
     phobo: { name: 'Phở bò', v: 'to', parts: ['pho_b', 'beef_c', 'broth'] },
     phodb: { name: 'Phở đặc biệt', v: 'to', parts: ['pho_b', 'beef_c', 'broth', 'onion_c'] },
-    buncha: { name: 'Bún chả', v: 'to', parts: ['bun_b', 'pork_g', 'herb_c'] },
+    buncha: { name: 'Bún chả', v: 'dia', parts: ['bun_b', 'pork_g', 'herb_c'] },
     bunrieu: { name: 'Bún riêu tôm', v: 'to', parts: ['bun_b', 'broth', 'shrimp_b', 'tomato_c'] },
     goicuon: { name: 'Gỏi cuốn', v: 'dia', parts: ['paper', 'shrimp_b', 'herb_c'] },
     lau: { name: 'Lẩu tôm', v: 'to', parts: ['broth', 'shrimp_b', 'herb_c', 'tomato_c'] },
@@ -87,8 +87,9 @@
   const VES = { dia: 'đĩa', to: 'tô', ly: 'ly' }, vesOf = (menu, id) => { const r = (menu || []).find(q => R[q].parts.indexOf(id) >= 0); return VES[r ? R[r].v : 'dia']; };
   // loại đồ đựng quán có dùng, và loại hợp với phần đang có trên tay (d = 'dia' | 'to' | 'ly')
   const vesKinds = menu => ['dia', 'to', 'ly'].filter(v => menu.some(r => R[r].v === v));
-  const vesFor = (menu, parts) => { const r = menu.find(q => parts.every(p => R[q].parts.indexOf(p) >= 0)); return r ? R[r].v : 'dia'; };
+  const recFor = (menu, parts, v) => { const ok = q => parts.every(p => R[q].parts.indexOf(p) >= 0); return v && R[v] && menu.indexOf(v) >= 0 && ok(v) ? v : menu.find(ok); };
+  const vesFor = (menu, parts, v) => { const r = recFor(menu, parts, v); return r ? R[r].v : 'dia'; };
   const VERB_TILE = { cut: 'C', boil: 'P', fry: 'N', grill: 'G', steam: 'H', blend: 'X' };
-  Object.assign(DM, { CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, vesOf, vesKinds, vesFor });
+  Object.assign(DM, { CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, VES, vesOf, vesKinds, vesFor, recFor });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

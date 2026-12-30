@@ -107,3 +107,11 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Chồng đồ đựng vẽ đúng loại quán dùng (đĩa, tô, ly). Lấy ra đúng loại món đang cần, không còn cảnh đĩa biến thành ly.
 - Cá cắt là cá khứa nguyên con, nấu xong vẫn là con cá đó. Phím làm việc không đổ bỏ món vừa chín trong 3 giây đầu.
 - Đứng sát bếp thì phần đầu mờ đi để thấy đồ đang nấu. Tên không chồng nhau và không bị quầy che.
+
+### Đồ đựng giữ nguyên hình, cảnh báo và chỉ dẫn
+- Đồ đựng nhớ món nó dành cho: thố gỗ, mẹt, chảo gang, nồi lẩu, tô đỏ... có ngay từ lúc còn trống, không đổi hình khi thêm phần. Gộp hai đĩa vừa đủ món thì món về tay, đĩa trống ở lại quầy.
+- Dấu báo khét và lửa luôn nổi trên phiếu gọi món, bảng phà và màn tối. Ca đêm sáng hơn, bàn có khách thắp nến.
+- Bếp có tiếng nền theo món đang nấu: xèo, sôi, hơi nước, máy xay.
+- Chỉ dẫn: cầm đĩa vẫn nhắc cháy và nhắc đi múc món chín; lo khách sắp giận trước; bàn mà bạn khác đứng gần hơn thì để bạn đó ghi. Khung chữ tự dời để không che nhân vật, khách và chỗ cần chạm.
+- Chạm món đang nấu bằng tay không thì được nhắc đi lấy đồ đựng ngay, không phải đứng đợi.
+- Chưa làm: 5 phiếu cùng lúc thì hình nguyên liệu còn bé; bot dập lửa chậm (trung bình 4,4 giây).
