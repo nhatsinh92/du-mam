@@ -311,6 +311,11 @@ CẦN |NEED
 CỐ LÊN CẢ NHÀ!|GO TEAM!
 QUÁN MÌNH NGON!|WE COOK BEST!
 KHÁCH ƠI KHÁCH!|COME ON IN!
+Sắp vào cua|Curve ahead
+Tàu nghiêng|Train leaning
+Sắp hết cua|Curve ending
+Đường thẳng|Straight track
+Tàu vào cua thì cả toa nghiêng, ai cũng bị dồn theo chiều mũi tên. Đi xuôi nhanh hơn nhiều.|When the train takes a curve the whole car leans and pushes everyone along the arrows. Going with it is much faster.
 Gió đổi luồng|Wind shifting
 Sắp có gió|Wind soon
 Gió thổi|Windy

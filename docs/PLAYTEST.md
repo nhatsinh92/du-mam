@@ -187,3 +187,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Màn hình nhỏ: nút GỌI, NÉM né cả mái cửa khách.
 - Cầm ly trống mà món cần tô thì lời dạy gọi đúng tên "tô" (đồ đựng trống tự đổi theo món).
 - Đọc lại 420 câu dạy bằng tiếng Anh, sửa câu sai số ít số nhiều và câu lủng củng.
+
+### Dáng đầu bếp và bối cảnh từng màn
+- Khi băm, rửa: đầu bếp nhoài người tới thớt, bồn. Tay áo tới khuỷu rồi tới da, không còn vươn dài như cao su. Đứng phía dưới thớt thì cầm cán dao từ phía mình.
+- Quay lưng mà đang bưng: đỡ món ngang vai, cả đội thấy đang cầm gì.
+- 5-6 Khúc Cua: trong toa kín không còn "gió thổi", thay bằng tàu nghiêng với mũi tên trên sàn.
+- Vòng bóng lăn trong rạp xiếc có gờ sơn đỏ trắng, sân trường kẻ vôi, đồi cát có vệt bánh jeep, không còn vạch đường xe.
+- Phòng 4 máy, hai máy tiếng Việt và hai máy tiếng Anh, chơi trọn 16-3 tới bảng kết quả: 1.130 điểm, không lệch nhau.

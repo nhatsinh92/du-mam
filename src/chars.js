@@ -133,12 +133,12 @@
     if (!bk) tail();
     // tay: đích của bàn tay theo việc đang làm
     const ix = fx * 13.5, iy = -21 + fy * 4 + (bk ? -4 : 3.4); const at = s => {
-      if (o.stun) return [s * 20, -24 + sin(t * 22 + s) * 5]; if (o.h) { const g = o.h.k === 'n' ? 11 : sd ? 17 : 19; return [ix + s * g, iy + (o.h.k === 'n' ? 5 : 3)]; }; if (m === 'work') return o.tool === 'cut' ? (s > 0 ? [ix + 7, iy + 2 - abs(sin(t * 13)) * 8] : [ix - 9, iy + 5]) : [ix + s * 6 + sin(t * 16) * 4, iy + 2 + cos(t * 16 + s) * 3]; if (joy) return JOY[n] ? JOY[n](s, t) : [s * 22, -46 + sin(t * 16 + s) * 3]; if (m === 'panic' && free) return [s * 17 + fx * 3, -37 + sin(t * 24) * 1.5];
+      if (o.stun) return [s * 20, -24 + sin(t * 22 + s) * 5]; if (o.h && bk) return s === (fx < -.2 ? -1 : 1) ? [s * 23, -34 + (run ? sin(ph * 2) * .8 : 0)] : [s * 16, -16]; if (o.h) { const g = o.h.k === 'n' ? 11 : sd ? 17 : 19; return [ix + s * g, iy + (o.h.k === 'n' ? 5 : 3)]; }; if (m === 'work') return o.tool === 'cut' ? (s > 0 ? [ix + 7, iy + 2 - abs(sin(t * 13)) * 8] : [ix - 9, iy + 5]) : [ix + s * 6 + sin(t * 16) * 4, iy + 2 + cos(t * 16 + s) * 3]; if (joy) return JOY[n] ? JOY[n](s, t) : [s * 22, -46 + sin(t * 16 + s) * 3]; if (m === 'panic' && free) return [s * 17 + fx * 3, -37 + sin(t * 24) * 1.5];
       if (run) return [s * (sd ? 5 : 16) - fx * w * s * 11, -17 - (sd ? abs(w) * 3 : w * s * 4)]; const X = s * (sd ? 9 : 17) + fx * 2, Y = -14.5 + br * .8, C = o.idle && !m && CHILL[n](s, t); return C ? [X + (C[0] - X) * o.idle, Y + (C[1] - Y) * o.idle] : [X, Y]; };
     const arm = s => { const sx = s * (sd ? 7 : 12.4), sy = -25.5, [hx, hy] = at(s), up = hy < -34; if (K.bare) { limb(c, sx, sy, hx, hy, K.skin, 5, s * (up ? 5 : 2.4), up ? 6 : 1); limb(c, sx, sy, sx + (hx - sx) * .36 + s * (up ? 2.4 : 1), sy + (hy - sy) * .36 + 1, K.body, 7.4); } else limb(c, sx, sy, hx - (hx - sx) * .12, hy - (hy - sy) * .12, K.bot ? '#A9B6C0' : K.body, 6, s * (up ? 5 : 2.4), up ? 6 : 1); };
     const hand = s => { const [hx, hy] = at(s); c.save(); c.translate(hx, hy); vol(c, E(0, 0, 4.9, 4.9), K.skin, 2.3, .5); c.restore(); }, both = L => { if (m === 'work' && o.far) return; /* tay đang vươn ra thớt, bồn: DM.chefArm vẽ */ L.forEach(s => { arm(s); hand(s); }); };
-    const hold = () => { if (o.h && !o.noh) DM.item(c, o.h, o.menu, ix, iy - 1, .88); }, near = fx >= 0 ? 1 : -1;
-    if (bk) { L2(); hold(); } else if (sd && !o.h && m !== 'work' && !joy && !o.idle) both([near]); function L2() { both([-1, 1]); }
+    const hold = () => { if (o.h && !o.noh) DM.item(c, o.h, o.menu, ix, iy - 1, .88); }, near = fx >= 0 ? 1 : -1, vai = bk && o.h && !o.stun ? (fx < -.2 ? -1 : 1) : 0; /* quay lưng mà đang bưng: đỡ món cao ngang vai, ai cũng thấy đang cầm gì */
+    if (vai) both([-vai]); else if (bk) { L2(); hold(); } else if (sd && !o.h && m !== 'work' && !joy && !o.idle) both([near]); function L2() { both([-1, 1]); }
     // thân
     c.save(); if (sd) c.scale(.87, 1); vol(c, skirt ? SKIRT : TORSO, K.body, 2.7, 1); c.restore();
     if (!bk) {
@@ -153,6 +153,7 @@
     if (bk) tail();
     // đầu
     c.save(); c.translate(fx * 2.4, -46 + (run ? sin(ph * 2) * .6 : br * .4) + (m === 'work' ? abs(sin(t * 13)) * 1.2 : 0)); c.rotate(run ? -fx * .03 + (sd ? 0 : w * .035) : joy ? sin(t * 8) * .09 : 0); HEAD[n](c, K, fx, fy, bk, q, sw); c.restore();
+    if (vai) { both([vai]); if (!o.noh) DM.item(c, o.h, o.menu, vai * 24, -45 + (run ? sin(ph * 2) * .8 : 0), .8); }
     if (!bk) { if (o.h) { both([-1, 1].map(s => s * -near)); hold(); hand(-near); hand(near); } else if (sd && m !== 'work' && !joy && !o.idle) both([-near]); else both([-1, 1]); }
     if (m === 'work' && o.tool === 'wash') for (let i = 0; i < 4; i++) { const a = (t * 1.3 + i / 4) % 1; c.globalAlpha = 1 - a; el(c, ix + sin(i * 2.4 + t) * 13, iy - a * 20, 2 + a * 2.4, 2 + a * 2.4, 'rgba(235,250,255,.9)', 1.2); } c.globalAlpha = 1;
     if (o.stun) for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.1; DM.star(c, cos(a) * 22, -70 + sin(a) * 6, 5.4, '#FFD54A'); }
@@ -161,7 +162,7 @@
   };
 
   /* cánh tay vươn từ vai đầu bếp ra tới đồ nghề trên thớt, trong bồn. (x, y) = gốc chân đầu bếp, s = tay trái hay phải, (hx, hy) = chỗ bàn tay nắm */
-  DM.chefArm = (c, ch, x, y, s, fx, hx, hy) => { const K = CH[(ch | 0) % N], sx = x + s * (abs(fx) > .5 ? 6 : 11.4), sy = y - 23.5; if (K.bare) { limb(c, sx, sy, hx, hy, K.skin, 5, s * 3, 1); limb(c, sx, sy, sx + (hx - sx) * .34, sy + (hy - sy) * .34, K.body, 7); } else limb(c, sx, sy, hx - (hx - sx) * .08, hy - (hy - sy) * .08, K.bot ? '#A9B6C0' : K.body, 5.8, s * 3, 1); };
+  DM.chefArm = (c, ch, x, y, s, fx, hx, hy) => { const K = CH[(ch | 0) % N], sx = x + s * (abs(fx) > .5 ? 6 : 11.4), sy = y - 23.5; if (K.bare) { limb(c, sx, sy, hx, hy, K.skin, 5, s * 3, 1); limb(c, sx, sy, sx + (hx - sx) * .34, sy + (hy - sy) * .34, K.body, 7); } else { /* tay áo tới khuỷu, từ khuỷu ra là da */ limb(c, sx, sy, hx, hy, K.bot ? '#8FA0AC' : K.skin, 5.2, s * 3, 1); limb(c, sx, sy, sx + (hx - sx) * .46 + s * 1.4, sy + (hy - sy) * .46, K.bot ? '#A9B6C0' : K.body, 7.2, s * 1.2, 0); } };
   DM.chefHand = (c, ch, x, y) => { c.save(); c.translate(x, y); vol(c, E(0, 0, 4.9, 4.9), CH[(ch | 0) % N].skin, 2.3, .5); c.restore(); };
 
   // ---------- khách ngồi sau bàn: nửa người trên, gốc = mép sau bàn ----------
