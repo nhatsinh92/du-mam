@@ -16,7 +16,7 @@
           '#..............#',
           '#DD=UU=..=TT==##'] },
       { id: '11-2', name: 'Cầu Dây Leo', q: 'Cầu dây leo chỉ chịu vài lượt chân. Đi cầu nào, hay ném qua vực?', menu: ['bmthit', 'trada'], time: 190, party: 2, dirty: true, diff: .74,
-        mech: [{ type: 'crumble', cells: [[7, 2], [8, 2], [9, 2], [7, 5], [8, 5], [9, 5], [7, 8], [8, 8], [9, 8]], uses: 5, regrow: 11 }],
+        mech: [{ type: 'crumble', cells: [[7, 2], [8, 2], [9, 2], [7, 5], [8, 5], [9, 5], [7, 8], [8, 8], [9, 8]], uses: 3, regrow: 11 }],
         rows: [
           '################',
           '#malCCG~~~=...##',

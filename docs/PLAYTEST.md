@@ -79,3 +79,10 @@ Một agent chơi 11 map qua phòng hai máy (iPhone 13 dọc, Pixel 7 ngang, iP
 Thế giới 15 "Sài Gòn Không Ngủ": đơn giao (`ship`), dòng xe, mưa, thang cuốn, đếm ngược giao thừa.
 
 Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3; chưa thử trên điện thoại thật.
+
+## Vòng: thế giới 10 đến 13 và 15 trên hai điện thoại, thêm thế giới 16
+- Đã sửa theo báo cáo chơi thử: thẻ mở màn luôn có câu hỏi của map cộng một mẹo đúng cơ chế; cửa nhịp nói về vòng tròn; sao băng, đàn cá, robot có làn trên sàn, chớp đỏ trước khi tới, dấu "!" vẽ trên tường; bảng gió có mũi tên và vòng đếm; GỌI có kênh riêng (gọi được khi cầm đồ, không xoá việc đang xếp, có vòng chờ); bàn sát quầy vẽ nhích lên; cầu thang, giỏ, vỏ ốc có hình riêng; cọc cửa chỉ ở mép; khách đi vòng quanh quầy; hiên ngoài trời có sàn xanh và mái che; lời kể gọi đúng tên vật tông; chữ điểm không chồng nhau.
+- 11-2: cầu sập sau 3 lượt (trước là 5), đã cân lại sao.
+- Bot biết thả đồ vào ống, băng chuyền cho bạn ở đầu kia; điểm gần như không đổi, nhưng người chơi được nhắc khi nên làm vậy.
+- Map 16-6 bản đầu nghẽn thớt (điểm 443 đến 1956 với cùng đội): đổi sang cơm gà, khoai, trà đá thì đều (1500 đến 2000).
+- Còn lại, chưa làm: nhiều cơ chế gần như không ảnh hưởng điểm (10-6 cá và nước, 11-3 suối, 13-2 jeep, 13-6 xe và cát, 15-4 mưa); 11-4 nói "cửa đá" nhưng hình là rào sọc; bún và bánh phở sống còn giống khăn cuộn.

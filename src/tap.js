@@ -49,7 +49,7 @@
   };
   Tap.prototype.throwAt = function (x, y) { const p = this.G.S.P[this.i]; if (!canThrow(this.G, p)) return false; const dx = x - p.x, dy = y - p.y, l = Math.hypot(dx, dy); if (l < .2) return false; this.q = [{ k: 'throw', dx: dx / l, dy: dy / l, id: ++this.seq, age: 0 }]; return true; };
   Tap.prototype.dash = function (dx, dy) { const l = Math.hypot(dx, dy); if (l < .1) return; this.q = [{ k: 'dash', dx: dx / l, dy: dy / l, id: ++this.seq, age: 0 }]; };
-  Tap.prototype.shout = function () { this.q = [{ k: 'shout', id: ++this.seq, age: 0 }]; };
+  Tap.prototype.shout = function () { this.C.s = (this.C.s || 0) + 1; };   // kênh riêng: gọi được cả khi cầm đồ, không đụng hàng việc
   Tap.prototype.clear = function () { this.q = []; };
 
   // ---------- việc hợp lý nhất tại một ô ----------
@@ -89,7 +89,7 @@
   Tap.prototype.end = function (j, why) { if (why) this.note = { s: why, id: j.id }; const i = this.q.indexOf(j); if (i >= 0) this.q.splice(i, 1); };
 
   Tap.prototype.input = function () {
-    const G = this.G, S = G.S, p = S.P[this.i], out = { x: 0, y: 0, a: this.C.a, b: this.C.b, d: this.C.d }; this.age = (this.age || 0) + DT; if (!p || S.over || S.pre > 0) return out; const more = this.q.length > 1; const j = this.q[0]; if (j) j.age += DT;
+    const G = this.G, S = G.S, p = S.P[this.i], out = { x: 0, y: 0, a: this.C.a, b: this.C.b, d: this.C.d, s: this.C.s | 0 }; this.age = (this.age || 0) + DT; if (!p || S.over || S.pre > 0) return out; const more = this.q.length > 1; const j = this.q[0]; if (j) j.age += DT;
     if (p.stun > 0 || p.jp > 0) return out;
     if (p.work >= 0) {                                    // đang cắt / rửa: xong mới sang việc kế
       if (!j || (j.k === 'cell' && j.c === p.work && !j.take && (j.on = 1))) { if (!j || !more) return out; }
@@ -99,7 +99,6 @@
     const T = this.field(p);
     if (j.k === 'floor') { const L = DM.portalLink(G, j.c), to = G.M.jumpAt[j.c]; let g = j.c, x = j.x, y = j.y; if (L >= 0 && this.D.d[L] < this.D.d[g]) g = L; if (to !== undefined) g = to; if (g !== j.c) { x = DM.cx(g); y = DM.cy(g); } if (this.D.c === g && Math.hypot(p.x - x, p.y - y) < .1) { this.end(j); this.hold(out, p); return out; } if (this.go(out, p, g, x, y) === 'far') return this.stay(j, p, out, 'path', 5); if (j.age > 1 && this.D.c === g && this.stuck > .3) this.end(j); return out; }
     if (j.k === 'dash') { if (!j.st) { j.st = 1; this.C.d++; out.d = this.C.d; } out.x = j.dx; out.y = j.dy; if (j.age > .22) this.end(j); return out; }
-    if (j.k === 'shout') { if (p.tgt >= 0 && (isB(DM.resolve(G, p, 'b', p.tgt)) || p.h && p.h.k === 'n') || p.h && p.h.k === 'n' || S.tick - (p.lbt || -99) <= 6 && j.age < .3) { if (p.h && p.h.k === 'n') this.end(j, 'hands'); else if (j.age > .8) this.end(j); else if (p.tgt >= 0) { out.x = (p.x - DM.cx(p.tgt)) * .5; out.y = (p.y - DM.cy(p.tgt)) * .5; } return out; } this.C.b++; out.b = this.C.b; this.end(j); return out; }
     if (j.k === 'throw') { if (j.sent) { j.sent += DT; if (!p.h || j.sent > .5 + this.o.lag) this.end(j); return out; } if (!canThrow(G, p)) { this.end(j); return out; } const ok = p.fx * j.dx + p.fy * j.dy > .985; out.x = j.dx * .2; out.y = j.dy * .2; j.f = ok ? (j.f || 0) + 1 : 0; const bad = p.tgt >= 0 && DM.tile(G, p.tgt) !== '=' && DM.interactive(DM.tile(G, p.tgt)); if (j.f > 7) { if (bad && !isB(DM.resolve(G, p, 'b', p.tgt))) { this.end(j, 'aim'); return out; } this.C.b++; out.b = this.C.b; j.sent = DT; } if (j.age > 1.2 && !j.sent) this.end(j); return out; }
     if (j.k === 'thief') { const m = S.mk[j.n]; if (!m || !m.st) { this.end(j); return out; } let c = DM.cellAt(m.x, m.y); if (DM.solid(G, c)) { let b = -1, bd = 1e8; for (const a of T.adj(c)) if (this.D.d[a] < bd) { bd = this.D.d[a]; b = a; } c = b; } if (c < 0 || this.go(out, p, c, DM.cx(c), DM.cy(c)) === 'far') this.end(j, 'path'); return out; }
     if (j.k === 'item') { if (p.h) { this.end(j); return out; } let f = null, fd = 1.6; for (const e of S.floor) { const d = Math.hypot(e.x - j.x, e.y - j.y); if (d < fd) { fd = d; f = e; } } if (!f) { this.end(j); return out; } j.x = f.x; j.y = f.y; const d = Math.hypot(f.x - p.x, f.y - p.y); if (d < .62) { if (this.cool > 0) { this.cool -= DT; return out; } this.C.a++; out.a = this.C.a; this.cool = .35 + this.o.lag; return out; } const g = DM.cellAt(f.x, f.y); if (this.go(out, p, g, f.x, f.y) === 'far') return this.stay(j, p, out, 'path', 3); if (j.age > 9) this.end(j); return out; }
