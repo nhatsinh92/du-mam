@@ -154,3 +154,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Phở đặc biệt bỏ trứng và bò viên (công thức không có), cá hấp chưa thêm hành thì không vẽ hành, vỏ bánh nướng là chén vỏ hở, bún trụng thành cuộn bún.
 - Đồ rơi có lá chuối lót. Khách trên phà từ khoang dưới lên, trên tàu từ toa bên sang. Khách không băng ngang mặt bàn khi có lối khác.
 - Tay bận mà chạm nồi khét: báo đặt đồ xuống trước. Dòng chỉ dẫn né hàng quầy. "Cá chiên khoai tây", "Đĩa dưa hấu", "Ống Hơi".
+
+### Món dở trên quầy, đổi đồ đựng
+- Món để trên quầy còn thiếu một hay hai phần thì hiện nhãn "+" kèm hình thứ còn thiếu; đủ rồi thì có dấu xanh như trước.
+- Đổi kiểu đồ đựng (khay sang nồi lẩu, tô sang nồi): cái cũ bay về chồng, không tự hoá hình trên tay.
+- Nước dùng trong nồi lẩu cùng màu với nước dùng vừa múc, thêm đủ cà chua, tôm mới đỏ. Trà cạn khét thì còn bã lá cháy, không thành cục than. Bị tông lúc bưng nước thì nước sánh ra.
+- Phòng 4 máy, màn 8-4 và 16-4: không lệch trạng thái, không lỗi. 4 đầu bếp: 56-58 khung hình một giây.

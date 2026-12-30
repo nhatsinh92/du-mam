@@ -200,7 +200,7 @@ crust_: c => { V(c, 'M-15 -6Q-18 -2 -15 1Q-18 6 -13 9Q-8 13.6 0 12.4Q8 13.6 13 9
   // lẩu cù lao: nồi nhôm, ống khói giữa, than hồng dưới đáy
   const noilau = (c, nc) => {
     ov(c, 0, 25, 22, 5, 'rgba(60,24,14,.2)'); V(c, 'M-17 13L17 13L21 25Q0 29 -21 25Z', '#5A4038', 2.5, .7); for (const k of [-9, 0, 9]) { ov(c, k, 21, 3.9, 3.2, '#FF8A1F'); ov(c, k, 21.6, 2, 1.8, '#FFE27A'); } for (const k of [-1, 1]) { cv(c, `M${k * 29} -2Q${k * 41} -5 ${k * 38} 5Q${k * 35} 9 ${k * 28} 7`, INK, 6.4); cv(c, `M${k * 29} -2Q${k * 41} -5 ${k * 38} 5Q${k * 35} 9 ${k * 28} 7`, '#D7E0E6', 2.6); }
-    V(c, 'M-32 -4Q-30 13 -15 16L15 16Q30 13 32 -4Z', '#C3CFD8', 2.7, 1.3); cv(c, 'M-28 5Q0 15 28 5', '#F4F9FC', 2.4); V(c, E(0, -4, 32, 14), '#E9F0F4', 2.6, .6); ov(c, 0, -3, 27.4, 10.8, nc ? '#C93A18' : '#9FB0BD'); ov(c, 0, -2.4, 26.6, 10, nc ? '#EE5A2B' : '#BCCAD4');
+    V(c, 'M-32 -4Q-30 13 -15 16L15 16Q30 13 32 -4Z', '#C3CFD8', 2.7, 1.3); cv(c, 'M-28 5Q0 15 28 5', '#F4F9FC', 2.4); V(c, E(0, -4, 32, 14), '#E9F0F4', 2.6, .6); ov(c, 0, -3, 27.4, 10.8, nc > 1 ? '#C98426' : nc ? '#C93A18' : '#9FB0BD'); ov(c, 0, -2.4, 26.6, 10, nc > 1 ? '#E9AC4A' : nc ? '#EE5A2B' : '#BCCAD4');
   }, ongkhoi = c => {
     V(c, 'M-8 2L-6 -27Q0 -30 6 -27L8 2Q0 6 -8 2Z', '#D3DDE4', 2.5, 1.1); el(c, 0, -27.4, 6.4, 2.8, '#3B2A26', 2.2); ov(c, 0, -27, 3.6, 1.4, '#FF7A1F');
   };
@@ -261,7 +261,7 @@ crust_: c => { V(c, 'M-15 -6Q-18 -2 -15 1Q-18 6 -13 9Q-8 13.6 0 12.4Q8 13.6 13 9
   const VE = {
     goi: [thau, -4], goicuon: [khay, 0], bone_: [gang, 1], comtam: [c => plateC(c, '#F2A93B'), 0], comga: [c => plateC(c, '#4FB07A'), 0], buncha: [plateau, 0],
     phodb: [(c, q) => bowlC(c, '#8E2230', '#FFC93C', q ? '#D98F2E' : '#F3EEE2')], bunrieu: [(c, q) => bowlC(c, '#3E9A78', '#FFF3DC', q ? '#E9AC4A' : '#F3EEE2')],
-    bokho: [(c, q, b) => { pot3(c); if (!b) { ov(c, 0, -3.6, 25, 10.8, '#7A2F10'); ov(c, 0, -3, 24.4, 10, '#E9C6A4'); } }], lau: [(c, q) => noilau(c, q), 0, ongkhoi]
+    bokho: [(c, q, b) => { pot3(c); if (!b) { ov(c, 0, -3.6, 25, 10.8, '#7A2F10'); ov(c, 0, -3, 24.4, 10, '#E9C6A4'); } }], lau: [(c, q) => noilau(c, q ? 2 : 0), 0, ongkhoi]
   };
   function draw(c, parts, r, menu) {
     const d = doneIn(parts, menu), v = RS[r].v, ve = VE[r]; if (v === 'ly') return glass(c, parts, d); const L = parts.length;
@@ -270,6 +270,8 @@ crust_: c => { V(c, 'M-15 -6Q-18 -2 -15 1Q-18 6 -13 9Q-8 13.6 0 12.4Q8 13.6 13 9
   }
   // chỉ vẽ thành món hoàn chỉnh khi quán có bán món đó; không thì vẫn là đĩa đang làm dở
   const doneIn = (parts, menu) => { const d = DONE[keyOf(parts)]; return d && (!menu || menu.indexOf(d) >= 0) ? d : ''; };
+  // kiểu đồ đựng đang hiện trên tay (nồi lẩu, khay, tô, đĩa, ly...), để biết lúc nào nó đổi
+  DM.vesLook = (parts, menu, ev) => { const r = doneIn(parts, menu) || DM.recFor(menu, parts, ev) || 'dua'; return VE[r] ? r : RS[r].v; };
   DM.dish = (c, parts, menu, x, y, k, ev) => { const mn = menu && menu.length ? menu : Object.keys(RS), dn = doneIn(parts, menu), r = dn || DM.recFor(mn, parts, ev) || 'dua', b = dn || (VE[r] ? r : RS[r].v); DM.blit(c, DM.sprite('d' + b + keyOf(parts) + (dn ? '!' : ''), 86, 88, g => draw(g, parts, r, menu)), x, y, k); };
   /* món đang được ăn: giữ nguyên hình, vơi dần từ bên phải (ly thì cạn từ trên xuống); u = 1 là còn đồ đựng dính vụn */
   DM.eaten = (c, r, u, x, y, k) => {
