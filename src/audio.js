@@ -1,6 +1,7 @@
 /* Âm thanh tổng hợp hoàn toàn bằng WebAudio: hiệu ứng + nhạc ngũ cung, nhanh dần cuối ván. */
 (function (root) {
   'use strict';
+  const Tr = root.DM.Tr;
   const DM = root.DM; let ac = null, master, sfxG, musG, noiseB, timer = 0, step = 0, nextT = 0, song = null; const cfg = { sfx: .8, mus: .5 }; const last = {};
   // Điện thoại chỉ cho phát tiếng trong lúc NHẤC ngón tay (touchend/click), nên main.js gọi init ở mọi cử chỉ.
   let ckW = 0, ckT = -1, quiet = null;
@@ -20,7 +21,7 @@
   }
   const sleep = on => { if (!ac) return; try { if (on) { if (ac.state === 'running') ac.suspend().catch(() => { }); if (quiet) quiet.pause(); } else init(); } catch (e) { } };
   // thử tiếng, trả lời bằng chữ để người chơi biết hỏng ở đâu
-  function test(cb) { if (!init()) return cb('Trình duyệt này không phát được âm thanh. Hãy mở bằng Safari hoặc Chrome.'); const c = ac, t0 = ac.currentTime; setTimeout(() => { if (ac !== c || ac.state !== 'running' || ac.currentTime <= t0) return cb('Máy đang chặn tiếng. Chạm lại lần nữa, hoặc đóng tab rồi mở lại.'); if (!cfg.sfx) return cb('Thanh Tiếng động đang ở mức 0. Kéo sang phải nhé.'); play('full'); cb('Đang phát thử. Không nghe thấy thì bấm phím tăng âm lượng, tắt chế độ im lặng và kiểm tra tai nghe Bluetooth.'); }, 250); }
+  function test(cb) { if (!init()) return cb(Tr('Trình duyệt này không phát được âm thanh. Hãy mở bằng Safari hoặc Chrome.')); const c = ac, t0 = ac.currentTime; setTimeout(() => { if (ac !== c || ac.state !== 'running' || ac.currentTime <= t0) return cb(Tr('Máy đang chặn tiếng. Chạm lại lần nữa, hoặc đóng tab rồi mở lại.')); if (!cfg.sfx) return cb(Tr('Thanh Tiếng động đang ở mức 0. Kéo sang phải nhé.')); play('full'); cb(Tr('Đang phát thử. Không nghe thấy thì bấm phím tăng âm lượng, tắt chế độ im lặng và kiểm tra tai nghe Bluetooth.')); }, 250); }
   function vol(o) { if (o) Object.assign(cfg, o); if (ac) { sfxG.gain.value = cfg.sfx * 2.4; musG.gain.value = cfg.mus * 1.1; } if (o && ac) session(); }
   function tone(f, t0, dur, type, v, f2, dest) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'triangle'; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(v, t0 + .008); g.gain.exponentialRampToValueAtTime(.0008, t0 + dur); o.connect(g); g.connect(dest || sfxG); o.start(t0); o.stop(t0 + dur + .02); }
   function noise(t0, dur, v, fq, q, type, f2, dest) { const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); s.buffer = noiseB; s.loop = true; f.type = type || 'bandpass'; f.frequency.setValueAtTime(fq, t0); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t0 + dur); f.Q.value = q || 1; if (dest !== musG) v *= 2; g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(.0008, t0 + dur); s.connect(f); f.connect(g); g.connect(dest || sfxG); s.start(t0, (last.n = ((last.n || 0) + .137) % .7)); s.stop(t0 + dur + .02); }

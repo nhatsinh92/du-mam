@@ -171,3 +171,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Mở link giữa ván mà phòng chưa đủ 4 người và không có bot thì trước đây phải ngồi xem tới hết ván. Giờ vào bếp luôn, có hướng dẫn và nhắc luật của màn. Độ đông khách và mốc sao giữ như lúc mở quán.
 - Thử 2 máy mở quán, 2 máy vào muộn, 1 máy thoát: điểm và trạng thái các máy khớp nhau tới bảng kết quả.
 - Khách reo mừng khi món vừa tới bàn.
+
+## Hai ngôn ngữ Việt / Anh
+- Mã vẫn viết tiếng Việt, `DM.Tr` tra bản Anh trong `src/lang.js` (1.028 dòng). Thêm câu mới mà quên dịch thì `tools/langtest.js` báo.
+- Chọn ở màn chính, hộp mời và Cài đặt; đổi được cả khi đang tạm dừng giữa ván. Máy nào nhớ tiếng của máy đó, hai người khác tiếng vẫn chơi chung một phòng.
+- Chủ phòng dùng tiếng Anh thì link mời kèm `?lang=en`, bạn mở ra là tiếng Anh ngay. Máy đã tự chọn rồi thì giữ lựa chọn đó.
+- `tools/langshow.js` bật tiếng Anh, mở mọi bảng, chơi 108 map và bắt chữ Việt còn hiện: vòng đầu bắt được tên loại đĩa khi đổi, tên pha map và ô báo đợt khách.
+- Bảng biển ngoài cảnh (CÀ PHÊ, PHỞ, BÁNH...) cũng đổi theo. Tên game và tên bot giữ nguyên.

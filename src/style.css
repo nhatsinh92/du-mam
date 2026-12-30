@@ -131,3 +131,11 @@ body.rot .guide{max-width:min(56%,460px)!important}
 body.lo .brief .rcs.n2{display:grid;gap:6px;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr))}body.lo .brief .n2 .rc{min-width:0;padding:5px 9px;gap:6px}body.lo .brief .n2 .ps{flex-wrap:wrap;gap:1px 8px;font-size:13px}
 
 .rc .mt{display:inline-block;width:0;height:0;margin:0 1px 1px 4px;border:4.5px solid transparent;border-left:7px solid var(--red);border-right:0}
+/* nút chọn Việt / Anh */
+.lng{display:inline-flex;flex:none;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#FFF3DC}.lng button{appearance:none;border:0;background:none;color:var(--ink);font:800 15px/1 inherit;font-family:inherit;min-width:44px;min-height:38px;padding:3px 8px 0;cursor:pointer}.lng button+button{border-left:3px solid var(--ink)}.lng .on{background:var(--gold)}.lng.full button{min-height:44px;padding-inline:12px}
+.home{isolation:isolate}#cd::placeholder{letter-spacing:0}.home .lng{position:absolute;z-index:2;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+body.lo .home .lng{top:auto;right:auto;bottom:12px;left:22%;transform:translateX(-50%)}
+@media (max-height:600px) and (orientation:portrait){.home .logo{margin-top:22px}}
+body.lo .home .slogan{display:none}
+@media (max-width:360px){.home .btn{padding-inline:8px}.lng.full button{padding-inline:7px;font-size:14px}}
+.lng.full button{flex:1}html[lang=en] .tb.mini{font-size:12.5px;padding-inline:0}

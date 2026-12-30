@@ -2,6 +2,11 @@
 (function (root) {
   'use strict';
   const DM = root.DM = root.DM || {};
+  /* Hai ngôn ngữ. Trong mã viết tiếng Việt, tiếng Anh tra ở lang.js. Dùng: Tr('câu') hoặc Tr`câu có ${biến}` (biến là chữ thì cũng được tra luôn).
+     Câu không có bản dịch thì để nguyên. tools/langtest.js canh không để sót câu nào. */
+  const EV = { chop: ['chopping', 'chopped'], boil: ['boiling', 'boiled'], fry: ['frying', 'fried'], grill: ['grilling', 'grilled'], steam: ['steaming', 'steamed'], blend: ['blending', 'blended'], knead: ['kneading', 'kneaded'], score: ['scoring', 'scored'], brew: ['brewing', 'brewed'] };
+  DM.lang = 'vi'; DM.EN = new Map(); DM.Tr = (s, ...v) => { const en = DM.lang === 'en'; if (Array.isArray(s)) { if (!en) return s.reduce((a, q, i) => a + v[i - 1] + q); const k = s.reduce((a, q, i) => a + '{' + (i - 1) + '}' + q), t = DM.EN.get(k); return t === undefined ? s.reduce((a, q, i) => a + DM.Tr(v[i - 1]) + q) : t.replace(/\{(\d)([gGp]?)\}/g, (_, i, f) => { const w = DM.Tr(v[i]), q = f && EV[w]; /* {0g} chopping, {0G} Chopping, {0p} chopped */ return !q ? w : f === 'p' ? q[1] : f === 'G' ? q[0][0].toUpperCase() + q[0].slice(1) : q[0]; }); } if (!en || typeof s !== 'string') return s; const t = DM.EN.get(s); return t === undefined ? s : t; };
+  const Tr = DM.Tr;
   // Chữ thường trên map = thùng nguyên liệu (k dành cho bàn khách)
   const CRATES = {
     a: 'bread', b: 'beef', c: 'tomato', d: 'melon', e: 'egg', f: 'fish', g: 'rice', h: 'onion', i: 'paper',
@@ -84,7 +89,7 @@
   }
   // món nấu bằng lửa hay xay ra nước thì nóng / lỏng: phải có đĩa, tô, ly mới lấy được. Đồ sống và đồ cắt thì cầm tay
   const needDish = it => !!it && it.k === 'n' && !!MADE[it.id] && MADE[it.id].verb !== 'cut';
-  const VES = { dia: 'đĩa', to: 'tô', ly: 'ly' }, vesOf = (menu, id) => { const r = (menu || []).find(q => R[q].parts.indexOf(id) >= 0); return VES[r ? R[r].v : 'dia']; };
+  const VES = { dia: 'đĩa', to: 'tô', ly: 'ly' }, vesOf = (menu, id) => { const r = (menu || []).find(q => R[q].parts.indexOf(id) >= 0); return Tr(VES[r ? R[r].v : 'dia']); };
   // loại đồ đựng quán có dùng, và loại hợp với phần đang có trên tay (d = 'dia' | 'to' | 'ly')
   const vesKinds = menu => ['dia', 'to', 'ly'].filter(v => menu.some(r => R[r].v === v));
   const recFor = (menu, parts, v) => { const ok = q => parts.every(p => R[q].parts.indexOf(p) >= 0); return v && R[v] && menu.indexOf(v) >= 0 && ok(v) ? v : menu.find(ok); };
@@ -92,7 +97,7 @@
   const VERB_TILE = { cut: 'C', boil: 'P', fry: 'N', grill: 'G', steam: 'H', blend: 'X' };
   // động từ đúng với từng thứ: bột thì nhào, cà phê thì pha phin, cá thì khứa, gà thì chặt
   const VB = { cut: 'cắt', boil: 'nấu', fry: 'chiên', grill: 'nướng', steam: 'hấp', blend: 'xay' }, VB1 = { 'dough|cut': 'nhào', 'fish|cut': 'khứa', 'chicken|cut': 'chặt', 'coffee|blend': 'pha' };
-  const verbVi = (id, v) => VB1[rawOf(id) + '|' + v] || VB[v] || 'nấu';
+  const verbVi = (id, v) => Tr(VB1[rawOf(id) + '|' + v] || VB[v] || 'nấu');
   Object.assign(DM, { verbVi, CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, VES, vesOf, vesKinds, vesFor, recFor });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

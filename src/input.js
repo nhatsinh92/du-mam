@@ -1,9 +1,10 @@
 /* Nhập liệu: chạm / click là chính (xem tap.js); bàn phím và tay cầm chạy ngầm cho ai thích. Nút là bộ đếm số lần bấm. */
 (function (root) {
   'use strict';
+  const Tr = root.DM.Tr;
   const DM = root.DM, down = {}, cnt = {}; const I = DM.input = { ctl: ['main'], pads: {}, onpad: null, onkey: null, touch: false, enabled: false };
   const KB = { kb1: { U: ['KeyW'], D: ['KeyS'], L: ['KeyA'], R: ['KeyD'], a: ['Space'], b: ['KeyE', 'KeyF'], d: ['ShiftLeft', 'KeyQ'] }, kb2: { U: ['ArrowUp'], D: ['ArrowDown'], L: ['ArrowLeft'], R: ['ArrowRight'], a: ['Enter', 'NumpadEnter', 'Numpad1'], b: ['Slash', 'Period', 'Numpad2'], d: ['ShiftRight', 'Numpad3'] } };
-  I.LABEL = { kb1: { mv: 'W A S D', a: 'Space', b: 'E', d: 'Shift' }, kb2: { mv: '← ↑ ↓ →', a: 'Enter', b: '/', d: 'Shift phải' }, pad: { mv: 'Cần trái', a: 'A', b: 'X', d: 'B' } };
+  I.LABEL = { kb1: { mv: 'W A S D', a: 'Space', b: 'E', d: 'Shift' }, kb2: { mv: '← ↑ ↓ →', a: 'Enter', b: '/', d: Tr('Shift phải') }, pad: { mv: Tr('Cần trái'), a: 'A', b: 'X', d: 'B' } };
   const bump = (id, k) => { const c = cnt[id] = cnt[id] || { a: 0, b: 0, d: 0 }; c[k]++; }; const GAME = new Set(); for (const k in KB) for (const a in KB[k]) KB[k][a].forEach(c => GAME.add(c));
   root.addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return; if (I.onkey && !e.repeat && I.onkey(e)) { e.preventDefault(); return; } if (!I.enabled) return; if (GAME.has(e.code)) e.preventDefault(); if (e.repeat || down[e.code]) return; down[e.code] = 1; for (const k in KB) for (const b of ['a', 'b', 'd']) if (KB[k][b].indexOf(e.code) >= 0) bump(k, b); });
   root.addEventListener('keyup', e => { down[e.code] = 0; }); root.addEventListener('blur', () => { for (const k in down) down[k] = 0; });
