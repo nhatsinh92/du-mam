@@ -142,3 +142,7 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Dập lửa có bình chữa cháy, cạo đồ khét có cái sạn. Trước đây làm tay không.
 - Đồ bay một nhịp ngắn giữa tay và quầy, bếp, bàn thay vì hiện ra tức thì.
 - Khung chỉ dẫn vàng ẩn đi trong lúc đang cắt, rửa để thấy động tác.
+
+### Màn kết quả trên điện thoại nhỏ cầm dọc
+- iPhone SE cầm dọc: hai nút cuối bảng kết quả từng bị cắt mất nửa dưới. Đã sửa, rà lại trang chủ, cài đặt, giới thiệu, tạm dừng, kết quả 4 người trên ba cỡ máy.
+- Cạo nồi khét và bình chữa cháy có tiếng riêng. Cá khứa có ba vết khứa rõ, phân biệt với cá sống cả khi không thấy màu.
