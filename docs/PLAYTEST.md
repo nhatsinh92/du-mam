@@ -130,3 +130,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Đĩa trống nhận món cần ly, tô thì báo "Đổi sang ly" thay vì lặng lẽ biến hình.
 - Ly chỉ có sữa: đầy hơn, có vệt xanh như hộp sữa. Xoài vẽ lại thành trái dài má đỏ.
 - Câu chữ: "xoài xay" thay cho "xoài chín", "chồng ly", "bồn có đồ sạch". Thông báo đỏ mới thay thông báo cũ, không đè nhau. Khung chỉ dẫn thu về một dòng và tránh bàn có khách.
+
+### Phòng đủ 4 điện thoại ở 5-3, 12-2, 18-3
+- Bốn người mới từng cùng được chỉ vào một thùng gạo. Nay chỉ dẫn chia việc: mỗi người một việc, đồ bạn đang cầm coi như có người lo, ai đứng im quá 4 giây thì không chờ.
+- Hết quầy trống thì chỉ cách đổi đồ để làm tiếp. Không còn chỉ vào ô quầy trong góc mà không ai đứng tới được.
+- `node tools/coach4.js 4`: tổng điểm 36 màn từ 25722 lên 33726, từ 8 màn kẹt còn 0.
+- Bong bóng món ghi số bàn khi có bàn ngay phía trên, và không nằm dưới phiếu. Đứng cạnh quầy vẫn ném dọc theo quầy được.

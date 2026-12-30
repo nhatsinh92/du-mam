@@ -411,11 +411,13 @@
     }
     if (last && no) ev(S, 'no', cx(p.tgt), cy(p.tgt), no, p.i); return last;
   }
+  // quay mặt gần thẳng vào ô c: chỉ khi đó mới coi là đang nhắm quầy, đứng cạnh quầy vẫn ném dọc theo quầy được
+  const facing = (p, c) => { const dx = cx(c) - p.x, dy = cy(c) - p.y; return dx * p.fx + dy * p.fy > .66 * Math.hypot(dx, dy); };
   function pressB(G, p, last) {
     const S = G.S; if (p.tgt >= 0) { const r = resolve(G, p, 'b', p.tgt); if (r && r.a) { apply(G, p, r, p.tgt); return true; } if (r && r.no) { if (last) ev(S, 'no', cx(p.tgt), cy(p.tgt), r.no, p.i); return last; } }
     // nhớ mục tiêu vừa lướt qua ~0,2 giây: bấm LÀM hơi trễ vẫn trúng thớt thay vì ném đồ
     if (S.tick - (p.lbt || -99) <= 6 && Math.hypot(p.x - cx(p.lb), p.y - cy(p.lb)) < 1.45) { const r = resolve(G, p, 'b', p.lb); if (r && r.a) { p.tgt = p.lb; p.vx *= .25; p.vy *= .25; apply(G, p, r, p.lb); return true; } }
-    if (!last) return false; if (p.h && p.h.k === 'n') { const ch = p.tgt >= 0 ? tile(G, p.tgt) : ''; if (ch && (isCrate(ch) || ch === 'D' || ch === 'U' || ch === 'T' || ch === 'k')) { ev(S, 'no', cx(p.tgt), cy(p.tgt), 'aim', p.i); return true; } if (!G.M.map.noThrow) throwItem(G, p); else ev(S, 'no', p.x, p.y, 'nothrow', p.i); return true; }
+    if (!last) return false; if (p.h && p.h.k === 'n') { const ch = p.tgt >= 0 && facing(p, p.tgt) ? tile(G, p.tgt) : ''; if (ch && (isCrate(ch) || ch === 'D' || ch === 'U' || ch === 'T' || ch === 'k')) { ev(S, 'no', cx(p.tgt), cy(p.tgt), 'aim', p.i); return true; } if (!G.M.map.noThrow) throwItem(G, p); else ev(S, 'no', p.x, p.y, 'nothrow', p.i); return true; }
     shout(G, p); return true;
   }
   function working(G, p) {
@@ -510,6 +512,6 @@
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
-  Object.assign(DM, { aimEnd, gateWin, fuel, cold, roomCui, woodCh, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, phaAt, docked, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { facing, aimEnd, gateWin, fuel, cold, roomCui, woodCh, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, phaAt, docked, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);
