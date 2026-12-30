@@ -231,3 +231,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Đầu bếp có thêm nét mặt buồn: mắt rơm rớm, ôm đầu. Khách bỏ về thì cả bếp cùng tiếc, làm cháy đồ thì người đứng gần nhất buồn. Đủ 8 nhân vật, robot nồi cơm có mắt riêng.
 - Cầm dọc: bảng giới thiệu trước bị ép chữ thành cột hẹp, thẻ món bị cắt bên phải. Giờ chữ trải hết ngang, thẻ món thấy đủ, nút Mở quán to nằm dưới cùng.
 - Phòng 4 máy, hai tiếng, chơi trọn 6-4.
+
+### Bạn bè vào, rời giữa ván
+- Diễn lại: người thứ ba vào giữa ván đi được ngay; người rời thì bot cầm thay; chủ phòng tắt máy thì máy khác lên làm chủ sau chừng 4 giây, ván chạy tiếp, link mời cũ vẫn vào được.
+- Lúc máy mới lên làm chủ, dòng "đang nối lại" nằm giữa bếp dù ván vẫn chạy: giờ là dòng nhỏ ở mép trên. Khách mất mạng thật thì vẫn báo to ở giữa.
+- Phiếu to khi cầm dọc: đã soi trên máy tính bảng và máy Android nhỏ.
+- Phòng 4 máy, hai tiếng, chơi trọn 8-3.
