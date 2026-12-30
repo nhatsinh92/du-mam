@@ -526,7 +526,7 @@ Bếp rộng hơn, chạm dễ hơn. Không cần bật chế độ xoay màn h�
 để nguyên|as is
 Bếp chỉ cháy khi còn củi. Cầm một khúc củi rồi chạm vào bếp để châm. Vòng tròn góc bếp là củi còn lại, bếp trống thì không hao.|Stoves only burn while they have wood. Carry a log and tap a stove to feed it. The ring shows the wood left, an empty stove uses none.
 Voi đi ngang đường đất. Làn chớp đỏ thì nép ra, bị huých là choáng một nhịp.|Elephants cross the dirt road. Step aside when the lane flashes red, a bump will stun you.
-Khách trên bờ báo món trước một chặng. Làm sẵn, để gần cửa sổ, phà cập đúng bên thì đưa. Đủ gói trả thêm 40%.|Guests on shore order one stop ahead. Cook early, keep it near the window, hand it over when docked. Full orders pay 40% more.
+Khách trên bờ báo món trước một chặng. Làm sẵn, để gần cửa sổ, phà cập đúng bên thì đưa. Đưa đủ hết món của một phiếu thì được thưởng thêm 40% tiền.|Guests on shore order one stop ahead. Cook early, keep it near the window, hand it over when docked. Hand over every dish on a ticket for 40% extra pay.
 Bưng đĩa đầu là đồng hồ bàn chạy. Dọn đủ món trước khi hết giờ: ăn thêm 60%.|The first dish starts the table's timer. Serve the whole table in time for 60% more.
 Giẫm bạt nhún là bay theo mũi tên, cầm đồ theo được. Lúc bay không ai tông trúng.|Step on a trampoline to fly along the arrow, food and all. Nothing can hit you in the air.
 Bị tông thì choáng một nhịp, đồ trên tay vẫn còn.|Getting hit stuns you for a moment, but you keep what you hold.

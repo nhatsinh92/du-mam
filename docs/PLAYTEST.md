@@ -213,3 +213,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Đổi gió "Sàn dầu mỡ" trước đây vẽ thành sàn băng. Giờ là dầu vàng loang, vẫn thấy gạch. Sàn mới lau ở 12-3, 16-4 là vệt nước; băng chỉ còn ở Đỉnh Mây và Giao Thừa. Câu giới thiệu cũng nói đúng: dầu mỡ, sàn ướt hay băng.
 - Đóng vai người mới mở 1-1 lần đầu, chỉ làm theo dòng chữ: ghi món lúc 3 giây, bưng đĩa đầu lúc 13 giây.
 - Phòng 4 máy, hai tiếng, chơi trọn 12-3.
+
+### Nhạc nền nhiều đoạn, thủy cung hết lá sen
+- Trước đây nhạc mỗi thế giới là một câu chừng 8 giây lặp suốt ván. Giờ mỗi bài đi 8 câu: câu gốc, câu có tiếng gảy đuổi, câu đáp, đoạn đàn tranh, đoạn nghỉ chỉ còn trống. Mỗi map lệch giọng một chút; ca đêm chậm, trầm, trống nhẹ hơn. Đã đo: câu nào cũng có tiếng, đỉnh dưới 0,75 nên không rè.
+- Nước ở Thủy Cung có lá sen là vô lý: thay bằng cá con, sao biển, bọt khí.
+- Màn phà: "Đủ gói trả thêm 40%" đổi thành "Đưa đủ hết món của một phiếu thì được thưởng thêm 40% tiền."
+- Lưu ý khi chạy fuzz/taptest: mảnh đánh số từ 0 (0/3, 1/3, 2/3); 3/3 là rỗng.
+- Phòng 4 máy, hai tiếng, chơi trọn 10-4.
