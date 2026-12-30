@@ -146,7 +146,7 @@
         if ((!s || !s.it) && h && h.k === 'n' && TRANS[h.id + '|cut']) return { a: 'putcut' }; return h && h.k === 'n' ? { no: TRANS[h.id + '|cut'] ? 'busy' : 'place' } : null;
       }
       if (h && h.k === 'n' && STATIONS[ch]) return (!s || !s.it) && canPlace(G, c, h) ? { a: 'put' } : { no: s && s.it ? 'busy' : 'place' };
-      if (s && s.done && s.it && needDish(s.it)) return h ? null : { a: 'work', w: 'dump' };
+      if (s && s.done && s.it && needDish(s.it)) return h ? null : (s.ov || 0) > 3 || !STATIONS[ch].burn ? { a: 'work', w: 'dump' } : { no: 'dish' };   // vừa chín xong thì không cho lỡ tay đổ bỏ
       if (ch === 'U') { if (s && s.d > 0) return h ? { no: 'hands' } : { a: 'work', w: 'wash' }; return null; }
       return null;
     }
@@ -200,6 +200,11 @@
   const by = (p, it) => { it.by = (it.by || 0) | (1 << p.i); return it; };
   function takeFrom(S, c) { const s = S.slots[c], it = s.it; if (s.pr > 0 && !s.done) it.pr = s.pr; clearSlot(S, c); return it; }
 
+  // lấy đồ đựng: ra đúng loại đang cần (món chín chờ lâu nhất, rồi phần khách đợi lâu nhất). Chỉ để nhìn, không đổi luật
+  function pickVes(G) {
+    const M = G.M, K = DM.vesKinds(M.menu); if (K.length < 2) return K[0]; let id = null, o = -1; for (const k in G.S.slots) { const s = G.S.slots[k]; if (s.it && s.done && !s.burnt && !s.fire && needDish(s.it) && s.ov > o) { o = s.ov; id = s.it.id; } }
+    if (id) return DM.vesFor(M.menu, [id]); let r = null, w = 1e9; for (const t of G.S.T) if (t.st === 'food' && t.pat < w) { const i = t.o.findIndex((q, j) => !t.g[j]); if (i >= 0) { w = t.pat; r = t.o[i]; } } return RECIPES[r || M.menu[0]].v;
+  }
   function apply(G, p, r, c) {
     const S = G.S, M = G.M, x = c >= 0 ? cx(c) : p.x, y = c >= 0 ? cy(c) : p.y, h = p.h, ch = tile(G, c);
     switch (r.a) {
@@ -212,11 +217,11 @@
       case 'crate': p.h = by(p, { k: 'n', id: r.id }); p.st.take++; ev(S, 'take', x, y, r.id); break;
       case 'back': p.h = null; ev(S, 'put', x, y); break;
       case 'crateadd': h.p.push(r.id); by(p, h); joined(G, p, h, x, y); break;
-      case 'plate': { const s = S.slots[c]; if (ch === 'U') s.c--; else if (s.n < 90) s.n--; p.h = by(p, { k: 'd', p: [] }); ev(S, 'plate', x, y); break; }
+      case 'plate': { const s = S.slots[c]; if (ch === 'U') s.c--; else if (s.n < 90) s.n--; p.h = by(p, { k: 'd', p: [], v: pickVes(G) }); ev(S, 'plate', x, y); break; }
       case 'plateadd': { const s = S.slots[c]; if (ch === 'U') s.c--; else if (s.n < 90) s.n--; p.h = by(p, { k: 'd', p: [h.id], by: h.by }); joined(G, p, p.h, x, y); break; }
       case 'plateback': { const s = S.slots[c] || (S.slots[c] = { n: 0, d: 0, c: 0, pr: 0 }); if (ch === 'U') s.c++; else if (s.n < 90) s.n++; p.h = null; ev(S, 'plate', x, y); break; }
       case 'sinkput': { const s = S.slots[c] || (S.slots[c] = { d: 0, c: 0, pr: 0 }); s.d += h.n; p.h = null; ev(S, 'splash', x, y); break; }
-      case 'trash': if (h.k === 'd') { p.h.p = []; } else p.h = null; p.st.trash++; ev(S, 'trash', x, y); break;
+      case 'trash': if (h.k === 'd') { p.h.v = DM.vesFor(M.menu, h.p); p.h.p = []; } else p.h = null; p.st.trash++; ev(S, 'trash', x, y); break;
       case 'take': p.h = by(p, takeFrom(S, c)); ev(S, 'take', x, y, p.h.id || ''); break;
       case 'put': { setSlot(S, c, by(p, h), p.i); p.h = null; if (STATIONS[ch] && STATIONS[ch].cook) { p.st.cook++; ev(S, 'cook', x, y, ch); } else ev(S, 'put', x, y); pipe(G, c); break; }
       case 'cui': p.h = null; addCui(G, c, p); break;

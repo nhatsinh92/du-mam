@@ -104,3 +104,6 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Đồ đã nấu chín, chiên, nướng, hấp, xay phải có đĩa, tô hoặc ly mới lấy được. Đồ sống và đồ cắt vẫn cầm tay.
 - Đĩa đã đủ phần nằm trên quầy có dấu xanh. Đĩa còn thiếu không còn vẽ giống một món hoàn chỉnh của quán khác.
 - Thịt, trứng, tôm, trân châu đổi màu dần theo lượng đã chín. Khách vẫy tay gọi món, chống cằm khi chờ lâu, đập bàn khi giận.
+- Chồng đồ đựng vẽ đúng loại quán dùng (đĩa, tô, ly). Lấy ra đúng loại món đang cần, không còn cảnh đĩa biến thành ly.
+- Cá cắt là cá khứa nguyên con, nấu xong vẫn là con cá đó. Phím làm việc không đổ bỏ món vừa chín trong 3 giây đầu.
+- Đứng sát bếp thì phần đầu mờ đi để thấy đồ đang nấu. Tên không chồng nhau và không bị quầy che.

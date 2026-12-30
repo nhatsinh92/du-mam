@@ -190,7 +190,7 @@
     this.guests(ents, c, G, t, dt); ents.sort((a, b) => a.y - b.y); let ei = 0; const rowS = this.s; if (M.map.night) this.nightFloor(c, G, th);
     for (let y = 0; y < H; y++) { const cv = this.rows[y]; c.drawImage(cv, 0, y * T - 50, cv.width / rowS, cv.height / rowS); for (let x = 0; x < W; x++) this.dyn(c, G, y * W + x, t); while (ei < ents.length && ents[ei].y < y + 1) ents[ei++].f(); } while (ei < ents.length) ents[ei++].f();
     S.fly.forEach(f => { const k = Math.min(1, f.t / .46); el(c, f.x * T, f.y * T + 8, 12, 5, 'rgba(40,20,10,.25)', 0); c.save(); c.translate(f.x * T, f.y * T - 26 - Math.sin(k * Math.PI) * 30); c.rotate(f.t * 14); DM.item(c, f.it, M.menu, 0, 0, .9); c.restore(); });
-    this.lighting(c, G, t, th, mapT); for (const f of this.over) f(); this.over = []; this.bltD = {}; this.targets(c, G, o, t); this.bubbles(c, G, t, o); this.effects(c, dt); c.restore(); if (o.noHud) return; this.hud(c, G, t, dt, o); this.bigText(c, dt);
+    this.lighting(c, G, t, th, mapT); for (const f of this.over) f(); this.over = []; this.bltD = {}; this.names(c, G); this.targets(c, G, o, t); this.bubbles(c, G, t, o); this.effects(c, dt); c.restore(); if (o.noHud) return; this.hud(c, G, t, dt, o); this.bigText(c, dt);
   };
   R.prototype.backdrop = function (c, th, t) { const w = this.cv.width, h = this.cv.height, s = this.s, x0 = Math.round(this.ox), y0 = Math.round(this.oy), x1 = Math.round(this.ox + VW * s), y1 = Math.round(this.oy + VH * s), key = [w, h, x0, y0, s, th.bg].join(); if (x0 < 8 && y0 < 8 && w - x1 < 8 && h - y1 < 8) return;
     if (this.bdKey !== key) { this.bdKey = key; this.bdO = { w, h, s, x0, y0, x1, y1, th, theme: Object.keys(TH).find(k => TH[k] === th) }; this.bd = DM.SCENE.make(this.bdO); }
@@ -239,7 +239,7 @@
       for (let k = 0; k < 2; k++) { const z = 1 - (t * .8 + k * .5) % 1; c.globalAlpha = .75 * (1 - z) + .1; c.strokeStyle = '#8FF0EA'; c.lineWidth = 2.2; c.beginPath(); c.ellipse(cx, cy + 2, 17 * z, 11 * z, 0, 0, TAU); c.stroke(); } c.globalAlpha = 1; el(c, X + 54, Y - HB + 11, 11, 11, pc, 2.8); txt(c, o, X + 54, Y - HB + 12, 16, '#fff', 'center', 800, 0); }
     const on = DM.active(G, i), hot = s && s.it && !s.fire && on;
     if (STATIONS[ch] || ch === 'U') { const tr = s && s.it && STATIONS[ch] && DM.TRANS[s.it.id + '|' + STATIONS[ch].verb]; DM.KIT.draw(c, ch, cx, cy, s, hot, t, i, { menu: M.menu, pr: tr ? s.pr / tr.t : 0, wk: ch === 'C' && S.P.some(p => p.work === i) }); }
-    else if (ch === 'D') { const n = s ? s.n : 0; if (n > 0) DM.plateStack(c, n > 50 ? 5 : n, cx, cy + 2, .82); if (n < 50) txt(c, n, X + 52, Y - HB + 46, 17, n ? '#fff' : '#FF8A7A', 'center', 800, 4); }
+    else if (ch === 'D') { const n = s ? s.n : 0; if (n > 0) DM.vesStack(c, n > 50 ? 5 : n, M.menu, cx, cy + 2, .82); if (n < 50) txt(c, n, X + 52, Y - HB + 46, 17, n ? '#fff' : '#FF8A7A', 'center', 800, 4); }
     else if (ch === 'Y') { const a = S.sw ? .7 : -.7; ln(c, cx, cy, cx + Math.sin(a) * 26, cy - Math.cos(a) * 26, INK, 9); ln(c, cx, cy, cx + Math.sin(a) * 26, cy - Math.cos(a) * 26, '#C9D2DA', 5); el(c, cx + Math.sin(a) * 28, cy - Math.cos(a) * 28, 8, 8, S.sw ? '#4C9F38' : '#D62828', 2.8); }
     else if (ch === '=' && s && s.it) this.onBelt(c, G, i, t);
     const wd = S.cui && DM.woodCh(ch); if (wd) this.woodStove(c, G, i, cx, cy, s, t); if (STATIONS[ch] && STATIONS[ch].cook && !on && !wd) { c.globalAlpha = .55; rr(c, X + 4, Y - HB + 4, 56, 52, 6, '#1D1D28', 0); c.globalAlpha = 1; if (M.power) { pl(c, [cx + 4, cy - 16, cx - 9, cy + 3, cx - 1, cy + 3, cx - 4, cy + 17, cx + 9, cy - 3, cx + 1, cy - 3], '#8A8A99', 2.4); } }
@@ -317,10 +317,22 @@
   R.prototype.player = function (c, G, i, o) {
     const p = G.S.P[i], q = this.pos[i], x = q.x * T, y0 = q.y * T + 9, up = p.jp > 0 ? Math.sin((1 - p.jp / DM.JT) * Math.PI) * 74 : 0, y = y0 - up, col = DM.PCOL[i]; el(c, x, y0 + 1, 21 - up * .12, 9 - up * .05, 'rgba(40,20,10,.3)', 0); c.beginPath(); c.ellipse(x, y + 1, 21, 9.5, 0, 0, TAU); c.lineWidth = 4; c.strokeStyle = col; c.stroke();
     const O = { ch: p.ch, fx: p.fx, fy: p.fy, t: q.t, mv: p.mv && p.stun <= 0, h: p.h, menu: G.M.menu, stun: p.stun > 0, work: p.work >= 0, tool: p.work < 0 ? '' : this.toolAt(G, p.work), mood: q.joy > 0 ? 'joy' : this.fires.some(f => Math.hypot(f[0] - q.x, f[1] - q.y) < 4) ? 'panic' : '', col, blink: (q.t % 3.4) < .12, k: .92 }, q4 = v => Math.round((v || 0) * 6), key = [p.ch, q4(p.fx), q4(p.fy), +O.mv, p.h ? p.h.k + (p.h.id || (p.h.p || []).join()) + (p.h.n || '') : '', +O.stun, +O.work, O.tool, O.mood, +O.blink, G.M.id].join('|');
-    this.layer(c, 'p' + i, key, this.lite ? 1 / 15 : O.mv || O.work ? 1 / 30 : 1 / 20, x, y, 124, 146, 62, 122, this.s, g => DM.chef(g, 0, 0, O));
+    // đứng sát dưới bếp: phần đầu đè lên bếp thì mờ đi để còn thấy đồ đang nấu
+    const r0 = Math.floor(q.y), tc = (r0 - 1) * W + Math.floor(q.x), tl = r0 > 0 ? DM.tile(G, tc) : '#', see = r0 > 0 && !up && q.y - r0 < .8 && tl !== 'k' && DM.interactive(tl) && (tl !== '=' || (G.S.slots[tc] || {}).it), yL = r0 * T - HB, body = () => this.layer(c, 'p' + i, key, this.lite ? 1 / 15 : O.mv || O.work ? 1 / 30 : 1 / 20, x, y, 124, 146, 62, 122, this.s, g => DM.chef(g, 0, 0, O));
+    if (see) { const part = (a, h, al) => { c.save(); c.beginPath(); c.rect(x - 70, a, 140, h); c.clip(); c.globalAlpha = al; body(); c.restore(); }; part(yL - 140, 140, .42); part(yL, 160, 1); } else body();
     if (p.jp > 0 && this.th === TH.thuycung) { el(c, x, y - 28, 44, 46, 'rgba(190,240,255,.28)', 0); arc(c, x, y - 28, 45, 0, TAU, '#fff', 3); el(c, x - 18, y - 50, 8, 5, 'rgba(255,255,255,.9)', 0); }
-    if (o.me.indexOf(i) >= 0) { const by = y - 86 - ([10, 12, 2, 0, 0, 0, 0, 0][p.ch % 8]) + Math.sin(q.t * 4) * 2; pl(c, [x - 8, by, x + 8, by, x, by + 9], col, 2.6); }
-    if (o.names !== false && G.S.n > 1) { txt(c, p.bot && !/^Bot /.test(p.name) ? p.name + ' (bot)' : p.name, x, y + 21 + (this.fs(13, 9.5) - 13) * .4, this.fs(13, 9.5), '#fff', 'center', 800, 3.6); }
+    if (o.me.indexOf(i) >= 0 && see) { const by = y + 22 - Math.sin(q.t * 4) * 2; pl(c, [x - 8, by, x + 8, by, x, by - 9], col, 2.6); }
+    else if (o.me.indexOf(i) >= 0) { const by = y - 86 - ([10, 12, 2, 0, 0, 0, 0, 0][p.ch % 8]) + Math.sin(q.t * 4) * 2; pl(c, [x - 8, by, x + 8, by, x, by + 9], col, 2.6); }
+    if (o.names !== false && G.S.n > 1 && !(o.me.length === 1 && o.me[0] === i)) (this.nms || (this.nms = [])).push([i, x, y]);
+  };
+  /* tên vẽ sau cùng: chân bị quầy che thì đưa lên trên đầu, hai tên đụng nhau thì đẩy ra. Mình có mũi tên rồi nên khỏi ghi tên */
+  R.prototype.names = function (c, G) {
+    const L = this.nms || [], f = this.fs(13, 9.5), D = []; this.nms = []; c.font = `800 ${f}px ${FONT}`; L.sort((a, b) => a[2] - b[2]);
+    for (const [i, x, y] of L) {
+      const p = G.S.P[i], s = p.bot && !/^Bot /.test(p.name) ? p.name + ' (bot)' : p.name, w = c.measureText(s).width + 6, r = Math.floor((y - 9) / T), b = q => (r + 1) * W + Math.max(0, Math.min(W - 1, Math.floor((x + q) / T))), hid = r + 1 < H && (DM.solid(G, b(-20)) || DM.solid(G, b(20))) && y + 21 + f / 2 > (r + 1) * T - HB;
+      let Y = hid ? y - 84 : y + 21 + (f - 13) * .4; for (let k = 0; k < 4; k++) { const q = D.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 && Math.abs(d[1] - Y) < f + 1); if (!q) break; Y = hid ? q[1] - f - 1 : q[1] + f + 1; }
+      D.push([x, Y, w]); txt(c, s, x, Y, f, '#fff', 'center', 800, 3.6);
+    }
   };
   /* điều khiển chạm: hàng việc, chỗ nên chạm, đường ném */
   R.prototype.tapMarks = function (c, G, o, t) {
@@ -402,7 +414,7 @@
   R.prototype.hud = function (c, G, t, dt, o) {
     const S = G.S, M = G.M; this.scoreV += (S.score - this.scoreV) * Math.min(1, dt * 8); const bal = this.balId === M.id ? this.bal : (this.balId = M.id, this.bal = DM.balOf(M.id)), st = (bal && bal.stars[S.n - 1]) || [100, 200, 300];
     // ô "đang cầm" bên trái: nhân vật quay lưng vẫn biết trên tay có gì
-    if (this.side && o.hold && o.me.length === 1 && S.P[o.me[0]] && !S.over) { const h = S.P[o.me[0]].h, z = h ? JSON.stringify([h.k, h.id, h.p, h.n]) : ''; if (z !== this.hz) { this.hz = z; this.ht = 1; } this.ht = Math.max(0, (this.ht || 0) - dt * 4); if (h) { const X = VW + Math.min(this.side / 2, 100), Y = OY + (M.map.hot ? 396 : 306), col = DM.PCOL[o.me[0]]; c.save(); c.translate(X, Y); const q = 1 + Math.sin(this.ht * Math.PI) * .16; c.scale(q, q); el(c, 0, 5, 52, 52, 'rgba(30,12,12,.3)', 0); el(c, 0, 0, 52, 52, col, 3.6); el(c, 0, 0, 43, 43, '#FFF6E2', 2.6); DM.item(c, h, M.menu, 0, h.k === 'n' ? 1 : 4, h.k === 'n' ? 1.7 : 1.35); c.restore(); const s = h.k === 'n' ? DM.NAMES[h.id] || '' : h.k === 'b' ? 'Đĩa dơ' : !h.p.length ? 'Đĩa trống' : (DM.matchRecipe(M, h.p) ? RECIPES[DM.matchRecipe(M, h.p)].name : 'Đĩa dở dang'); txt(c, s, X, Y + 68, s.length > 12 ? 17 : 20, '#fff', 'center', 800, 5); } }
+    if (this.side && o.hold && o.me.length === 1 && S.P[o.me[0]] && !S.over) { const h = S.P[o.me[0]].h, z = h ? JSON.stringify([h.k, h.id, h.p, h.n]) : ''; if (z !== this.hz) { this.hz = z; this.ht = 1; } this.ht = Math.max(0, (this.ht || 0) - dt * 4); if (h) { const X = VW + Math.min(this.side / 2, 100), Y = OY + (M.map.hot ? 396 : 306), col = DM.PCOL[o.me[0]]; c.save(); c.translate(X, Y); const q = 1 + Math.sin(this.ht * Math.PI) * .16; c.scale(q, q); el(c, 0, 5, 52, 52, 'rgba(30,12,12,.3)', 0); el(c, 0, 0, 52, 52, col, 3.6); el(c, 0, 0, 43, 43, '#FFF6E2', 2.6); DM.item(c, h, M.menu, 0, h.k === 'n' ? 1 : 4, h.k === 'n' ? 1.7 : 1.35); c.restore(); const s = h.k === 'n' ? DM.NAMES[h.id] || '' : h.k === 'b' ? 'Đĩa dơ' : !h.p.length ? (h.v === 'to' ? 'Tô trống' : h.v === 'ly' ? 'Ly trống' : 'Đĩa trống') : (DM.matchRecipe(M, h.p) ? RECIPES[DM.matchRecipe(M, h.p)].name : 'Đĩa dở dang'); txt(c, s, X, Y + 68, s.length > 12 ? 17 : 20, '#fff', 'center', 800, 5); } }
     // đồng hồ
     // đêm giao thừa: đếm ngược mười giây cuối, pháo hoa nổ dày dần
     if (M.map.countdown && !S.pre && !S.over) { const k = Math.ceil(S.time); if (k <= 10 && k > 0 && this.cd !== k) { this.cd = k; this.big = { s: '' + k, t: .95 }; } if (S.time < 40 && Math.random() < dt * (S.time < 10 ? 3.2 : .9)) { const x = VW * (.08 + Math.random() * .84), y = -20 + Math.random() * 110, col = [['#FF4F8B', '#FFD6E6'], ['#5FE3F0', '#fff'], ['#FFD54A', '#FFF3B0'], ['#7CE38B', '#E8FFE0']][Math.random() * 4 | 0]; this.puff(x, y, 22, col, 190, 4.5, .9); this.add({ k: 'ring', x, y, life: .5, col: col[0], r: 60 }); } }

@@ -108,7 +108,7 @@
   }
   DM.dirtyStack = (c, n, x, y, k) => { n = Math.min(n, 6); for (let i = 0; i < n; i++) blit(c, sprite('dirty', 72, 48, g => { el(g, 0, 4, 26, 13, '#D9CDB4', 3); el(g, 0, 1, 26, 13, '#F4EDDD', 3); el(g, -6, 0, 6, 3, '#B8772F', 0); el(g, 7, 3, 5, 2.4, '#8FA83A', 0); el(g, 4, -4, 3, 1.6, '#C9402F', 0); }), x, y - i * 6, k); };
   DM.plateStack = (c, n, x, y, k) => { n = Math.min(n, 5); for (let i = 0; i < n; i++) blit(c, sprite('clean', 72, 48, g => { el(g, 0, 4, 25, 12.5, '#D8D0BE', 3); el(g, 0, 1, 25, 12.5, '#FFFFFF', 3); el(g, 0, 1, 17, 8, '#EEF4F8', 0); }), x, y - i * 6, k); };
-  DM.item = (c, it, menu, x, y, k) => { if (!it) return; if (it.k === 'n') DM.icon(c, it.id, x, y, k); else if (it.k === 'd') DM.dish(c, it.p, menu, x, y, (k || 1) * .82); else DM.dirtyStack(c, it.n, x, y, (k || 1) * .8); };
+  DM.item = (c, it, menu, x, y, k) => { if (!it) return; if (it.k === 'n') DM.icon(c, it.id, x, y, k); else if (it.k === 'd') DM.dish(c, it.p, menu, x, y, (k || 1) * .82, it.v); else DM.dirtyStack(c, it.n, x, y, (k || 1) * .8); };
 
   function star(c, x, y, r, col) { const p = []; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, q = i % 2 ? r * .45 : r; p.push(x + Math.cos(a) * q, y + Math.sin(a) * q); } pl(c, p, col, 1.8); } DM.star = (c, x, y, r, col) => blit(c, sprite('sao' + r + col, r * 2 + 6, r * 2 + 6, g => star(g, 0, 0, r, col)), x, y, 1);
   DM.sprite = sprite; DM.blit = blit; DM.artCache = cache;

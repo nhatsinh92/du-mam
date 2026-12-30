@@ -10,7 +10,7 @@
   };
   const NAMES = {
     bread: 'bánh mì', beef: 'thịt bò', beef_c: 'bò thái', beef_f: 'bò áp chảo', beef_s: 'bò kho', tomato: 'cà chua', tomato_c: 'cà chua cắt',
-    melon: 'dưa hấu', melon_c: 'dưa cắt', melon_j: 'nước dưa', egg: 'trứng', egg_f: 'trứng ốp', fish: 'cá', fish_c: 'cá phi lê', fish_h: 'cá hấp', fish_f: 'cá chiên',
+    melon: 'dưa hấu', melon_c: 'dưa cắt', melon_j: 'nước dưa', egg: 'trứng', egg_f: 'trứng ốp', fish: 'cá', fish_c: 'cá khứa', fish_h: 'cá hấp', fish_f: 'cá chiên',
     rice: 'gạo', rice_c: 'cơm', rice_h: 'xôi', onion: 'hành lá', onion_c: 'hành cắt', paper: 'bánh tráng', tea: 'lá trà', tea_b: 'trà',
     herb: 'rau', herb_c: 'rau cắt', pork: 'thịt heo', pork_c: 'heo thái', pork_g: 'heo nướng', pho: 'bánh phở', pho_b: 'phở trụng',
     dough: 'bột', dough_k: 'bột nhào', bao: 'bánh bao', crust: 'vỏ bánh nướng', chicken: 'gà', chicken_c: 'gà chặt', chicken_f: 'gà rán',
@@ -85,7 +85,10 @@
   // món nấu bằng lửa hay xay ra nước thì nóng / lỏng: phải có đĩa, tô, ly mới lấy được. Đồ sống và đồ cắt thì cầm tay
   const needDish = it => !!it && it.k === 'n' && !!MADE[it.id] && MADE[it.id].verb !== 'cut';
   const VES = { dia: 'đĩa', to: 'tô', ly: 'ly' }, vesOf = (menu, id) => { const r = (menu || []).find(q => R[q].parts.indexOf(id) >= 0); return VES[r ? R[r].v : 'dia']; };
+  // loại đồ đựng quán có dùng, và loại hợp với phần đang có trên tay (d = 'dia' | 'to' | 'ly')
+  const vesKinds = menu => ['dia', 'to', 'ly'].filter(v => menu.some(r => R[r].v === v));
+  const vesFor = (menu, parts) => { const r = menu.find(q => parts.every(p => R[q].parts.indexOf(p) >= 0)); return r ? R[r].v : 'dia'; };
   const VERB_TILE = { cut: 'C', boil: 'P', fry: 'N', grill: 'G', steam: 'H', blend: 'X' };
-  Object.assign(DM, { CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, vesOf });
+  Object.assign(DM, { CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, vesOf, vesKinds, vesFor });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);
