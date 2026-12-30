@@ -220,3 +220,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Màn phà: "Đủ gói trả thêm 40%" đổi thành "Đưa đủ hết món của một phiếu thì được thưởng thêm 40% tiền."
 - Lưu ý khi chạy fuzz/taptest: mảnh đánh số từ 0 (0/3, 1/3, 2/3); 3/3 là rỗng.
 - Phòng 4 máy, hai tiếng, chơi trọn 10-4.
+
+### Cầm dọc: phiếu món to, dễ đọc
+- Tắt "Cầm dọc thì xoay ngang bếp" thì trước đây phiếu nằm trên nóc bếp, bé xíu, còn nửa dưới màn hình bỏ trống. Giờ phiếu xếp ở khoảng trống dưới bếp, to gấp đôi, tự xuống hàng, tự co khi nhiều; chạm vào phiếu vẫn là đi tới bàn đó.
+- Có thêm ô "đang cầm" ở giữa phía dưới như bản cầm ngang. Lời hướng dẫn hai dòng thì phiếu né xuống.
+- 2-3: thảm bàn không còn trải lên mặt nước.
+- Phòng 4 máy, hai tiếng, chơi trọn 2-3.
