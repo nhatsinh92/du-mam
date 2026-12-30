@@ -160,3 +160,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Đổi kiểu đồ đựng (khay sang nồi lẩu, tô sang nồi): cái cũ bay về chồng, không tự hoá hình trên tay.
 - Nước dùng trong nồi lẩu cùng màu với nước dùng vừa múc, thêm đủ cà chua, tôm mới đỏ. Trà cạn khét thì còn bã lá cháy, không thành cục than. Bị tông lúc bưng nước thì nước sánh ra.
 - Phòng 4 máy, màn 8-4 và 16-4: không lệch trạng thái, không lỗi. 4 đầu bếp: 56-58 khung hình một giây.
+
+### Người mới mở trang lần đầu, màn 1-1
+- Khách đã ngồi gọi món mà dòng hướng dẫn vẫn ghi "Khách sắp vào..." thêm gần 20 giây, vì tưởng bot đứng gần hơn sẽ ra ghi, trong khi bot đang nhường. Giờ khách ngồi xuống là có mũi tên ngay (giây 25 còn giây 6).
+- Bong bóng của đồng đội che đầu bếp của mình: dịch sang bên.
+- Bảng tạm dừng: công thức có thêm hình thành phẩm từng bước (gạo → cơm).
+- Đầu bếp đứng rảnh và lúc ăn mừng có cử chỉ riêng từng người.

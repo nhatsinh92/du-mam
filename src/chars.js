@@ -116,6 +116,11 @@
   const MARK = [c => { for (const a of [-.9, 0, .9]) { c.save(); c.rotate(a); ov(c, 0, -2, 1.3, 2.7, '#F28AA5'); c.restore(); } }, c => { ln(c, -3, 0, 2, 0, '#fff', 1.3); dot(c, 3, 0, 1.5, '#fff'); for (const k of [-2, 0]) ln(c, k, -1.7, k, 1.7, '#fff', 1.1); }, c => DM.star(c, 0, 0, 2.8, '#FFD54A'), c => { ov(c, 0, 0, 2.2, 2.8, '#5DAA4A'); }, c => pl(c, [1, -3.4, -2.4, .6, 0, .6, -1, 3.4, 2.4, -.6, 0, -.6], '#fff', 0), c => { for (const a of [0, 2.1, 4.2]) dot(c, cos(a) * 1.7, sin(a) * 1.7, 1.6, '#5DAA4A'); }, c => { dot(c, -1.2, -.6, 1.6, '#E5484D'); dot(c, 1.2, -.6, 1.6, '#E5484D'); pl(c, [-2.6, 0, 2.6, 0, 0, 3], '#E5484D', 0); }, c => { ov(c, 0, 0, 1.7, 2.6, '#FF8A4C'); }];
   const TORSO = 'M-8 -31Q-14 -30 -14.6 -21L-15.6 -9.5Q-15 -5.4 0 -5Q15 -5.4 15.6 -9.5L14.6 -21Q14 -30 8 -31Z', SKIRT = 'M-8 -31Q-13 -30 -13.6 -22L-18.4 -8Q-9 -3.6 0 -4Q9 -3.6 18.4 -8L13.6 -22Q13 -30 8 -31Z';
 
+  /* cử chỉ riêng từng người, trả về chỗ bàn tay (s = -1 trái, 1 phải) hoặc null nếu tay đó để yên.
+     CHILL: đứng rảnh. JOY: ăn mừng */
+  const CHILL = [(s, t) => s > 0 ? [17, -53 + sin(t * 7) * 1.4] : null, /* sửa vành nón */ (s, t) => s > 0 ? [7 + sin(t * 9) * 1.6, -38 + cos(t * 9) * 3] : null, /* liếm tay rửa mặt */ (s, t) => [s * (13 + sin(t * 4) * 2), -65], /* vươn vai */ (s, t) => s > 0 ? [13, -10 - abs(sin(t * 8)) * 4] : [-11, -13], /* đấm lưng, đấm hông */ (s, t) => s > 0 ? [23 + sin(t * 11) * 4, -49] : null, /* vẫy khách */ (s, t) => s < 0 ? [-15 + sin(t * 15) * 2, -55] : null, /* gãi đầu */ (s, t) => [s * 11, -39 + sin(t * 6) * .8], /* áp tay lên má */ (s, t) => [s * 17 + cos(t * 7) * 7, -26 + sin(t * 7 + (s > 0 ? 0 : 3.1)) * 11]] /* xoay khớp tay */;
+  const JOY = [(s, t) => [s * 21, -40 + sin(t * 9) * s * 9], null, (s, t) => s > 0 ? [16, -58 + abs(sin(t * 9)) * 13] : [-13, -15], (s, t) => [s * (3 + abs(sin(t * 10)) * 9), -28], (s, t) => s < 0 ? [-16, -58 + abs(sin(t * 9)) * 13] : [21, -46], null, (s, t) => [s * (4 + abs(sin(t * 10)) * 12), -44], (s, t) => [s * 18 + cos(t * 13) * 9 * s, -34 + sin(t * 13) * 14]];
+
   /* o: ch, fx, fy, t (pha), mv, h (đang cầm), menu, blink, stun, work, tool ('cut'|'wash'), mood ('joy'|'panic'), col (màu người chơi), k */
   DM.chef = (c, x, y, o) => {
     const n = (o.ch | 0) % N, K = CH[n], fx = o.fx || 0, fy = o.fy || 0, bk = fy < -.45, sd = abs(fx) > .5, run = o.mv && !o.stun, t = o.t, ph = t * 14, w = run ? sin(ph) : 0, m = o.stun ? 'stun' : o.work ? 'work' : o.mood || (o.cheer ? 'joy' : ''), q = Object.assign({}, o, { mood: m, mv: run }), free = !run && !o.h, joy = m === 'joy' && free;
@@ -128,12 +133,12 @@
     if (!bk) tail();
     // tay: đích của bàn tay theo việc đang làm
     const ix = fx * 13.5, iy = -21 + fy * 4 + (bk ? -4 : 3.4); const at = s => {
-      if (o.stun) return [s * 20, -24 + sin(t * 22 + s) * 5]; if (o.h) { const g = o.h.k === 'n' ? 11 : sd ? 17 : 19; return [ix + s * g, iy + (o.h.k === 'n' ? 5 : 3)]; }; if (m === 'work') return o.tool === 'cut' ? (s > 0 ? [ix + 7, iy + 2 - abs(sin(t * 13)) * 8] : [ix - 9, iy + 5]) : [ix + s * 6 + sin(t * 16) * 4, iy + 2 + cos(t * 16 + s) * 3]; if (joy) return [s * 22, -46 + sin(t * 16 + s) * 3]; if (m === 'panic' && free) return [s * 17 + fx * 3, -37 + sin(t * 24) * 1.5];
-      if (run) return [s * (sd ? 5 : 16) - fx * w * s * 11, -17 - (sd ? abs(w) * 3 : w * s * 4)]; return [s * (sd ? 9 : 17) + fx * 2, -14.5 + br * .8]; };
+      if (o.stun) return [s * 20, -24 + sin(t * 22 + s) * 5]; if (o.h) { const g = o.h.k === 'n' ? 11 : sd ? 17 : 19; return [ix + s * g, iy + (o.h.k === 'n' ? 5 : 3)]; }; if (m === 'work') return o.tool === 'cut' ? (s > 0 ? [ix + 7, iy + 2 - abs(sin(t * 13)) * 8] : [ix - 9, iy + 5]) : [ix + s * 6 + sin(t * 16) * 4, iy + 2 + cos(t * 16 + s) * 3]; if (joy) return JOY[n] ? JOY[n](s, t) : [s * 22, -46 + sin(t * 16 + s) * 3]; if (m === 'panic' && free) return [s * 17 + fx * 3, -37 + sin(t * 24) * 1.5];
+      if (run) return [s * (sd ? 5 : 16) - fx * w * s * 11, -17 - (sd ? abs(w) * 3 : w * s * 4)]; const X = s * (sd ? 9 : 17) + fx * 2, Y = -14.5 + br * .8, C = o.idle && !m && CHILL[n](s, t); return C ? [X + (C[0] - X) * o.idle, Y + (C[1] - Y) * o.idle] : [X, Y]; };
     const arm = s => { const sx = s * (sd ? 7 : 12.4), sy = -25.5, [hx, hy] = at(s), up = hy < -34; if (K.bare) { limb(c, sx, sy, hx, hy, K.skin, 5, s * (up ? 5 : 2.4), up ? 6 : 1); limb(c, sx, sy, sx + (hx - sx) * .36 + s * (up ? 2.4 : 1), sy + (hy - sy) * .36 + 1, K.body, 7.4); } else limb(c, sx, sy, hx - (hx - sx) * .12, hy - (hy - sy) * .12, K.bot ? '#A9B6C0' : K.body, 6, s * (up ? 5 : 2.4), up ? 6 : 1); };
     const hand = s => { const [hx, hy] = at(s); c.save(); c.translate(hx, hy); vol(c, E(0, 0, 4.9, 4.9), K.skin, 2.3, .5); c.restore(); }, both = L => { if (m === 'work' && o.far) return; /* tay đang vươn ra thớt, bồn: DM.chefArm vẽ */ L.forEach(s => { arm(s); hand(s); }); };
     const hold = () => { if (o.h && !o.noh) DM.item(c, o.h, o.menu, ix, iy - 1, .88); }, near = fx >= 0 ? 1 : -1;
-    if (bk) { L2(); hold(); } else if (sd && !o.h && m !== 'work' && !joy) both([near]); function L2() { both([-1, 1]); }
+    if (bk) { L2(); hold(); } else if (sd && !o.h && m !== 'work' && !joy && !o.idle) both([near]); function L2() { both([-1, 1]); }
     // thân
     c.save(); if (sd) c.scale(.87, 1); vol(c, skirt ? SKIRT : TORSO, K.body, 2.7, 1); c.restore();
     if (!bk) {
@@ -148,7 +153,7 @@
     if (bk) tail();
     // đầu
     c.save(); c.translate(fx * 2.4, -46 + (run ? sin(ph * 2) * .6 : br * .4) + (m === 'work' ? abs(sin(t * 13)) * 1.2 : 0)); c.rotate(run ? -fx * .03 + (sd ? 0 : w * .035) : joy ? sin(t * 8) * .09 : 0); HEAD[n](c, K, fx, fy, bk, q, sw); c.restore();
-    if (!bk) { if (o.h) { both([-1, 1].map(s => s * -near)); hold(); hand(-near); hand(near); } else if (sd && m !== 'work' && !joy) both([-near]); else both([-1, 1]); }
+    if (!bk) { if (o.h) { both([-1, 1].map(s => s * -near)); hold(); hand(-near); hand(near); } else if (sd && m !== 'work' && !joy && !o.idle) both([-near]); else both([-1, 1]); }
     if (m === 'work' && o.tool === 'wash') for (let i = 0; i < 4; i++) { const a = (t * 1.3 + i / 4) % 1; c.globalAlpha = 1 - a; el(c, ix + sin(i * 2.4 + t) * 13, iy - a * 20, 2 + a * 2.4, 2 + a * 2.4, 'rgba(235,250,255,.9)', 1.2); } c.globalAlpha = 1;
     if (o.stun) for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.1; DM.star(c, cos(a) * 22, -70 + sin(a) * 6, 5.4, '#FFD54A'); }
     if (m === 'panic') for (const s of [-1, 1]) { const a = (t * 2 + (s > 0 ? .5 : 0)) % 1; c.globalAlpha = 1 - a; pt(c, `M${s * (20 + a * 9)} ${-58 - a * 7}q${s * 4} 3 ${s * 1.4} 6q${-s * 5} 0 ${-s * 1.4} -6Z`, '#8FD8F5', 1.4); } c.globalAlpha = 1;
