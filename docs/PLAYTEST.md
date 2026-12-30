@@ -86,3 +86,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Bot biết thả đồ vào ống, băng chuyền cho bạn ở đầu kia; điểm gần như không đổi, nhưng người chơi được nhắc khi nên làm vậy.
 - Map 16-6 bản đầu nghẽn thớt (điểm 443 đến 1956 với cùng đội): đổi sang cơm gà, khoai, trà đá thì đều (1500 đến 2000).
 - Còn lại, chưa làm: nhiều cơ chế gần như không ảnh hưởng điểm (10-6 cá và nước, 11-3 suối, 13-2 jeep, 13-6 xe và cát, 15-4 mưa); 11-4 nói "cửa đá" nhưng hình là rào sọc; bún và bánh phở sống còn giống khăn cuộn.
+
+## Vòng: thế giới 17 "Phà Qua Sông" và khách có trang phục riêng
+- Cơ chế mới `pha`: phà đậu bến trái, bến phải luân phiên; khách trên bờ báo món trước một chặng, chỉ nhận qua cửa sổ mạn lúc phà đậu đúng bên. Bot để món sẵn trên quầy gần cửa sổ; người hướng dẫn cũng bảo vậy (bản đầu giục bưng khi phà chưa tới, `coachtest` bắt được).
+- Khách mang mũ nón theo thế giới (nón lá, khăn rằn, mũ len, tai thỏ, mũ phi hành, mũ bảo hiểm...).
+- Cơ chế yếu đã chỉnh: 13-2 xe jeep dày hơn, 13-6 gió và cát, 10-6 hai dòng nước, 15-4 vỉ nướng nằm ngoài hiên, 11-3 suối hai hàng. Đo bằng `tools/effect.js` với 2 bot, 24 ván: 10-6 nước -25%, 13-6 gió -22%, 15-4 mưa -9%; xe jeep và cát vẫn chỉ -1 đến -2% vì bot né giỏi.
+- 10-6 cho khách kiên nhẫn hơn: trước đó đội 1 đến 2 người nghẽn ở tải rất thấp.
+- 11-4 có cửa đá thật; bánh phở và bún sống vẽ lại; ca đêm giữ quầy sáng để đọc được đồ.

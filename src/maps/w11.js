@@ -28,7 +28,7 @@
           '#..@...~~~.....E',
           'D.............k#',
           '#DD=UU=~~~=TT=##'] },
-      { id: '11-3', name: 'Suối Thần', q: 'Suối xiết chảy sang trái. Cầm đồ băng qua thì lệch mấy ô?', menu: ['cahap', 'comga'], time: 200, party: 2, dirty: true, diff: .76, beltSpeed: 2.3,
+      { id: '11-3', name: 'Suối Thần', q: 'Suối xiết chảy sang trái. Cầm đồ băng qua thì lệch mấy ô?', menu: ['cahap', 'comga'], time: 200, party: 2, dirty: true, diff: .76, beltSpeed: 2.7,
         rows: [
           '################',
           '#fh=CC=DD=CC=pg#',

@@ -70,7 +70,7 @@
           '#clU=#####=UT###'],
         over: ['', '', '     <<<<<', '     <<<<<', '', '      v<<', '      >>^', '      v<<', '      >>^', ''],
         mech: [{ type: 'dark', r: 2, lamps: [[5, 2, 1.8], [7, 2, 2], [9, 2, 1.8], [12, 5, 1.6]] }] },
-      { id: '10-6', name: 'Yến Tiệc Long Vương', q: 'Đoàn rước cắt đôi điện, nước lúc dồn lúc rẽ. Dọn mâm ra trước đi!', menu: ['lau', 'bunrieu', 'cahap'], time: 212, party: 3, dirty: true, plates: 14, diff: .9, pat: 1.12, beltSpeed: 2.4,
+      { id: '10-6', name: 'Yến Tiệc Long Vương', q: 'Đoàn rước cắt đôi điện, nước lúc dồn lúc rẽ. Dọn mâm ra trước đi!', menu: ['lau', 'bunrieu', 'cahap'], time: 212, party: 3, dirty: true, plates: 14, diff: .9, pat: 1.24, beltSpeed: 2.4,
         guests: { vip: .2, group: .25 }, waveName: 'LONG VƯƠNG RƯỚC KHÁCH!', waveTag: 'Đoàn rước', waves: [{ t: 4, n: 3 }, { t: 56, n: 4 }, { t: 108, n: 5 }, { t: 160, n: 4 }],
         rows: [
           '#######..#######',
@@ -83,9 +83,9 @@
           '#..............#',
           '#..............#',
           '#=TDU==..==UDT=#'],
-        over: ['', '', '', '', '  >>>>    <<<<', '', '', '', '', ''],
-        mech: [{ type: 'phase', warn: 3, seq: [{ t: 26, name: 'Nước dồn vào giữa' }, { t: 26, name: 'Nước rẽ hai bên', over: ['', '', '', '', '  <<<<    >>>>', '', '', '', '', ''] }] },
-          { type: 'car', kind: 'fish', path: [[7.5, -2], [7.5, 11]], period: 26, offset: 3, speed: 2.4, len: 8, w: 1.5 },
+        over: ['', '', '', '', ' >>>>>>  <<<<<< ', ' >>>>>>  <<<<<< ', '', '', '', ''],
+        mech: [{ type: 'phase', warn: 3, seq: [{ t: 26, name: 'Nước dồn vào giữa' }, { t: 26, name: 'Nước rẽ hai bên', over: ['', '', '', '', ' <<<<<<  >>>>>> ', ' <<<<<<  >>>>>> ', '', '', '', ''] }] },
+          { type: 'car', kind: 'fish', path: [[7.5, -2], [7.5, 11]], period: 17, offset: 3, speed: 2.4, len: 8, w: 1.5 },
           { type: 'jump', pads: [[6, 3, 10, 3], [9, 3, 5, 3]] }] }
     ] });
   if (typeof module !== 'undefined') module.exports = DM;

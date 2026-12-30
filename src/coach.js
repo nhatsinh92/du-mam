@@ -32,7 +32,11 @@
     const M = G.M, S = G.S, p = S.P[i], h = p.h, tap = m.kb ? 'Bấm' : 'Chạm'; let D = null; const near = L => { let b = -1, d = 1e9; for (const c of L) { const q = (RC && !RC[c] ? 99 : 0) + Math.abs(c % W + .5 - p.x) + Math.abs((c / W | 0) + .5 - p.y) * 1.02; if (q < d) { d = q; b = c; } } return b; };
     const cells = f => { const L = []; for (let c = 0; c < W * H; c++) if (f(DM.tile(G, c), c, S.slots[c])) L.push(c); return L; }, say = (t, c) => ({ t, c: c === undefined ? -1 : c }), go = (t, L) => { const c = Array.isArray(L) ? near(L) : L; return c < 0 ? null : say(t, c); };
     const empties = () => cells((ch, c, s) => ch === '=' && !(s && s.it)), tabs = f => { const L = []; S.T.forEach((t, k) => { if (f(t, k)) L.push(M.tables[k].y * W + M.tables[k].x); }); return L; };
-    const want = {}; S.T.forEach(t => { if (t.st === 'food') t.o.forEach((r, k) => { if (!t.g[k]) want[r] = (want[r] || 0) + 1; }); }); const wants = Object.keys(want);
+    const want = {}; S.T.forEach(t => { if (t.st === 'food') t.o.forEach((r, k) => { if (!t.g[k]) want[r] = (want[r] || 0) + 1; }); });
+    // phà chưa cập: món xong thì để sẵn trên quầy gần cửa sổ, đừng nấu trùng, đừng giục bưng
+    const f = DM.phaAt(G), now = k => DM.docked(G, k) || (!f.dock && f.left < 5 && f.side === (M.tables[k].x < W / 2 ? 0 : 1)), soonR = r => S.T.some((t, k) => t.st === 'food' && now(k) && t.o.some((o, j) => o === r && !t.g[j]));
+    if (f) for (const c in S.slots) { const q = S.slots[c].it, r = q && q.k === 'd' && q.p.length && DM.matchRecipe(M, q.p); if (r && want[r] && !soonR(r) && !--want[r]) delete want[r]; }
+    const wants = Object.keys(want);
     if (p.work >= 0) { const w = DM.tile(G, p.work); return say(w === 'U' ? 'Đang rửa...' : w === 'C' ? 'Đang cắt, chờ chút...' : 'Đang làm...', p.work); }
     const burnt = cells((ch, c, s) => s && (s.fire || s.burnt)); if (burnt.length && !h) { const c = near(burnt); return say(S.slots[c].fire ? 'Cháy rồi! Chạm vào bếp để dập lửa' : 'Đồ cháy khét: chạm vào để cạo sạch', c); }
     if (h && h.k === 'b') return go(tap + ' vào bồn rửa: bỏ đĩa dơ vào rồi rửa', cells(ch => ch === 'U'));
@@ -41,7 +45,7 @@
     const r = m.r, parts = r ? RECIPES[r].parts : [], order = tabs(t => t.st === 'order'), done = (c, s) => s && s.it && s.it.k === 'n' && (DM.tile(G, c) === '=' || DM.tile(G, c) === 'C' || s.done);
     const ready = q => cells((ch, c, s) => done(c, s) && s.it.id === q && !DM.isCrate(ch)), crate = id => cells(ch => DM.isCrate(ch) && CRATES[ch] === id), plate = f => cells((ch, c, s) => s && s.it && s.it.k === 'd' && ch !== 'D' && f(s.it.p)), stack = () => { const a = cells((ch, c, s) => ch === 'D' && s && s.n > 0); return a.length ? a : cells((ch, c, s) => ch === 'U' && s && s.c > 0); };
     if (h && h.k === 'd') {
-      if (h.p.length && parts.length && parts.every(q => h.p.includes(q))) { const L = tabs(t => t.st === 'food' && t.o.some((o, k) => o === r && !t.g[k])); if (L.length) { const c = near(L); return say(`${up(dish(r))} xong! ${tap} vào bàn ${M.tableAt[c] + 1} để bưng ra`, c); } return order.length ? go(`${up(dish(r))} xong rồi! ${tap} vào bàn vẫy tay để ghi món`, order) : say('Món đã sẵn! Chờ khách gọi rồi bưng ra'); }
+      if (h.p.length && parts.length && parts.every(q => h.p.includes(q))) { const L = tabs(t => t.st === 'food' && t.o.some((o, k) => o === r && !t.g[k])); if (L.length) { const A = L.filter(c => now(M.tableAt[c])), c = near(A.length ? A : L); if (!DM.docked(G, M.tableAt[c])) { const E = empties(), b = c % W < W / 2 ? 'trái' : 'phải'; if (A.length || !E.length) return say(`Chờ phà cập bến ${b} rồi đưa ${dish(r)} qua cửa sổ`, c); E.sort((u, v) => Math.abs(u % W - c % W) + Math.abs((u / W | 0) - (c / W | 0)) - Math.abs(v % W - c % W) - Math.abs((v / W | 0) - (c / W | 0))); return say(`${up(dish(r))} cho khách bến ${b}. Phà chưa tới, để sẵn lên quầy gần cửa sổ`, E[0]); } return say(`${up(dish(r))} xong! ${tap} vào bàn ${M.tableAt[c] + 1} để bưng ra`, c); } return order.length ? go(`${up(dish(r))} xong rồi! ${tap} vào bàn vẫy tay để ghi món`, order) : say('Món đã sẵn! Chờ khách gọi rồi bưng ra'); }
       const miss = parts.filter(q => !h.p.includes(q)); for (const q of miss) { const L = ready(q); if (L.length) return go(`${tap} vào ${nm(q)} để cho lên đĩa`, L); } for (const q of miss) if (!DM.chain(q).length) { const L = crate(q); if (L.length) return go(`${tap} vào thùng ${nm(q)} để thêm lên đĩa`, L); }
       if (!r && order.length) return go(`${tap} vào bàn vẫy tay để ghi món`, order); const q = miss[0]; if (q) { const cook = cells((ch, c, s) => s && s.it && s.it.k === 'n' && !done(c, s) && miss.some(z => verbOf(s.it.id, z) || s.it.id === z)); if (cook.length) return say(`Đang nấu ${raw(q)}, chờ chín rồi múc lên đĩa`, near(cook)); }
       const e = empties(); return go(q ? `Chưa có ${raw(q)} chín. Để đĩa xuống quầy trống rồi đi làm`.replace(' chín', DM.chain(q).some(s => s.verb !== 'cut') ? ' chín' : ' cắt sẵn') : `${tap} vào quầy trống để đặt đĩa xuống`, e.length ? e : cells(ch => ch === 'D'));
@@ -53,7 +57,7 @@
     }
     // tay không
     const take = q => go(`${(DM.chain(q).slice(-1)[0] || {}).verb === 'cut' ? 'Cắt xong' : DM.chain(q).slice(-1)[0].verb === 'blend' ? 'Xay xong' : 'Chín'} rồi! ${tap} vào ${nm(q)} để cầm lên`, ready(q));
-    const full = plate(ps => ps.length && wants.some(o => DM.matchRecipe(M, ps) === o)); if (full.length) return go(`${tap} vào món đã xong để cầm lên`, full);
+    const full = plate(ps => ps.length && (f ? soonR(DM.matchRecipe(M, ps)) : wants.some(o => DM.matchRecipe(M, ps) === o))); if (full.length) return go(`${tap} vào món đã xong để cầm lên`, full);
     if (r) {
       const base = plate(ps => ps.length && ps.every(q => parts.includes(q)))[0], have = base === undefined ? [] : S.slots[base].it.p, miss = parts.filter(q => !have.includes(q));
       const fl = S.floor.find(f => f.it && f.it.k === 'n' && miss.some(q => f.it.id === q || verbOf(f.it.id, q))); if (fl) return { t: `${up(nm(fl.it.id))} rơi dưới sàn, ${tap.toLowerCase()} để nhặt`, c: -1, f: fl };

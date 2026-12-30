@@ -125,7 +125,7 @@
       if (t.st === 'dirty') { if (!h) return { a: 'clear', ti }; if (h.k === 'b' && h.n + t.dn <= 6) return { a: 'clear', ti }; return { no: 'full' }; }
       if (t.st === 'food') {
         if (!h || h.k !== 'd' || !h.p.length) return h ? { no: 'raw' } : null;
-        const r = matchRecipe(M, h.p); if (!r) return { no: 'part' + lack(t, h.p) };
+        const r = matchRecipe(M, h.p); if (!r) return { no: 'part' + lack(t, h.p) }; if (!docked(G, ti)) return { no: 'pha' };
         for (let i = 0; i < t.o.length; i++) if (!t.g[i] && t.o[i] === r) return { a: 'serve', ti, i }; return { no: 'wrong' };
       }
       return null;
@@ -307,6 +307,17 @@
   const lampX = (x, dx, p, t) => dx ? x + Math.sin(t / (p || 18) * Math.PI * 2) * dx : x;
   function lit(G, i) { const M = G.M; if (!M.map.glow || !M.dark) return false; const tb = M.tables[i], t = now(G.S); return M.dark.lamps.some(([x, y, r, dx, p]) => dx && Math.hypot(lampX(x, dx, p, t) + .5 - tb.x - tb.w / 2, y - tb.y) < r * .85 + (tb.w - 1) * .4); }
   function nextWave(G) { const w = G.M.map.waves; if (!w) return null; const el = now(G.S), i = w.findIndex(q => q.t > el); return i < 0 ? null : { i, in: w[i].t - el, dish: waveDish(G, i) }; }
+  /* phà: chạy run giây rồi đậu stop giây, bến trái và bến phải luân phiên. side 0 = trái, 1 = phải; left = giây tới lúc cập / rời bến */
+  function phaAt(G, t) { const k = G.M.map.pha; if (!k) return null; if (t === undefined) t = now(G.S); const c = k.run + k.stop, n = Math.floor(t / c), u = t - n * c, dock = u >= k.run; return { n, side: n % 2, dock, left: dock ? c - u : k.run - u, u, c, run: k.run, stop: k.stop }; }
+  const sideOf = tb => tb.x < W / 2 ? 0 : 1;
+  function docked(G, ti) { const tb = G.M.tables[ti]; if (!G.M.map.pha || !tb.ship) return true; const f = phaAt(G); return f.dock && f.side === sideOf(tb); }
+  /* rời bến này là khách bến kia báo món: có trọn quãng sông để làm sẵn */
+  function ferry(G) {
+    const S = G.S, M = G.M, f = phaAt(G); if (f.dock !== S.phD) { if (S.phD !== undefined) ev(S, f.dock ? 'cap' : 'roi', f.side ? 15.5 : .5, 5, f.side); S.phD = f.dock; }
+    if (S.phN === f.n) return; S.phN = f.n; if (S.time < f.run + 5) return; const L = M.tables.map((t, i) => i).filter(i => M.tables[i].ship && sideOf(M.tables[i]) === f.side && S.T[i].st === 'empty'); let cost = 0; const n = Math.min(L.length, [1, 1, 1, 2, 2][S.n]);
+    for (let j = 0; j < n; j++) { const i = L.splice(Math.floor(rnd(S) * L.length), 1)[0], t = S.T[i]; cost += spawn(G, i, 3); t.st = 'food'; t.pm = f.c; t.pat = f.left + (f.dock ? 0 : f.stop); ev(S, 'ship', M.tables[i].x + .5, M.tables[i].y + .5, i); }
+    if (!M.map.waves) S.spawnT += cost / (EFF[S.n] * loadOf(G));
+  }
   /* giờ vàng: cứ hot giây đổi một món được chuộng, bưng món đó ăn thêm nửa tiền */
   function hotDish(G) { const k = G.M.map.hot; if (!k) return null; const m = G.M.menu, el = now(G.S), i = Math.floor(el / k); return { r: m[(i + 1) % m.length], next: m[(i + 2) % m.length], in: k - el % k, i }; }
   function waveDish(G, i) { const m = G.M.menu; return m[(i * (m.length > 2 ? 2 : 1) + G.M.map.waves.length) % m.length]; }
@@ -314,13 +325,13 @@
   function dwell(G) { return G.M.map.dirty ? 3 : 0; }
   function spawn(G, ti, size) {
     const S = G.S, M = G.M, t = S.T[ti], tb = M.tables[ti], g = M.map.guests || {}; let type = '', u = rnd(S); for (const k in g) { if (u < g[k]) { type = k; break; } u -= g[k]; }
-    if (type === 'group') size = Math.max(2, size); size = Math.min(size, tb.cap); if (tb.ship) { type = 'ship'; size = Math.min(3, S.n + 1); } t.type = type; t.sy = 0; t.o = []; t.g = []; const same = pickRecipe(G); for (let i = 0; i < size; i++) { t.o.push(type === 'group' ? same : (i ? pickRecipe(G) : same)); t.g.push(0); }
+    if (type === 'group') size = Math.max(2, size); size = Math.min(size, tb.cap); if (tb.ship) { type = 'ship'; size = M.map.pha ? [1, 1, 2, 2, 2][S.n] : Math.min(3, S.n + 1); } t.type = type; t.sy = 0; t.o = []; t.g = []; const same = pickRecipe(G); for (let i = 0; i < size; i++) { t.o.push(type === 'group' ? same : (i ? pickRecipe(G) : same)); t.g.push(0); }
     let bd = 99; let di = 0; M.doors.forEach((d, i) => { const e = Math.hypot(d[0] - tb.x, d[1] - tb.y); if (e < bd) { bd = e; di = i; } }); t.cl = 0; t.st = 'walk'; t.t = Math.min(5, bd / 3.2 + .3); t.tw = t.t; t.door = di; t.pm = 34 * patK(G, t); t.pat = t.pm; t.paid = 0; t.dn = 0; t.look = Math.floor(rnd(S) * 9999); ev(S, 'enter', M.doors[di] ? M.doors[di][0] + .5 : 0, M.doors[di] ? M.doors[di][1] + .5 : 0, ti);
     let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost + dwell(G); }); return cost + 3;
   }
   function guests(G) {
     const S = G.S, M = G.M, map = M.map, free = [], bay = []; let busy = 0; S.T.forEach((t, i) => { if (M.tables[i].ship) { if (t.st === 'empty') bay.push(i); } else if (t.st === 'empty') free.push(i); else busy++; });
-    if (map.ship && S.time > 24) { S.shT = (S.shT === undefined ? map.waves ? 26 : 9 : S.shT) - DT; if (S.shT <= 0 && bay.length) { const cost = spawn(G, bay[Math.floor(rnd(S) * bay.length)], 3); S.shT = map.ship * [1, map.waves ? 2.4 : 1.4, 1.15, 1.05, 1][S.n]; if (!map.waves) S.spawnT += cost / (EFF[S.n] * loadOf(G)); } }
+    if (map.pha) ferry(G); if (map.ship && S.time > 24) { S.shT = (S.shT === undefined ? map.waves ? 26 : 9 : S.shT) - DT; if (S.shT <= 0 && bay.length) { const cost = spawn(G, bay[Math.floor(rnd(S) * bay.length)], 3); S.shT = map.ship * [1, map.waves ? 2.4 : 1.4, 1.15, 1.05, 1][S.n]; if (!map.waves) S.spawnT += cost / (EFF[S.n] * loadOf(G)); } }
     if (map.waves) { const el = now(S); if (S.waveI < map.waves.length && el >= map.waves[S.waveI].t) { S.wq = (S.wq || 0) + Math.max(1, Math.round(map.waves[S.waveI].n * [0, .4, .65, .85, 1][S.n])); S.waveI++; ev(S, 'wave', 8, 1); } S.spawnT -= DT; if (S.wq > 0 && free.length && S.spawnT <= 0) { spawn(G, free[Math.floor(rnd(S) * free.length)], 1 + Math.floor(rnd(S) * partyCap(G))); S.wq--; S.spawnT = .8; } return; }
     S.spawnT -= DT * (S.time < 40 ? 1.3 : 1); if (busy === 0 && S.spawnT > 2) S.spawnT = 2; if (S.time < 9) return;
     if (S.spawnT <= 0 && free.length) { const pc = partyCap(G), el = now(S), size = el < 6 ? 1 : 1 + Math.floor(rnd(S) * pc); const cost = spawn(G, free[Math.floor(rnd(S) * free.length)], size); const ramp = .82 + .3 * Math.min(1, el / 70); S.spawnT = cost / (EFF[S.n] * loadOf(G) * ramp); }
@@ -432,7 +443,7 @@
     const S = G.S, M = G.M; S.T.forEach((t, i) => {
       const tb = M.tables[i], X = tb.x + tb.w / 2, Y = tb.y + .5;
       if (t.st === 'walk') { t.t -= DT; if (t.t <= 0) { if (tb.ship) { let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost; }); t.pm = t.pat = (36 + .95 * cost) * patK(G, t); t.st = 'food'; ev(S, 'ship', X, Y, i); } else { t.st = 'order'; ev(S, 'sit', X, Y, i); } } }
-      else if (t.st === 'order' || t.st === 'food') { const wet = S.rain && (tb.ship || over(G, tb.y * W + tb.x) === 's') ? 2 : lit(G, i) ? .15 : 1; const q0 = t.pat / t.pm; t.pat -= DT * wet; if (t.sy > 0) t.sy = Math.max(0, t.sy - DT); if (q0 >= .25 && t.pat / t.pm < .25) ev(S, 'cough', X, Y, i); if (t.pat <= 0) { S.score = Math.max(0, S.score - (t.st === 'order' ? 5 : 10)); S.streak = 0; S.left++; ev(S, 'leave', X, Y, i, t.st === 'order' ? 5 : 10); const dn = t.dn; if (dn > 0) { t.st = 'dirty'; } else t.st = 'empty'; t.o = []; t.g = []; } }
+      else if (t.st === 'order' || t.st === 'food') { const wet = S.rain && (tb.ship || over(G, tb.y * W + tb.x) === 's') ? 2 : lit(G, i) ? .15 : 1; const q0 = t.pat / t.pm; t.pat -= DT * wet; if (t.sy > 0) t.sy = Math.max(0, t.sy - DT); if (q0 >= .25 && t.pat / t.pm < .25) ev(S, 'cough', X, Y, i); if (t.pat <= 0 && tb.ship && M.map.pha) { ev(S, 'lo', X, Y, i); t.st = 'empty'; t.o = []; t.g = []; } else if (t.pat <= 0) { S.score = Math.max(0, S.score - (t.st === 'order' ? 5 : 10)); S.streak = 0; S.left++; ev(S, 'leave', X, Y, i, t.st === 'order' ? 5 : 10); const dn = t.dn; if (dn > 0) { t.st = 'dirty'; } else t.st = 'empty'; t.o = []; t.g = []; } }
       else if (t.st === 'eat') { t.t -= DT; if (t.t <= 0) { t.st = M.map.dirty && !tb.ship ? 'dirty' : 'empty'; ev(S, 'bye', X, Y, i); t.o = []; t.g = []; } }
     });
   }
@@ -481,6 +492,6 @@
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
-  Object.assign(DM, { aimEnd, gateWin, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { aimEnd, gateWin, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, phaAt, docked, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

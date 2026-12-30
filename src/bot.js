@@ -85,7 +85,8 @@
     const h = p.h, tc = ti => { const t = M.tables[ti]; let b = -1, bd = 1e9; for (let j = 0; j < t.w; j++) { const c = t.y * W + t.x + j, s = st(c); if (s && s.d < bd) { bd = s.d; b = c; } } return b < 0 ? t.y * W + t.x : b; };
     const urgent = S.T.map((t, i) => [t, i]).filter(([t]) => t.st === 'order');
     // luật bưng cùng lúc: còn thư thả thì gom đủ món của bàn rồi mới bưng đĩa đầu
-    const waitAll = ti => { const t = S.T[ti]; if (!M.map.sync || S.n < 2 || t.o.length < 2 || t.o.length > 3 || t.g.some(v => v) || t.pat / t.pm < .5 || S.time < 25) return false; return K.all.filter(q => q.ti === ti && q.dish && q.dish.it.p.length === RECIPES[q.r].parts.length).length < t.o.length; };
+    const early = ti => !DM.docked(G, ti);   // phà chưa cập bên đó: để món sẵn trên quầy gần cửa sổ
+    const waitAll = ti => { if (early(ti)) return true; const t = S.T[ti]; if (!M.map.sync || S.n < 2 || t.o.length < 2 || t.o.length > 3 || t.g.some(v => v) || t.pat / t.pm < .5 || S.time < 25) return false; return K.all.filter(q => q.ti === ti && q.dish && q.dish.it.p.length === RECIPES[q.r].parts.length).length < t.o.length; };
     // ghi món tiện đường (tay cầm gì cũng được)
     for (const [t, i] of urgent) { const c = tc(i), s = st(c); if (s && !claimed['order' + i] && (s.d < 2.2 || (h && t.pat < 9 && s.d < 8))) return go(c, 'a', 'order' + i); }
 

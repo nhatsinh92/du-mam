@@ -1,7 +1,7 @@
 # ĐỦ MÂM!
 
 **Chơi ngay: https://nhatsinh92.github.io/du-mam/**
-Game nấu ăn phối hợp cho 1-4 người, cùng thể loại với Ready, Set, Cook!. 16 thế giới, 96 map ban ngày, mỗi map thêm một ca đêm lật gương khó hơn (mở khi đạt 2 sao). Chế độ Đổi gió trộn map với hai luật lạ và có một thử thách chung mỗi ngày. Thiếu một món, cả bàn chưa ai đụng đũa.
+Game nấu ăn phối hợp cho 1-4 người, cùng thể loại với Ready, Set, Cook!. 17 thế giới, 102 map ban ngày, mỗi map thêm một ca đêm lật gương khó hơn (mở khi đạt 2 sao). Chế độ Đổi gió trộn map với hai luật lạ và có một thử thách chung mỗi ngày. Thiếu một món, cả bàn chưa ai đụng đũa.
 
 ## Điều khiển: chạm hoặc click
 - **Chạm** vào thùng, thớt, bếp, đĩa, bàn: bếp tự đi tới và làm đúng việc. Chạm liên tiếp để xếp hàng tối đa 4 việc. Chạm sàn để huỷ hàng và đi ngay.
@@ -25,5 +25,5 @@ node server.js 8080
 Bản artifact trên claude.ai chỉ hợp để chơi một mình với bot: phòng ở đó bắt mọi người đăng nhập Claude.
 
 ## Mã nguồn
-`src/sim.js` luật chơi (chạy được cả trong Node) · `src/bot.js` bot · `src/data.js` món · `src/maps/` 96 map · `src/render.js`, `src/art.js` hình vẽ bằng canvas · `src/audio.js` nhạc và tiếng động tổng hợp · `src/net.js` mạng · `src/tap.js` điều khiển chạm · `src/main.js` giao diện.
+`src/sim.js` luật chơi (chạy được cả trong Node) · `src/bot.js` bot · `src/data.js` món · `src/maps/` 102 map · `src/render.js`, `src/art.js` hình vẽ bằng canvas · `src/audio.js` nhạc và tiếng động tổng hợp · `src/net.js` mạng · `src/tap.js` điều khiển chạm · `src/main.js` giao diện.
 Kiểm tra: `tools/lint.js` map chơi được không · `tools/fuzz.js 0/1` bấm loạn · `tools/nettest.js` mạng · `tools/tune.js --write` chỉnh mốc sao · `tools/taptest.js`, `tools/phones.js` chơi bằng chạm trên 4 máy giả lập · `tools/play.js` nhiều agent chơi chung.

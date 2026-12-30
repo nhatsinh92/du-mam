@@ -16,7 +16,7 @@
           '##UU==#==#==UU##'],
         slow: .3, over: ['', '', '', '', '   ,, ,,,, ,,', '   ,, ,  , ,,', '   ,, ,,,, ,,', '', '', ''] },
       { id: '13-2', name: 'Vòng Đua Jeep', q: 'Bếp nằm giữa đường đua. Xe chạy xuôi rồi lại chạy ngược. Nghe còi thì nép vào đâu?', menu: ['bmthit', 'cahap'], time: 190, party: 2, dirty: true, diff: .68,
-        mech: [{ type: 'car', kind: 'jeep', path: [[-2, 2], [14, 2], [14, 7], [-2, 7]], period: 28, offset: 8, speed: 5, len: 1.6, w: .9 }, { type: 'car', kind: 'jeep', path: [[-2, 7], [14, 7], [14, 2], [-2, 2]], period: 28, offset: 22, speed: 5, len: 1.6, w: .9 }],
+        mech: [{ type: 'car', kind: 'jeep', path: [[-2, 2], [14, 2], [14, 7], [-2, 7]], period: 17, offset: 5, speed: 5.4, len: 1.6, w: .9 }, { type: 'car', kind: 'jeep', path: [[-2, 7], [14, 7], [14, 2], [-2, 2]], period: 17, offset: 13.5, speed: 5.4, len: 1.6, w: .9 }],
         rows: [
           '################',
           '#..k..kk..kk.k.#',
@@ -88,9 +88,9 @@
           '#..............#',
           '#.k..k....k..k.#',
           '#T=DU=####=UU=T#'] },
-      { id: '13-6', name: 'Hoàng Hôn Trên Đồi', q: 'Từng đoàn jeep đổ khách. Cát lún, gió lùa: chia lối làm sao?', menu: ['buncha', 'goicuon', 'trada'], time: 215, party: 3, dirty: true, diff: .74, pat: 1.12,
+      { id: '13-6', name: 'Hoàng Hôn Trên Đồi', q: 'Từng đoàn jeep đổ khách. Cát lún, gió lùa: chia lối làm sao?', menu: ['buncha', 'goicuon', 'trada'], time: 215, party: 3, dirty: true, diff: .74, pat: 1.2,
         waveName: 'ĐOÀN JEEP TỚI!', waveTag: 'Đoàn tới', waves: [{ t: 4, n: 3 }, { t: 54, n: 4 }, { t: 108, n: 5 }, { t: 162, n: 4 }],
-        mech: [{ type: 'car', kind: 'jeep', path: [[-2, 5], [17, 5]], period: 27, offset: 3, speed: 5, len: 1.6, w: .9 }, { type: 'wind', period: 10, force: 1.6, dirs: [[1, 0], [0, 0], [-1, 0], [0, 0]] }],
+        mech: [{ type: 'car', kind: 'jeep', path: [[-2, 5], [17, 5]], period: 13, offset: 3, speed: 5, len: 1.6, w: .9 }, { type: 'wind', period: 10, force: 2.2, dirs: [[1, 0], [0, 0], [-1, 0], [0, 0]] }],
         rows: [
           '################',
           '#umlCC=PPP=itjr#',
@@ -102,7 +102,7 @@
           'E.k..kk..kk..k.E',
           '#..............#',
           '#T=UU#k##k#UU=T#'],
-        over: ['', '', '', '', '', '!!!!!!!!!!!!!!!!', '    ,,,  ,,,', '', '', ''] }
+        over: ['', '', '', '', '', '!!!!!!!!!!!!!!!!', ' ,,,,,  ,,,,, ', '', '', ''] }
     ]
   });
 })(typeof window !== 'undefined' ? window : globalThis);
