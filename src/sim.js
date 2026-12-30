@@ -111,7 +111,7 @@
   }
   function sunX(G) { const m = G.M.sun, p = m.period, u = (now(G.S) % (2 * p)) / p; const k = u < 1 ? u : 2 - u; return m.from + (m.to - m.from) * k; }
   function canPlace(G, c, it) {
-    const ch = tile(G, c); if (ch === '=') return true; if (ch === 'C') return it.k !== 'b';
+    const ch = tile(G, c); if (ch === '=') return true; if (ch === 'C') return it.k === 'n';
     if (STATIONS[ch]) return it.k === 'n' && !!TRANS[it.id + '|' + STATIONS[ch].verb]; return false;
   }
   function canTake(G, c, s) {
@@ -206,6 +206,8 @@
     let r = null, w = 1e9; for (const t of S.T) if (t.st === 'food' && t.pat < w) { const i = t.o.findIndex((q, j) => !t.g[j] && (!id || RECIPES[q].parts.indexOf(id) >= 0)); if (i >= 0) { w = t.pat; r = t.o[i]; } }
     return r || DM.recFor(M.menu, id ? [id] : []) || M.menu[0];
   }
+  // đồ đựng trống nhận phần đầu tiên mà khác loại (đĩa, tô, ly) thì báo là vừa đổi
+  function fits(G, d, id, x, y) { if (d.p.length || !d.v) return; const a = DM.vesFor(G.M.menu, [], d.v), b = DM.vesFor(G.M.menu, [id], d.v); if (a !== b) ev(G.S, 'doi', x, y, b); }
   function apply(G, p, r, c) {
     const S = G.S, M = G.M, x = c >= 0 ? cx(c) : p.x, y = c >= 0 ? cy(c) : p.y, h = p.h, ch = tile(G, c);
     switch (r.a) {
@@ -217,7 +219,7 @@
       case 'putcut': setSlot(S, c, by(p, h), p.i); p.h = null; p.work = c; ev(S, 'put', x, y); break;
       case 'crate': p.h = by(p, { k: 'n', id: r.id }); p.st.take++; ev(S, 'take', x, y, r.id); break;
       case 'back': p.h = null; ev(S, 'put', x, y); break;
-      case 'crateadd': h.p.push(r.id); by(p, h); joined(G, p, h, x, y); break;
+      case 'crateadd': fits(G, h, r.id, x, y); h.p.push(r.id); by(p, h); joined(G, p, h, x, y); break;
       case 'plate': { const s = S.slots[c]; if (ch === 'U') s.c--; else if (s.n < 90) s.n--; p.h = by(p, { k: 'd', p: [], v: pickVes(G) }); ev(S, 'plate', x, y); break; }
       case 'plateadd': { const s = S.slots[c]; if (ch === 'U') s.c--; else if (s.n < 90) s.n--; p.h = by(p, { k: 'd', p: [h.id], by: h.by, v: pickVes(G, h.id) }); joined(G, p, p.h, x, y); break; }
       case 'plateback': { const s = S.slots[c] || (S.slots[c] = { n: 0, d: 0, c: 0, pr: 0 }); if (ch === 'U') s.c++; else if (s.n < 90) s.n++; p.h = null; ev(S, 'plate', x, y); break; }
@@ -227,8 +229,8 @@
       case 'put': { setSlot(S, c, by(p, h), p.i); p.h = null; if (STATIONS[ch] && STATIONS[ch].cook) { p.st.cook++; ev(S, 'cook', x, y, ch); } else ev(S, 'put', x, y); pipe(G, c); break; }
       case 'cui': p.h = null; addCui(G, c, p); break;
       case 'swap': { const it = takeFrom(S, c); setSlot(S, c, by(p, h), p.i); p.h = by(p, it); ev(S, STATIONS[ch] && STATIONS[ch].cook ? 'cook' : 'put', x, y, ch); ev(S, 'swap', x, y, p.i); break; }
-      case 'join': { const d = S.slots[c].it; d.p.push(h.id); d.by |= h.by; by(p, d); p.h = null; joined(G, p, d, x, y); break; }
-      case 'scoop': { const s = S.slots[c], it = s.it; h.p.push(it.id); h.by |= it.by; by(p, h); if (it.n > 1) it.n--; else clearSlot(S, c); joined(G, p, h, x, y); break; }
+      case 'join': { const d = S.slots[c].it; fits(G, d, h.id, x, y); d.p.push(h.id); d.by |= h.by; by(p, d); p.h = null; joined(G, p, d, x, y); break; }
+      case 'scoop': { const s = S.slots[c], it = s.it; fits(G, h, it.id, x, y); h.p.push(it.id); h.by |= it.by; by(p, h); if (it.n > 1) it.n--; else clearSlot(S, c); joined(G, p, h, x, y); break; }
       case 'pour': { const d = S.slots[c].it; h.p.forEach(q => d.p.push(q)); d.by |= h.by; h.p = []; h.by = 1 << p.i; joined(G, p, d, x, y); if (matchRecipe(M, d.p)) { S.slots[c].it = h; p.h = d; } break; }   // gộp vừa đủ món thì cầm món, để đĩa trống lại quầy
       case 'stack': S.slots[c].it.n += h.n; if (h.l) S.slots[c].it.l = (S.slots[c].it.l || 0) + h.l; p.h = null; ev(S, 'plate', x, y); break;
     }

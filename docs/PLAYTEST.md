@@ -123,3 +123,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Xôi đậu xanh nay dùng xôi vàng giống nguyên liệu trên phiếu.
 - Gạo sống chìm dưới nước, cơm chín phồng khỏi miệng nồi. Thịt nướng giữ màu sống lâu hơn. Đá bào thấy rõ trong máy xay.
 - Bếp mất điện và thiết bị trong vùng tối bớt đen. Mũi tên chỉ dẫn không che bếp ở hàng trên.
+
+### Ba điện thoại ở 16-2, 16-4, 16-3n và điện thoại dọc ở 5-3, 12-2
+- Chỉ dẫn từng lặp mãi "để xuống, cầm lên" khi thớt hay bếp kẹt. Nay chỉ vào thứ đang chiếm chỗ, chuyển sang món khác làm được, hoặc nói rõ lúc này chưa có bếp đó (toa 5-3).
+- Đĩa không còn nằm được trên thớt qua đường đổi đồ.
+- Đĩa trống nhận món cần ly, tô thì báo "Đổi sang ly" thay vì lặng lẽ biến hình.
+- Ly chỉ có sữa: đầy hơn, có vệt xanh như hộp sữa. Xoài vẽ lại thành trái dài má đỏ.
+- Câu chữ: "xoài xay" thay cho "xoài chín", "chồng ly", "bồn có đồ sạch". Thông báo đỏ mới thay thông báo cũ, không đè nhau. Khung chỉ dẫn thu về một dòng và tránh bàn có khách.
