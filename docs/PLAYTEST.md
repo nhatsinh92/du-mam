@@ -136,3 +136,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Hết quầy trống thì chỉ cách đổi đồ để làm tiếp. Không còn chỉ vào ô quầy trong góc mà không ai đứng tới được.
 - `node tools/coach4.js 4`: tổng điểm 36 màn từ 25722 lên 33726, từ 8 màn kẹt còn 0.
 - Bong bóng món ghi số bàn khi có bàn ngay phía trên, và không nằm dưới phiếu. Đứng cạnh quầy vẫn ném dọc theo quầy được.
+
+### Hoạt cảnh tay làm bếp
+- Cắt: trước có hai con dao (một trên tay, một tự chặt trên thớt). Nay chỉ một, tay vươn ra thớt cầm dao, tay kia giữ đồ. Rửa đĩa cũng vậy.
+- Dập lửa có bình chữa cháy, cạo đồ khét có cái sạn. Trước đây làm tay không.
+- Đồ bay một nhịp ngắn giữa tay và quầy, bếp, bàn thay vì hiện ra tức thì.
+- Khung chỉ dẫn vàng ẩn đi trong lúc đang cắt, rửa để thấy động tác.
