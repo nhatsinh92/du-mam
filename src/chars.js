@@ -183,14 +183,22 @@
   DM.guest = (c, x, y, o) => {
     const s = o.seed, ty = o.type, old = ty === 'slow', sk = SK[s % 4], cl = ty === 'vip' ? '#3B4C66' : ty === 'group' ? '#FDFDFB' : old ? '#C79A6B' : ty === 'ship' ? '#2BB673' : CL[(s >> 2) % 8], hr = old ? '#ECE6DF' : HR[(s >> 5) % 5], st = (s >> 8) % 6, mad = o.q < .3, t = o.t, cap = CL[(s >> 4) % 8], girl = !old && (st === 1 || st === 2 || st === 5);
     const hat = !ty && ((s * 7) >> 3) % 9 < 5 && HAT[DM.gth], flat = hat && !/phodem|cungtrang|thuycung|vutru|xuong|rung/.test(DM.gth);
-    c.save(); c.translate(x + (mad ? sin(t * 26) * 1.2 : 0), y + (o.legs ? -abs(cos(t * 14)) * 2.4 : 0)); if (o.k) c.scale(o.k, o.k);
+    const kid = !ty && !hat && (s >> 9) % 6 === 0, fat = [.88, 1, 1.17][(s >> 3) % 3];   // dáng người: gầy, vừa, tròn; thỉnh thoảng có em bé
+    c.save(); c.translate(x + (mad ? sin(t * 26) * 1.2 : 0), y + (o.legs ? -abs(cos(t * 14)) * 2.4 : 0) + (kid ? 3 : 0)); if (o.k) c.scale(o.k, o.k); if (kid) c.scale(.84, .84);
     if (o.legs) for (const k of [-1, 1]) { const w = sin(t * 14) * 5 * k; limb(c, k * 4.6, 8, k * 4.6 + w * .7, 14 - Math.max(0, w) * .6, '#4A4560', 4.6); el(c, k * 4.6 + w + 1, 17 - Math.max(0, w) * .6, 5, 3.2, '#3B3040', 2); }
     if (st === 1 && !old) vol(c, 'M-14.6 -20Q-18 -2 -11 1L11 1Q18 -2 14.6 -20Z', hr, 2.4, .8);
-    vol(c, GB, cl, 2.5, .9);
+    c.save(); c.scale(fat, 1); vol(c, GB, cl, 2.5, .9);
     if (ty === 'ship') { ln(c, 0, -7, 0, 12, 'rgba(10,70,45,.55)', 1.8); for (const k of [-13.4, 5.4]) ln(c, k, 4, k + 8, 4, '#EFFFE9', 3); } else if (ty === 'vip') { pl(c, [-6, -7, 0, 3, 6, -7], '#fff', 1.7); pl(c, [-2, -5, 2, -5, 1.4, 1, 2.6, 8, 0, 11, -2.6, 8, -1.4, 1], '#E0474B', 1.5); } else if (ty === 'group') { pl(c, [-9, -7, 9, -7, 0, 4], '#E0474B', 1.8); dot(c, 0, 3.4, 2, '#E0474B'); } else if (old) { ln(c, 0, -6, 0, 12, 'rgba(90,50,30,.6)', 1.6); for (const k of [0, 5, 10]) dot(c, 2, k, 1, INK); } else if ((s >> 6) % 3 === 0) for (const k of [0, 5, 10]) ln(c, -13.6, k, 13.6, k, 'rgba(255,255,255,.55)', 2); else if ((s >> 6) % 3 === 1) { pl(c, [-6, -7, 0, -1, 6, -7], '#fff', 1.6); } else { arc(c, 0, -8, 6, .4, 2.74, 'rgba(60,20,40,.4)', 2); DM.star(c, 0, 5, 3.4, '#FFF3DC'); }
-    // tay đặt trên bàn, lúc ăn thì cầm đũa đưa lên
-    if (!o.legs) { const u = o.eat ? abs(sin(t * 5)) : 0, bang = mad ? abs(sin(t * 13)) * 4 : 0; for (const k of [-1, 1]) { const hy = 9 - bang - (k > 0 ? u * 11 : 0), hx = k * (13 - (k > 0 ? u * 6 : 0)); if (o.eat && k > 0) { ln(c, hx + 2, hy + 4, hx - 5, hy - 9, INK, 3.4); ln(c, hx + 2, hy + 4, hx - 5, hy - 9, '#D9A25A', 1.7); } el(c, hx, hy, 3.7, 3.4, sk, 2); } }
-    c.translate(0, -18 + sin(t * 2 + s) * .7); c.rotate(o.eat ? sin(t * 5) * .05 : sin(t * 1.3 + s) * .03);
+    c.restore();
+    // tay áo + bàn tay: vẫy gọi món, chống cằm khi chờ lâu, đập bàn khi giận, cầm đũa khi ăn, vung vẩy khi đi
+    const sx = 12.4 * fat, arm = (k, hx, hy, bx, by) => { limb(c, k * sx, -1.5, hx, hy, sh(cl, k < 0 ? -.1 : .04), 5.2, bx, by); el(c, hx, hy, 3.7, 3.5, sk, 2); }, lateArm = [];
+    if (o.legs) { const w = sin(t * 14) * 5; for (const k of [-1, 1]) arm(k, k * (sx + 3.6), 8 - w * k * .8, k * 2, 0); }
+    else if (o.eat) { const u = abs(sin(t * 5)); arm(-1, -12, 10, -4, 2); const hx = 13 - u * 5, hy = 9 - u * 9; ln(c, hx + 2, hy + 4, hx - 5, hy - 9, INK, 3.4); ln(c, hx + 2, hy + 4, hx - 5, hy - 9, '#D9A25A', 1.7); arm(1, hx, hy, 4, 3); }
+    else if (mad) { const b = abs(sin(t * 13)) * 5; arm(-1, -13, 9 - b, -4, 0); arm(1, 13, 9 - b, 4, 0); }
+    else if (o.call) { const k = o.call < 0 ? -1 : 1; arm(-k, -k * 12, 10, -k * 4, 2); lateArm.push(() => { const w = sin(t * 9) * 4, hx = k * (21 + w), hy = -17 - abs(w) * .3; arm(k, hx, hy, k * 5, 5); for (const [C, W, L] of [[INK, 3.6, 6.4], [sk, 1.8, 6]]) for (const q of [-2.2, 0, 2.2]) ln(c, hx + q, hy - 2.6, hx + q * 1.5, hy - L, C, W); }); }
+    else if (o.q < .6) { arm(-1, -11 + sin(t * 7) * 1.2, 10, -4, 2); lateArm.push(() => arm(1, 10, -7.4, 5, 5)); }
+    else { arm(-1, -12, 10, -4, 2); arm(1, 12, 10, 4, 2); }
+    c.save(); c.translate(0, -18 + sin(t * 2 + s) * .7); c.rotate(o.eat ? sin(t * 5) * .05 : sin(t * 1.3 + s) * .03);
     if (st === 2 && !old) for (const k of [-1, 1]) { vol(c, E(k * 15.4, 4, 4.8, 7), hr, 2.3, .6); dot(c, k * 14.4, -2.6, 2.3, cap); } if (st === 5 && !old && !hat) { vol(c, E(0, -17, 7, 6), hr, 2.4, .6); dot(c, 0, -12.6, 2.4, cap); }
     for (const k of [-1, 1]) el(c, k * 13.4, 2, 2.8, 3.2, sk, 2); vol(c, GH, sk, 2.5, .9); if (mad) { c.globalAlpha = .26; c.fillStyle = '#E02B2B'; c.fill(P(GH)); c.globalAlpha = 1; }
     // mặt
@@ -203,6 +211,6 @@
     if (ty === 'ship') { vol(c, 'M-16.4 -1Q-18 -20 0 -20.6Q18 -20 16.4 -1Q13 1 11.6 -3Q8 -7.6 0 -7.6Q-8 -7.6 -11.6 -3Q-13 1 -16.4 -1Z', '#2BB673', 2.6, .9); ln(c, -6, -19, -4.6, -8.4, '#EFFFE9', 3); ln(c, 6, -19, 4.6, -8.4, '#EFFFE9', 3); }
     if (hat) hat(c, (s >> 3) % 12);
     if ((s >> 7) % 5 === 0 || ty === 'vip' && s % 2) { for (const k of [-1, 1]) { c.beginPath(); c.arc(k * e, y0, 4.4, 0, TAU); c.fillStyle = ty === 'vip' ? 'rgba(30,34,50,.88)' : 'rgba(220,242,255,.3)'; c.fill(); c.lineWidth = 1.7; c.strokeStyle = INK; c.stroke(); ln(c, k * e - 2, y0 - .6, k * e - .4, y0 - 2.2, 'rgba(255,255,255,.85)', 1.2); } ln(c, -1, y0 - .6, 1, y0 - .6, INK, 1.7); }
-    if (mad) for (const k of [-1, 1]) { const a = (t * 1.7 + (k > 0 ? .5 : 0)) % 1; c.globalAlpha = (1 - a) * .8; dot(c, k * (15 + a * 8), -9 - a * 6, 2.4 + a * 2.6, '#fff'); } c.globalAlpha = 1; c.restore();
+    if (mad) for (const k of [-1, 1]) { const a = (t * 1.7 + (k > 0 ? .5 : 0)) % 1; c.globalAlpha = (1 - a) * .8; dot(c, k * (15 + a * 8), -9 - a * 6, 2.4 + a * 2.6, '#fff'); } c.globalAlpha = 1; c.restore(); lateArm.forEach(f => f()); c.restore();
   };
 })(window);

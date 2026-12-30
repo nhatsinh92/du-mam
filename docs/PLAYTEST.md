@@ -99,3 +99,8 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Đã sửa, lỗi cũ: chủ phòng tải lại trang giữa ván thì trạm không chuyển phím của người thứ ba tới chủ mới, nhân vật người đó đứng im. `peertest` nay kiểm tra việc này.
 - Chữ tên và bảng giờ vàng to hơn trên máy bé. Cảnh ngoài tối theo màn tối, đèn trôi toả hồng, thuyền đậu đầu dòng. Ca đêm chỉ tối nền, người và món giữ màu.
 - Chưa làm: thuyền 14-3 gần như không đổi điểm (+7 ±13); nguyên liệu trên phiếu còn bé trên iPhone SE; 16-2 đến 16-5 và ca đêm thế giới 16 chưa chơi thử nhiều máy.
+
+### Luật đĩa và hình món dở dang
+- Đồ đã nấu chín, chiên, nướng, hấp, xay phải có đĩa, tô hoặc ly mới lấy được. Đồ sống và đồ cắt vẫn cầm tay.
+- Đĩa đã đủ phần nằm trên quầy có dấu xanh. Đĩa còn thiếu không còn vẽ giống một món hoàn chỉnh của quán khác.
+- Thịt, trứng, tôm, trân châu đổi màu dần theo lượng đã chín. Khách vẫy tay gọi món, chống cằm khi chờ lâu, đập bàn khi giận.
