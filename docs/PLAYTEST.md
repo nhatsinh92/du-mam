@@ -207,3 +207,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Phao cứu sinh trên phà, ô thông gió trên nóc toa không còn bị cắt nửa ở mép dưới.
 - Soi lại 24 màn đang chơi, bảng kết quả, danh sách map, bảng giới thiệu trên máy ngang và dọc.
 - Phòng 4 máy, hai tiếng, chơi trọn 11-6.
+
+### Ca đêm có đèn, sàn trơn đúng chất
+- Ca đêm thêm dây đèn tròn dọc mái, quầng sáng ấm ở bàn khách (bàn có khách sáng hơn) và ở bếp đang nấu; lớp phủ xanh lên người và món nhạt bớt cho dễ nhìn.
+- Đổi gió "Sàn dầu mỡ" trước đây vẽ thành sàn băng. Giờ là dầu vàng loang, vẫn thấy gạch. Sàn mới lau ở 12-3, 16-4 là vệt nước; băng chỉ còn ở Đỉnh Mây và Giao Thừa. Câu giới thiệu cũng nói đúng: dầu mỡ, sàn ướt hay băng.
+- Đóng vai người mới mở 1-1 lần đầu, chỉ làm theo dòng chữ: ghi món lúc 3 giây, bưng đĩa đầu lúc 13 giây.
+- Phòng 4 máy, hai tiếng, chơi trọn 12-3.

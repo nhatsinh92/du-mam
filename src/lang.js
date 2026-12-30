@@ -555,6 +555,8 @@ Lửa lan sang bếp bên cạnh. Chạm vào bếp cháy để dập.|Fire spre
 Bước vào cổng để sang cổng cùng màu.|Step into a portal to come out of the one with the same colour.
 Bỏ đồ vào ống, đồ chui ra ở ống cùng số.|Put things in a tube and they come out of the tube with the same number.
 Sàn băng trơn: đi tới sẽ trượt quá đà, dội vào bàn để dừng.|Ice is slippery: you slide past your spot, so stop against a table.
+Sàn vừa lau còn ướt: đi tới sẽ trượt quá đà, dội vào bàn để dừng.|The floor was just mopped: you keep sliding, so bump into a counter to stop.
+Dầu mỡ đổ khắp sàn: đi tới sẽ trượt quá đà, dội vào bàn để dừng.|Oil all over the floor: you keep sliding, so bump into a counter to stop.
 Mũi tên trên sàn đẩy người đi theo.|Floor arrows push you along.
 Băng chuyền chở đồ sang ô kế tiếp.|Conveyors carry things to the next spot.
 Mũi tên đôi là lối một chiều.|Double arrows are one-way.
