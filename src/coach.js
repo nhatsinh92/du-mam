@@ -37,7 +37,7 @@
   /* Chia việc: người tay không số thứ tự nhỏ hơn nhận việc trước, mình nhận việc kế. Đồ bạn đang cầm coi như có người lo. Ai đứng im quá 4 giây thì thôi chờ người đó. */
   let EX = null;
   function team(G, i, m, R) {
-    const S = G.S, p = S.P[i]; if (S.n < 2 || S.P.length < 2) return coach(G, i, m, R); const ex = { c: {}, q: {} }; S.P.forEach((q, j) => { if (j !== i && q.h) { if (q.h.k === 'n') ex.q[q.h.id] = (ex.q[q.h.id] || 0) + 1; else if (q.h.k === 'd') { (ex.d || (ex.d = [])).push(q.h.p); } } });
+    const S = G.S, p = S.P[i]; if (S.P.length < 2) return coach(G, i, m, R); const ex = { c: {}, q: {} }; S.P.forEach((q, j) => { if (j !== i && q.h) { if (q.h.k === 'n') ex.q[q.h.id] = (ex.q[q.h.id] || 0) + 1; else if (q.h.k === 'd') { (ex.d || (ex.d = [])).push(q.h.p); } } });
     m.tm = m.tm || []; S.P.forEach((q, j) => { if (j === i || q.bot) return; const u = m.tm[j] || (m.tm[j] = { x: q.x, y: q.y, k: S.tick, m: {} }); if (q.h || q.work >= 0 || Math.hypot(u.x - q.x, u.y - q.y) > .4) { u.x = q.x; u.y = q.y; u.k = S.tick; } });
     EX = ex; try {
       if (!p.h && p.work < 0) for (let j = 0; j < i; j++) { const q = S.P[j], u = m.tm[j]; if (!u || q.h || q.work >= 0 || q.stun > 0 || S.tick - u.k > 120) continue; const a = coach(G, j, u.m, null); if (!a) continue; if (a.q) ex.q[a.q] = (ex.q[a.q] || 0) + 1; else if (a.f) ex.f = a.f; else if (a.c >= 0) { const s = S.slots[a.c]; if (s && s.it || DM.tile(G, a.c) === 'k') ex.c[a.c] = 1; else if ('DU'.includes(DM.tile(G, a.c))) ex.pl = (ex.pl || 0) + 1; } }

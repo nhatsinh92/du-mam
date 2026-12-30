@@ -166,3 +166,8 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Bong bóng của đồng đội che đầu bếp của mình: dịch sang bên.
 - Bảng tạm dừng: công thức có thêm hình thành phẩm từng bước (gạo → cơm).
 - Đầu bếp đứng rảnh và lúc ăn mừng có cử chỉ riêng từng người.
+
+### Người bạn được mời
+- Mở link giữa ván mà phòng chưa đủ 4 người và không có bot thì trước đây phải ngồi xem tới hết ván. Giờ vào bếp luôn, có hướng dẫn và nhắc luật của màn. Độ đông khách và mốc sao giữ như lúc mở quán.
+- Thử 2 máy mở quán, 2 máy vào muộn, 1 máy thoát: điểm và trạng thái các máy khớp nhau tới bảng kết quả.
+- Khách reo mừng khi món vừa tới bàn.

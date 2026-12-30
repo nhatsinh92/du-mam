@@ -56,13 +56,16 @@
   }
 
   // ---------- trạng thái ----------
+  const newP = (i, p, st) => ({ i, name: p.name || 'P' + (i + 1), ch: p.ch || 0, bot: p.bot ? 1 : 0, x: st[0] + .5, y: st[1] + .5, fx: 0, fy: 1, vx: 0, vy: 0, h: null, d: 0, dcd: 0, stun: 0, work: -1, tgt: -1, scd: 0, say: null, sayT: 0, tp: -1, jp: 0, jt: 0, ba: 0, bb: 0, mv: 0, st: { cut: 0, serve: 0, order: 0, wash: 0, dist: 0, scare: 0, burn: 0, thr: 0, cat: 0, shout: 0, trash: 0, hit: 0, cook: 0, fall: 0, fire: 0, take: 0 } });
+  /* người vào giữa ván: thêm đầu bếp mới. S.n (độ đông khách, mốc sao) giữ như lúc mở quán, có người phụ thì dễ thở hơn */
+  function addP(G, p) { const S = G.S, i = S.P.length; if (i >= 4) return -1; let st = G.M.starts[i % G.M.starts.length]; if (solid(G, st[1] * W + st[0])) { const q = S.P.find(q => !solid(G, cellAt(q.x, q.y))) || S.P[0]; st = [Math.floor(q.x), Math.floor(q.y)]; } S.P.push(newP(i, p, st)); ev(S, 'vao', st[0] + .5, st[1] + .5, i); return i; }
   function create(map, opt) {
     const M = map.M || compile(map), n = opt.players.length, S = {
       map: map.id, tick: 0, seed: (opt.seed || 1) >>> 0, n, time: map.time || 180, pre: opt.pre === undefined ? 3 : opt.pre, over: 0, score: 0, streak: 0, best: 0,
       served: 0, full: 0, left: 0, ph: 0, sw: 0, rain: 0, P: [], slots: {}, T: [], floor: [], fly: [], gates: M.gates.map(() => 0), cr: {}, spawnT: 1.2, waveI: 0, ev: [], evn: 0, stash: {}, last: [], fid: 1, mk: M.thief ? M.thief.from.map(([x, y], i) => ({ st: 0, x: x + .5, y: y + .5, hx: x + .5, hy: y + .5, c: -1, it: null, t: (M.thief.first || 13) + i * (M.thief.every || 20) / M.thief.from.length })) : []
     };
     const G = { M, S };
-    opt.players.forEach((p, i) => { const st = M.starts[i % M.starts.length]; S.P.push({ i, name: p.name || 'P' + (i + 1), ch: p.ch || 0, bot: p.bot ? 1 : 0, x: st[0] + .5, y: st[1] + .5, fx: 0, fy: 1, vx: 0, vy: 0, h: null, d: 0, dcd: 0, stun: 0, work: -1, tgt: -1, scd: 0, say: null, sayT: 0, tp: -1, jp: 0, jt: 0, ba: 0, bb: 0, mv: 0, st: { cut: 0, serve: 0, order: 0, wash: 0, dist: 0, scare: 0, burn: 0, thr: 0, cat: 0, shout: 0, trash: 0, hit: 0, cook: 0, fall: 0, fire: 0, take: 0 } }); });
+    if (opt.n) S.n = opt.n; opt.players.forEach((p, i) => { const st = M.starts[i % M.starts.length]; S.P.push(newP(i, p, st)); });
     M.tables.forEach(() => S.T.push({ st: 'empty', t: 0, pat: 0, pm: 1, o: [], g: [], type: '', paid: 0, dn: 0 }));
     if (map.cui) { S.cui = {}; M.phases.forEach(q => { for (let c = 0; c < W * H; c++) if (woodCh(q.grid[c])) S.cui[c] = map.cui0 === undefined ? map.cui : map.cui0; }); }
     const Ds = []; const g = M.phases[0].grid; for (let c = 0; c < W * H; c++) if (g[c] === 'D') Ds.push(c);
@@ -241,7 +244,7 @@
 
   function serve(G, p, ti, i) {
     const S = G.S, t = S.T[ti], d = p.h, r = RECIPES[t.o[i]], tb = G.M.tables[ti];
-    let nb = 0; for (let k = 0; k < S.n; k++) if (d.by >> k & 1) nb++;
+    let nb = 0; for (let k = 0; k < S.P.length; k++) if (d.by >> k & 1) nb++;
     const pay = Math.round(r.price * (S.n > 1 ? 1 + .1 * Math.min(3, nb - 1) : 1.1)); t.g[i] = 1; const sm = G.M.map.sync && t.o.length > 1; if (sm && t.g.filter(v => v).length === 1) t.sy = G.M.map.sync; const ht = hotDish(G), hx = ht && ht.r === t.o[i] ? pay : 0, gx = lit(G, ti) ? Math.round(pay * .6) : 0; t.paid += pay; S.score += pay + hx + gx; S.served++; p.st.serve++; t.pat = Math.min(t.pm, t.pat + t.pm * .22);
     p.h = null; if (!G.M.map.dirty) { /* đĩa tự biến mất khi khách ăn xong */ } else if (tb.ship) returnPlate(G); else t.dn++;
     ev(S, 'serve', tb.x + tb.w / 2, tb.y + .5, pay, nb); if (hx) ev(S, 'hot', tb.x + tb.w / 2, tb.y + .5, hx); if (gx) ev(S, 'glow', tb.x + tb.w / 2, tb.y + .5, gx);
@@ -310,7 +313,7 @@
   }
 
   function shout(G, p, call) {
-    const S = G.S, M = G.M; if (!call && p.tgt >= 0 && tile(G, p.tgt) === 'k' && S.n > 1) { const ti = M.tableAt[p.tgt], t = S.T[ti]; if (t.st === 'food') { t.cl = t.cl === p.i + 1 ? 0 : p.i + 1; ev(S, 'claim', p.x, p.y, ti, p.i); if (t.cl) { p.say = ['mine', ti]; p.sayT = 1.8; } return; } } if (p.scd > 0) return; p.scd = 7; p.st.shout++; let say = null, w = 9;
+    const S = G.S, M = G.M; if (!call && p.tgt >= 0 && tile(G, p.tgt) === 'k' && S.P.length > 1) { const ti = M.tableAt[p.tgt], t = S.T[ti]; if (t.st === 'food') { t.cl = t.cl === p.i + 1 ? 0 : p.i + 1; ev(S, 'claim', p.x, p.y, ti, p.i); if (t.cl) { p.say = ['mine', ti]; p.sayT = 1.8; } return; } } if (p.scd > 0) return; p.scd = 7; p.st.shout++; let say = null, w = 9;
     for (const c in S.slots) { const s = S.slots[c]; if (s.fire) say = ['fire']; }
     if (!say) S.T.forEach((t, i) => { const q = t.pat / t.pm; if ((t.st === 'order' || t.st === 'food') && q < .3 && q < w) { w = q; say = ['hurry', i]; } });
     if (!say) S.T.forEach((t, i) => { if (!say && t.st === 'order') say = ['order', i]; });
@@ -512,6 +515,6 @@
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
-  Object.assign(DM, { facing, aimEnd, gateWin, fuel, cold, roomCui, woodCh, HZ, DT, W, H, compile, create, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, phaAt, docked, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { facing, aimEnd, gateWin, fuel, cold, roomCui, woodCh, HZ, DT, W, H, compile, create, addP, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, phaAt, docked, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);
