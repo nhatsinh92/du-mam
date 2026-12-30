@@ -93,3 +93,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Cơ chế yếu đã chỉnh: 13-2 xe jeep dày hơn, 13-6 gió và cát, 10-6 hai dòng nước, 15-4 vỉ nướng nằm ngoài hiên, 11-3 suối hai hàng. Đo bằng `tools/effect.js` với 2 bot, 24 ván: 10-6 nước -25%, 13-6 gió -22%, 15-4 mưa -9%; xe jeep và cát vẫn chỉ -1 đến -2% vì bot né giỏi.
 - 10-6 cho khách kiên nhẫn hơn: trước đó đội 1 đến 2 người nghẽn ở tải rất thấp.
 - 11-4 có cửa đá thật; bánh phở và bún sống vẽ lại; ca đêm giữ quầy sáng để đọc được đồ.
+
+### Phòng 4 điện thoại (thế giới 14, 16)
+- Đã sửa: màn kết quả 4 người che nút trên máy ngang; khách khoá máy thì bot cầm thay sau 4 giây, mở lại là trả ghế; quá 20 giây ghế nhường cho người mới vào; trùng tên thành "Lan 2"; hai nhân vật cuối bị máy khách hiện sai; mở lại game không kèm link có nút "Quay lại phòng".
+- Đã sửa, lỗi cũ: chủ phòng tải lại trang giữa ván thì trạm không chuyển phím của người thứ ba tới chủ mới, nhân vật người đó đứng im. `peertest` nay kiểm tra việc này.
+- Chữ tên và bảng giờ vàng to hơn trên máy bé. Cảnh ngoài tối theo màn tối, đèn trôi toả hồng, thuyền đậu đầu dòng. Ca đêm chỉ tối nền, người và món giữ màu.
+- Chưa làm: thuyền 14-3 gần như không đổi điểm (+7 ±13); nguyên liệu trên phiếu còn bé trên iPhone SE; 16-2 đến 16-5 và ca đêm thế giới 16 chưa chơi thử nhiều máy.
