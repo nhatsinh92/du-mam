@@ -41,7 +41,7 @@
   tr('melon_c', 'blend', 'melon_j', 3); tr('mango_c', 'blend', 'mango_j', 3); tr('coffee', 'blend', 'coffee_b', 4); tr('ice', 'blend', 'ice_c', 2.5);
   // vessel: đĩa | tô | ly (chỉ khác hình)
   const R = {
-    dua: { name: 'Dưa hấu đĩa', v: 'dia', parts: ['melon_c'] },
+    dua: { name: 'Đĩa dưa hấu', v: 'dia', parts: ['melon_c'] },
     goi: { name: 'Gỏi vườn', v: 'dia', parts: ['herb_c', 'tomato_c'] },
     bmtrung: { name: 'Bánh mì trứng', v: 'dia', parts: ['bread', 'egg_f'] },
     bmthit: { name: 'Bánh mì thịt nướng', v: 'dia', parts: ['bread', 'pork_g', 'herb_c'] },
@@ -56,7 +56,7 @@
     goicuon: { name: 'Gỏi cuốn', v: 'dia', parts: ['paper', 'shrimp_b', 'herb_c'] },
     lau: { name: 'Lẩu tôm', v: 'to', parts: ['broth', 'shrimp_b', 'herb_c', 'tomato_c'] },
     cahap: { name: 'Cá hấp hành', v: 'dia', parts: ['fish_h', 'onion_c'] },
-    cakhoai: { name: 'Cá khoai chiên', v: 'dia', parts: ['fish_f', 'fries'] },
+    cakhoai: { name: 'Cá chiên khoai tây', v: 'dia', parts: ['fish_f', 'fries'] },
     khoai: { name: 'Khoai chiên', v: 'dia', parts: ['fries'] },
     banhbao: { name: 'Bánh bao', v: 'dia', parts: ['bao'] },
     xoiga: { name: 'Xôi gà', v: 'dia', parts: ['rice_h', 'chicken_f'] },
@@ -90,6 +90,9 @@
   const recFor = (menu, parts, v) => { const ok = q => parts.every(p => R[q].parts.indexOf(p) >= 0); return v && R[v] && menu.indexOf(v) >= 0 && ok(v) ? v : menu.find(ok); };
   const vesFor = (menu, parts, v) => { const r = recFor(menu, parts, v); return r ? R[r].v : 'dia'; };
   const VERB_TILE = { cut: 'C', boil: 'P', fry: 'N', grill: 'G', steam: 'H', blend: 'X' };
-  Object.assign(DM, { CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, VES, vesOf, vesKinds, vesFor, recFor });
+  // động từ đúng với từng thứ: bột thì nhào, cà phê thì pha phin, cá thì khứa, gà thì chặt
+  const VB = { cut: 'cắt', boil: 'nấu', fry: 'chiên', grill: 'nướng', steam: 'hấp', blend: 'xay' }, VB1 = { 'dough|cut': 'nhào', 'fish|cut': 'khứa', 'chicken|cut': 'chặt', 'coffee|blend': 'pha' };
+  const verbVi = (id, v) => VB1[rawOf(id) + '|' + v] || VB[v] || 'nấu';
+  Object.assign(DM, { verbVi, CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, VES, vesOf, vesKinds, vesFor, recFor });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

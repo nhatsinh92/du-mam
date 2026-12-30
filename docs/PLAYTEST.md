@@ -146,3 +146,11 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 ### Màn kết quả trên điện thoại nhỏ cầm dọc
 - iPhone SE cầm dọc: hai nút cuối bảng kết quả từng bị cắt mất nửa dưới. Đã sửa, rà lại trang chủ, cài đặt, giới thiệu, tạm dừng, kết quả 4 người trên ba cỡ máy.
 - Cạo nồi khét và bình chữa cháy có tiếng riêng. Cá khứa có ba vết khứa rõ, phân biệt với cá sống cả khi không thấy màu.
+
+### Săn điểm vô lý
+- Bột thì nhào bằng tay (không chặt bằng dao), cà phê thì pha phin (không xay ra nước), cá thì khứa, gà thì chặt: chữ, hình và tiếng đều theo.
+- Món chín rồi bếp vẫn đỏ lửa nhỏ, nhìn là biết để lâu sẽ khét.
+- Khách ăn thì món vơi dần từ một bên, ly cạn dần. Ăn xong còn đúng tô, nồi lẩu, khay, ly vừa dùng; chồng đồ dơ có tô.
+- Phở đặc biệt bỏ trứng và bò viên (công thức không có), cá hấp chưa thêm hành thì không vẽ hành, vỏ bánh nướng là chén vỏ hở, bún trụng thành cuộn bún.
+- Đồ rơi có lá chuối lót. Khách trên phà từ khoang dưới lên, trên tàu từ toa bên sang. Khách không băng ngang mặt bàn khi có lối khác.
+- Tay bận mà chạm nồi khét: báo đặt đồ xuống trước. Dòng chỉ dẫn né hàng quầy. "Cá chiên khoai tây", "Đĩa dưa hấu", "Ống Hơi".

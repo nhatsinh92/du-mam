@@ -212,7 +212,7 @@
     const S = G.S, M = G.M, x = c >= 0 ? cx(c) : p.x, y = c >= 0 ? cy(c) : p.y, h = p.h, ch = tile(G, c);
     switch (r.a) {
       case 'order': { const t = S.T[r.ti]; t.st = 'food'; let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost; }); t.pm = (36 + .95 * cost) * patK(G, t); t.pat = t.pm; t.t = 0; t.by = p.i; p.st.order++; ev(S, 'order', x, y, r.ti, p.i); break; }
-      case 'clear': { const t = S.T[r.ti]; if (h) h.n += t.dn; else p.h = { k: 'b', n: t.dn }; if (t.ly) p.h.l = (p.h.l || 0) + Math.min(t.ly, t.dn); t.ly = 0; t.dn = 0; t.st = 'empty'; ev(S, 'clear', x, y, r.ti); break; }
+      case 'clear': { const t = S.T[r.ti]; if (h) h.n += t.dn; else p.h = { k: 'b', n: t.dn }; if (t.ly) p.h.l = (p.h.l || 0) + Math.min(t.ly, t.dn); if (t.to) p.h.to = (p.h.to || 0) + Math.min(t.to, t.dn); t.ly = t.to = 0; t.dn = 0; t.st = 'empty'; ev(S, 'clear', x, y, r.ti); break; }
       case 'serve': serve(G, p, r.ti, r.i); break;
       case 'lever': S.sw = S.sw ? 0 : 1; ev(S, 'lever', x, y); break;
       case 'work': p.work = c; break;
@@ -232,7 +232,7 @@
       case 'join': { const d = S.slots[c].it; fits(G, d, h.id, x, y); d.p.push(h.id); d.by |= h.by; by(p, d); p.h = null; joined(G, p, d, x, y); break; }
       case 'scoop': { const s = S.slots[c], it = s.it; fits(G, h, it.id, x, y); h.p.push(it.id); h.by |= it.by; by(p, h); if (it.n > 1) it.n--; else clearSlot(S, c); joined(G, p, h, x, y); break; }
       case 'pour': { const d = S.slots[c].it; h.p.forEach(q => d.p.push(q)); d.by |= h.by; h.p = []; h.by = 1 << p.i; joined(G, p, d, x, y); if (matchRecipe(M, d.p)) { S.slots[c].it = h; p.h = d; } break; }   // gộp vừa đủ món thì cầm món, để đĩa trống lại quầy
-      case 'stack': S.slots[c].it.n += h.n; if (h.l) S.slots[c].it.l = (S.slots[c].it.l || 0) + h.l; p.h = null; ev(S, 'plate', x, y); break;
+      case 'stack': S.slots[c].it.n += h.n; if (h.l) S.slots[c].it.l = (S.slots[c].it.l || 0) + h.l; if (h.to) S.slots[c].it.to = (S.slots[c].it.to || 0) + h.to; p.h = null; ev(S, 'plate', x, y); break;
     }
   }
   function joined(G, p, d, x, y) { const r = matchRecipe(G.M, d.p); ev(G.S, r ? 'dish' : 'join', x, y, r); }
@@ -464,7 +464,7 @@
       const tb = M.tables[i], X = tb.x + tb.w / 2, Y = tb.y + .5;
       if (t.st === 'walk') { t.t -= DT; if (t.t <= 0) { if (tb.ship) { let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost; }); t.pm = t.pat = (36 + .95 * cost) * patK(G, t); t.st = 'food'; ev(S, 'ship', X, Y, i); } else { t.st = 'order'; ev(S, 'sit', X, Y, i); } } }
       else if (t.st === 'order' || t.st === 'food') { const wet = S.rain && (tb.ship || over(G, tb.y * W + tb.x) === 's') ? 2 : lit(G, i) ? .15 : 1; const q0 = t.pat / t.pm; t.pat -= DT * wet; if (t.sy > 0) t.sy = Math.max(0, t.sy - DT); if (q0 >= .25 && t.pat / t.pm < .25) ev(S, 'cough', X, Y, i); if (t.pat <= 0 && tb.ship && M.map.pha) { ev(S, 'lo', X, Y, i); S.lo = (S.lo || 0) + 1; t.st = 'empty'; t.o = []; t.g = []; } else if (t.pat <= 0) { S.score = Math.max(0, S.score - (t.st === 'order' ? 5 : 10)); S.streak = 0; S.left++; ev(S, 'leave', X, Y, i, t.st === 'order' ? 5 : 10); const dn = t.dn; if (dn > 0) { t.st = 'dirty'; } else t.st = 'empty'; t.o = []; t.g = []; } }
-      else if (t.st === 'eat') { t.t -= DT; if (t.t <= 0) { t.st = M.map.dirty && !tb.ship ? 'dirty' : 'empty'; t.ly = t.o.filter(q => RECIPES[q].v === 'ly').length; ev(S, 'bye', X, Y, i); t.o = []; t.g = []; } }
+      else if (t.st === 'eat') { t.t -= DT; if (t.t <= 0) { t.st = M.map.dirty && !tb.ship ? 'dirty' : 'empty'; t.ly = t.o.filter(q => RECIPES[q].v === 'ly').length; t.to = t.o.filter(q => RECIPES[q].v === 'to').length; ev(S, 'bye', X, Y, i); t.o = []; t.g = []; } }
     });
   }
   function phaseStep(G, t) {

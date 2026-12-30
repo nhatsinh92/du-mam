@@ -1,7 +1,7 @@
 /* Thế giới 6: Xưởng Bánh */
 (function (root) {
   const DM = root.DM = root.DM || {}; (DM.WORLDS = DM.WORLDS || []).push({
-    id: 'xuong', name: 'Xưởng Bánh', theme: 'xuong', blurb: 'Băng chuyền chạy, ống hút kêu, lò đỏ rực. Coi chừng tay!', maps: [
+    id: 'xuong', name: 'Xưởng Bánh', theme: 'xuong', blurb: 'Băng chuyền chạy, ống hơi kêu, lò đỏ rực. Coi chừng tay!', maps: [
       // Một băng xuyên khối máy, lối bộ vòng dưới
       { id: '6-1', name: 'Băng Đầu Tiên', q: 'Món nào thả lên băng, món nào tự bưng?', menu: ['banhbao', 'cahap'], time: 180, party: 2, dirty: true, diff: .62, beltT: .4,
         over: ['', '', '', '', '     >>>>>'],
@@ -32,7 +32,7 @@
           '#Uk=k=k==k=k=kU#',
           '################'] },
       // Ba phòng nối đuôi bằng cửa so le, ống bắn đồ sang phòng khác
-      { id: '6-3', name: 'Ống Hút', q: 'Đi bộ thì xa, ống thì nhanh. Ai đứng đầu nhận?', menu: ['banhbao', 'cahap', 'trungthu'], time: 190, party: 2, dirty: true, diff: .68,
+      { id: '6-3', name: 'Ống Hơi', q: 'Đi bộ thì xa, ống thì nhanh. Ai đứng đầu nhận?', menu: ['banhbao', 'cahap', 'trungthu'], time: 190, party: 2, dirty: true, diff: .68,
         over: ['', '    1 1  3 3', '', '', '', '', '', '', '    2      2'],
         rows: [
           '################',

@@ -59,7 +59,7 @@
           '#...k..kk..k...#',
           '#DUU==#==#==UUT#'],
         over: ['', '', '', '', '', ' ssssssssssssss', ' s$ssssssssss$s', ' ssssssssssssss', ' ssssssssssssss', ''] },
-      { id: '15-5', name: 'Thang Cuốn', q: 'Hai băng thang cuốn chạy ngược nhau. Đi xuôi dòng, món nào vàng thì chạy trước?', menu: ['banhbao', 'xoiga', 'sinhtodua'], time: 210, party: 2, dirty: true, diff: .72, hot: 30, ship: 42,
+      { id: '15-5', name: 'Thang Cuốn', q: 'Hai băng thang cuốn chạy ngược nhau. Đi xuôi dòng, bàn nào sáng đèn vàng thì bưng trước!', menu: ['banhbao', 'xoiga', 'sinhtodua'], time: 210, party: 2, dirty: true, diff: .72, hot: 30, ship: 42,
         rows: [
           '################',
           '#opgCCHHHNN=dXX#',
