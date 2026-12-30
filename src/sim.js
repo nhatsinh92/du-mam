@@ -96,7 +96,7 @@
   }
   function canMerge(M, a, b) { let cur = a.slice(); for (const p of b) { if (!canJoin(M, cur, p)) return false; cur.push(p); } return true; }
   function matchRecipe(M, parts) { for (const r of M.menu) { const rp = RECIPES[r].parts; if (rp.length === parts.length && rp.every(p => parts.indexOf(p) >= 0)) return r; } return null; }
-  const needDish = it => it.k === 'n' && it.id === 'broth';
+  const needDish = DM.needDish;
   /* bếp củi (map có cui: số giây cháy của một khúc): nồi, chảo, vỉ, xửng phải còn củi mới cháy. Bếp trống thì than giữ nguyên, hết củi thì món ngưng chín và cũng khỏi khét */
   const woodCh = ch => ch === 'P' || ch === 'N' || ch === 'G' || ch === 'H';
   const fuel = (G, c) => G.S.cui ? G.S.cui[c] || 0 : 99, cold = (G, c) => !!G.S.cui && woodCh(tile(G, c)) && !(G.S.cui[c] > 0);
@@ -173,7 +173,7 @@
       if (h.k === 'd' && it.k === 'n') { if (ready(G, c, s) && canJoin(M, h.p, it.id)) return { a: 'scoop' }; if (!ready(G, c, s)) return { no: 'cooking' }; }
       if (h.k === 'd' && it.k === 'd' && h.p.length && it.p.length && canMerge(M, it.p, h.p)) return { a: 'pour' };
       if (h.k === 'b' && it.k === 'b' && h.n + it.n <= 8) return { a: 'stack' };
-      if (canTake(G, c, s) && canPlace(G, c, h)) return { a: 'swap' }; return { no: 'join' };
+      if (canTake(G, c, s) && canPlace(G, c, h)) return { a: 'swap' }; return { no: h.k === 'n' && s.done && needDish(it) ? 'dish' : 'join' };
     }
     return null;
   }
@@ -430,7 +430,7 @@
     }
   }
   function stations(G) {
-    const S = G.S, M = G.M, burn = M.map.burn || 9; 
+    const S = G.S, M = G.M, burn = (M.map.burn || 9) + 3; // thêm 3 giây để kịp đi lấy đĩa
     for (const k in S.slots) {
       const c = +k, s = S.slots[k]; if (!s.it && !s.fire) continue; const ch = tile(G, c), st = STATIONS[ch];
       if (s.fire) { s.ft = (s.ft || 0) + DT; if (M.fire && s.ft > 4.5) { s.ft = 0; for (const d of [1, -1, W, -W]) { const o = c + d; if (STATIONS[tile(G, o)] && STATIONS[tile(G, o)].burn && !(S.slots[o] && S.slots[o].fire) && !(S.wet && S.wet[o] > S.tick)) { const q = slot(S, o); q.fire = 1; q.burnt = q.it ? 1 : 0; if (q.it) q.it = { k: 'n', id: 'burnt', by: 0 }; ev(S, 'fire', cx(o), cy(o)); break; } } } continue; }

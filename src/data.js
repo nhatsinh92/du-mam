@@ -82,7 +82,10 @@
     }
     r.steps = steps; r.cost = cost; r.price = Math.round((8 + 4 * r.parts.length + 3 * steps) / 5) * 5;
   }
+  // món nấu bằng lửa hay xay ra nước thì nóng / lỏng: phải có đĩa, tô, ly mới lấy được. Đồ sống và đồ cắt thì cầm tay
+  const needDish = it => !!it && it.k === 'n' && !!MADE[it.id] && MADE[it.id].verb !== 'cut';
+  const VES = { dia: 'đĩa', to: 'tô', ly: 'ly' }, vesOf = (menu, id) => { const r = (menu || []).find(q => R[q].parts.indexOf(id) >= 0); return VES[r ? R[r].v : 'dia']; };
   const VERB_TILE = { cut: 'C', boil: 'P', fry: 'N', grill: 'G', steam: 'H', blend: 'X' };
-  Object.assign(DM, { CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE });
+  Object.assign(DM, { CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, vesOf });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);
