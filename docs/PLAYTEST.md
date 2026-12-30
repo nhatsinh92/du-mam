@@ -194,3 +194,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - 5-6 Khúc Cua: trong toa kín không còn "gió thổi", thay bằng tàu nghiêng với mũi tên trên sàn.
 - Vòng bóng lăn trong rạp xiếc có gờ sơn đỏ trắng, sân trường kẻ vôi, đồi cát có vệt bánh jeep, không còn vạch đường xe.
 - Phòng 4 máy, hai máy tiếng Việt và hai máy tiếng Anh, chơi trọn 16-3 tới bảng kết quả: 1.130 điểm, không lệch nhau.
+
+### Khách ăn đúng kiểu từng món
+- Trước đây khách nào cũng cầm đũa, kể cả uống trà đá hay ăn dưa hấu. Giờ bánh mì, bánh bao, dưa, gỏi cuốn ăn bằng tay; cơm, xôi, chè, bò kho dùng muỗng; bò né, cá khoai dùng nĩa; phở, bún, lẩu, gỏi dùng đũa; đồ uống thì ôm ly.
+- Tay khách vẽ đè lên mặt bàn, đưa từng miếng từ đĩa lên miệng.
+- Tài xế nhận đủ gói thì mừng, không còn ngồi nhai ở quầy giao.
+- Tiếng: phin nhỏ giọt tách tách, khách nhai và húp. Đã đo: các tiếng này vẫn phát khi bếp chưa bật gì.
+- Phòng 4 máy, hai tiếng, chơi trọn 15-1.
