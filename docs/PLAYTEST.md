@@ -226,3 +226,8 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Có thêm ô "đang cầm" ở giữa phía dưới như bản cầm ngang. Lời hướng dẫn hai dòng thì phiếu né xuống.
 - 2-3: thảm bàn không còn trải lên mặt nước.
 - Phòng 4 máy, hai tiếng, chơi trọn 2-3.
+
+### Đầu bếp biết buồn, bảng giới thiệu cầm dọc
+- Đầu bếp có thêm nét mặt buồn: mắt rơm rớm, ôm đầu. Khách bỏ về thì cả bếp cùng tiếc, làm cháy đồ thì người đứng gần nhất buồn. Đủ 8 nhân vật, robot nồi cơm có mắt riêng.
+- Cầm dọc: bảng giới thiệu trước bị ép chữ thành cột hẹp, thẻ món bị cắt bên phải. Giờ chữ trải hết ngang, thẻ món thấy đủ, nút Mở quán to nằm dưới cùng.
+- Phòng 4 máy, hai tiếng, chơi trọn 6-4.
