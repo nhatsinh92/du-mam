@@ -34,8 +34,8 @@ heo thái|sliced pork
 heo nướng|grilled pork
 bánh phở|pho noodles
 phở trụng|cooked pho noodles
-bột|dough
-bột nhào|kneaded dough
+bột|flour
+bột nhào|dough
 bánh bao|steamed bun
 vỏ bánh nướng|baked crust
 gà|chicken
@@ -68,6 +68,7 @@ nồi|pot
 chảo|pan
 vỉ nướng|grill
 xửng hấp|steamer
+phin cà phê|coffee filter
 máy xay|blender
 bếp|stove
 đĩa|plate
@@ -386,10 +387,10 @@ Chờ phà cập bến {0} rồi đưa {1} qua cửa sổ|Wait for the ferry to 
 {0} xong! {1} vào bàn {2} để bưng ra|{0} ready! {1} table {2} to serve it
 {0} xong rồi! {1} vào bàn vẫy tay để ghi món|{0} ready! {1} the waving table to take the order
 Món đã sẵn! Chờ khách gọi rồi bưng ra|Dish ready! Wait for someone to order it
-{0} vào {1} để cho lên {2}|{0} the {1} to add it to the {2}
-{0} vào thùng {1} để thêm lên {2}|{0} the {1} crate to add it to the {2}
+{0} vào {1} để cho lên {2}|{0} to add the {1} to the {2}
+{0} vào thùng {1} để thêm lên {2}|{0} the {1} crate to add {1} to the {2}
 {0} vào bàn vẫy tay để ghi món|{0} the waving table to take the order
-Đang {0} {1}, chờ {2}{3} rồi {4} lên {5}|{0G} the {1}. When it is ready, add it to the {5}
+Đang {0} {1}, chờ {2}{3} rồi {4} lên {5}|{0G} the {1}. When ready, add to the {5}
 chín|ready
 múc|scoop
 cho|put
@@ -398,7 +399,7 @@ Hết quầy trống! {0} vào {1} để đổi lấy, làm tiếp|No free count
 Hết quầy trống! {0} vào {1} trống để đổi, rồi cất về chồng|No free counter! {0} the empty {1} to swap, then put it back on the stack
 Hết quầy trống! {0} vào món thừa để đổi lấy, đem bỏ thùng rác|No free counter! {0} the extra dish to swap, then trash it
 Hết quầy trống, chờ một chút|No free counter, wait a moment
-Chưa có {0}. Để {1} xuống quầy trống rồi đi làm|No {0} yet. Put the {1} on an empty counter and go make some
+Chưa có {0}. Để {1} xuống quầy trống rồi đi làm|No {0} yet. Put the {1} on an empty counter and go get some
  sẵn| ready
  chín| cooked
 {0} vào quầy trống để đặt {1} xuống|{0} an empty counter to put the {1} down
@@ -411,21 +412,21 @@ Lúc này chưa có {0}. Để sẵn {1} lên quầy trống|No {0} right now. L
 Hết chỗ rồi. Trả {0} về thùng|No space left. Return the {0} to its crate
 Chờ {0} trống|Wait for a free {0}
 {0} vào {1} đang làm dở để thêm {2}|{0} the unfinished {1} to add the {2}
-{0} vào {1} để lấy {2} đựng {3}|{0} the {1} to get a {2} for the {3}
-{0} vào {1} trống để lên {2}|{0} the empty {1} to use it
+{0} vào {1} để lấy {2} đựng {3}|{0} the {1}: the {3} needs a {2}
+{0} vào {1} trống để lên {2}|{0} to pick up the empty {1}
 Hết đĩa sạch! Để tạm lên quầy trống|No clean plates! Leave it on an empty counter
-{0} rồi! {1} vào {2} để cầm lên|All done! {1} the {2} to pick it up
+{0} rồi! {1} vào {2} để cầm lên|All done! {1} to pick up the {2}
 Chín|Cooked
-{0} vào món đã xong để cầm lên|{0} the finished dish to pick it up
-{0} rơi dưới sàn, {1} để nhặt|{0} on the floor, {1} to pick it up
-{0} {1} rồi! {2} vào {3} lấy {4} để đựng|{0} is ready! {2} the {3} to get a {4} for it
+{0} vào món đã xong để cầm lên|{0} to pick up the finished dish
+{0} rơi dưới sàn, {1} để nhặt|{0} on the floor, {1} to pick up
+{0} {1} rồi! {2} vào {3} lấy {4} để đựng|{0} ready! {2} the {3} to get a {4}
 {0} vào {1} đang làm dở để đi lấy {2}|{0} the unfinished {1}, then go get the {2}
-{0} vào {1} để cầm lên|{0} the {1} to pick it up
+{0} vào {1} để cầm lên|{0} to pick up the {1}
 Làm {0}: {1} vào thùng {2}|Make {0}: {1} the {2} crate
-{0} đang bị chiếm. {1} vào {2} để lấy ra|{0} is taken. {1} the {2} to remove it
-Chờ tới lúc có {0}|Wait until there is a {0}
-Đang {0} {1}, chờ hiện dấu xanh rồi lấy|{0G} the {1}, take it when the green tick shows
-{0} vào {1} đang làm dở để cầm lên|{0} the unfinished {1} to pick it up
+{0} đang bị chiếm. {1} vào {2} để lấy ra|{0} is taken. {1} to remove the {2}
+Chờ tới lúc có {0}|Wait for a {0}
+Đang {0} {1}, chờ hiện dấu xanh rồi lấy|{0G} the {1}. Wait for the green tick
+{0} vào {1} đang làm dở để cầm lên|{0} to pick up the unfinished {1}
 {0} vào {1} để lấy {2}|{0} the {1} to get a {2}
 Khách vẫy tay kìa! {0} vào bàn để ghi món|A guest is waving! {0} the table to take the order
 {0} vào bàn dơ để dọn đĩa|{0} the dirty table to clear the plates

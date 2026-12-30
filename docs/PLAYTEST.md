@@ -178,3 +178,12 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Chủ phòng dùng tiếng Anh thì link mời kèm `?lang=en`, bạn mở ra là tiếng Anh ngay. Máy đã tự chọn rồi thì giữ lựa chọn đó.
 - `tools/langshow.js` bật tiếng Anh, mở mọi bảng, chơi 108 map và bắt chữ Việt còn hiện: vòng đầu bắt được tên loại đĩa khi đổi, tên pha map và ô báo đợt khách.
 - Bảng biển ngoài cảnh (CÀ PHÊ, PHỞ, BÁNH...) cũng đổi theo. Tên game và tên bot giữ nguyên.
+
+### Rà điểm vô lý và câu tiếng Anh
+- Cà phê từng được pha bằng máy xay sinh tố. Chín màn có cà phê giờ dùng trạm phin, lời hướng dẫn cũng gọi là phin.
+- Bò áp chảo vẽ thành viên bò cháy cạnh, không còn cùng dáng với lát bò sống.
+- Trạm vũ trụ: khách vào qua ống nối tàu, không phải từ cửa mở ra ngoài không gian.
+- Thùng cà phê, khoai lót bao bố sáng, ca đêm nhìn rõ.
+- Màn hình nhỏ: nút GỌI, NÉM né cả mái cửa khách.
+- Cầm ly trống mà món cần tô thì lời dạy gọi đúng tên "tô" (đồ đựng trống tự đổi theo món).
+- Đọc lại 420 câu dạy bằng tiếng Anh, sửa câu sai số ít số nhiều và câu lủng củng.

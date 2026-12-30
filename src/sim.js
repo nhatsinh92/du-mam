@@ -51,7 +51,7 @@
     for (const d in digits) { const [a, b] = digits[d]; if (b === undefined) continue; if (walkCh(g0[a])) M.floorPortals.push(a, b); else { M.pairs[a] = b; M.pairs[b] = a; } }
     // món & thành phần
     M.partSet = {}; M.menu.forEach(r => RECIPES[r].parts.forEach(p => { M.partSet[p] = 1; }));
-    M.useful = {}; if (map.cui) M.useful.wood = 1; for (const p in M.partSet) { let c = p; M.useful[c] = 1; while (DM.MADE[c]) { c = DM.MADE[c].from; M.useful[c] = 1; } }
+    M.phin = M.partSet.coffee_b ? 1 : 0; /* quán cà phê: trạm X là bộ phin, không phải máy xay */ M.useful = {}; if (map.cui) M.useful.wood = 1; for (const p in M.partSet) { let c = p; M.useful[c] = 1; while (DM.MADE[c]) { c = DM.MADE[c].from; M.useful[c] = 1; } }
     return M;
   }
 
