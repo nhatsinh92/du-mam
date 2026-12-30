@@ -56,14 +56,22 @@
   };
 
   Brain.prototype.choose = function (bt) {
-    const G = this.G, M = G.M, p = G.S.P[bt.i]; let j = this.choose0(bt);
+    const G = this.G, M = G.M, p = G.S.P[bt.i]; let j = this.choose0(bt); const rj = this.relay(p, j); if (rj) { j = rj; const q = G.S.P[rj.to]; if (q && !q.bot && rj.dv < 2.5 && !(p.sayT > 0)) { p.say = ['relay']; p.sayT = 2; } this.mark = this.mark || new WeakMap(); this.mark.set(p.h, [p.i, G.S.tick + 300]); }
     if (p.h && (!j || /^drop/.test(j.key)) && M.gates.some((g, i) => g.plates && !DM.gateOpen(G, i))) { const D = this.dist(p); let b = null; M.gates.forEach((g, i) => { if (!g.plates || DM.gateOpen(G, i)) return; for (const [x, y] of g.plates) { const c = y * W + x; if (D.d[c] < 1e8 && (!b || D.d[c] < b.d)) b = { c: -3, cell: c, key: 'gateh' + i, v: 0, d: D.d[c], quick: 1 }; } }); if (b) return b; }
     return j;
+  };
+  // ống / băng nối tắt: đang cầm đồ đi xa mà bỏ vào đây thì bạn ở đầu kia đưa nốt nhanh hơn
+  Brain.prototype.relay = function (p, j) {
+    const G = this.G, S = G.S, M = G.M; if (S.n < 2 || !p.h || !j || !(j.c >= 0) || !/^(c\d|serve|sink)/.test(j.key)) return null; const T = this.topo(); if (this.rlT !== T) { this.rlT = T; this.rlL = []; this.rlD = {}; for (let c = 0; c < W * H; c++) { if (!DM.isSlot(DM.tile(G, c))) continue; const f = follow(G, c), e = f[f.length - 1]; if (e !== c && (f.length > 2 || M.pairs[c] !== undefined)) this.rlL.push([c, e]); } } if (!this.rlL.length) return null;
+    const D = this.dist(p), s0 = standFor(T, D, j.c); if (!s0 || s0.d < 7) return null; const from = e => this.rlD[e] || (this.rlD[e] = T.adj(e).map(a => this.dist({ x: DM.cx(a), y: DM.cy(a), tp: -1 }))); let best = null;
+    for (const [v, e] of this.rlL) { const s = S.slots[v], z = S.slots[e]; if ((s && (s.it || s.fire)) || (z && (z.it || z.fire)) || !DM.canPlace(G, v, p.h)) continue; const a = standFor(T, D, v); if (!a || a.d > s0.d * .55) continue; let d2 = 1e9; for (const q of from(e)) { const t = standFor(T, q, j.c); if (t && t.d < d2) d2 = t.d; } if (d2 > s0.d - 4) continue;
+      let ok = 0, to = -1; S.P.forEach((q, i) => { if (i === p.i || q.h) return; let d = 1e9; const Q = this.dist(q), t = standFor(T, Q, e); if (t) d = t.d; if (d < (q.bot ? 6 : 3) && d < a.d + 5) { ok = 1; if (to < 0 || !q.bot) to = i; } }); if (!ok) continue; const v0 = a.d + d2; if (!best || v0 < best.v0) best = { v0, v, to, d: a.d }; }
+    return best ? { c: best.v, btn: 'a', key: 'c' + best.v, v: 0, res: 1, to: best.to, dv: best.d } : null;
   };
   Brain.prototype.choose0 = function (bt) {
     const G = this.G, S = G.S, M = G.M, p = S.P[bt.i], T = this.topo(), D = this.dist(p), me = T.comp[D.c], K = this.scan(), claimed = {}; for (const i in this.claims) if (+i !== bt.i && this.claims[i]) claimed[this.claims[i]] = 1;
     const occupied = {}; for (const i in this.b) if (+i !== bt.i && this.b[i].job && this.b[i].job.c !== undefined && this.b[i].job.res) occupied[this.b[i].job.c] = 1;
-    const st = c => standFor(T, D, c), jobs = []; const add = (c, btn, pr, key, x) => { if (claimed[key]) return; const s = c >= 0 ? st(c) : { d: 0 }; if (!s) return; jobs.push(Object.assign({ c, btn, key, v: pr - s.d * .55 }, x)); };
+    const st = c => standFor(T, D, c), jobs = []; const add = (c, btn, pr, key, x) => { if (claimed[key]) return; const rm = this.mark && c >= 0 && S.slots[c] && S.slots[c].it && this.mark.get(S.slots[c].it); if (rm && rm[0] === p.i && S.tick < rm[1]) return; const s = c >= 0 ? st(c) : { d: 0 }; if (!s) return; jobs.push(Object.assign({ c, btn, key, v: pr - s.d * .55 }, x)); };
     const cells = pred => { const o = []; for (let c = 0; c < W * H; c++) if (pred(DM.tile(G, c), c)) o.push(c); return o; };
     const empty = c => { const s = S.slots[c]; return (!s || (!s.it && !s.fire)) && !occupied[c]; }, belt = c => !!DM.DIRS[DM.over(G, c)] && DM.tile(G, c) === '=';
     const near = L => { let b = -1, bd = 1e8; for (const c of L) { const s = st(c); if (s && s.d < bd) { bd = s.d; b = c; } } return b; };
@@ -76,6 +84,8 @@
       const c = near(list); if (c >= 0) return go(c, btn, 'c' + c, Object.assign({ res: 1 }, x)); let bv = -1, bn = 99; for (const l of list) { const h = this.hop(me, l); if (h.n < bn) { bn = h.n; bv = l; } } if (bv >= 0 && bn < 99) { const v = pass(bv); if (v >= 0) return go(v, 'a', 'c' + v, { res: 1 }); return null; } return null; };
     const h = p.h, tc = ti => { const t = M.tables[ti]; let b = -1, bd = 1e9; for (let j = 0; j < t.w; j++) { const c = t.y * W + t.x + j, s = st(c); if (s && s.d < bd) { bd = s.d; b = c; } } return b < 0 ? t.y * W + t.x : b; };
     const urgent = S.T.map((t, i) => [t, i]).filter(([t]) => t.st === 'order');
+    // luật bưng cùng lúc: còn thư thả thì gom đủ món của bàn rồi mới bưng đĩa đầu
+    const waitAll = ti => { const t = S.T[ti]; if (!M.map.sync || S.n < 2 || t.o.length < 2 || t.o.length > 3 || t.g.some(v => v) || t.pat / t.pm < .5 || S.time < 25) return false; return K.all.filter(q => q.ti === ti && q.dish && q.dish.it.p.length === RECIPES[q.r].parts.length).length < t.o.length; };
     // ghi món tiện đường (tay cầm gì cũng được)
     for (const [t, i] of urgent) { const c = tc(i), s = st(c); if (s && !claimed['order' + i] && (s.d < 2.2 || (h && t.pat < 9 && s.d < 8))) return go(c, 'a', 'order' + i); }
 
@@ -98,7 +108,7 @@
         const L = K.dem.filter(d => !d.dish && !claimed['dish' + d.key]).map(d => ({ d, rd: d.miss.filter(q => isReady(q)).length, raw: d.miss.filter(q => !MADE[q.part]).length })).filter(o => o.rd > 0 || (o.raw === o.d.miss.length)); L.sort((a, b) => (b.rd + b.raw - b.d.miss.length) - (a.rd + a.raw - a.d.miss.length) || a.d.pat - b.d.pat); if (L.length) m = L[0].d; else { const d = near(cells(ch => ch === 'D' || ch === 'U')); if (bt.empty === undefined) bt.empty = 0; if (bt.empty++ < 6) return null; bt.empty = 0; return d >= 0 ? go(d, 'a', 'back') : drop(); }
       }
       if (!m) { const tr = near(cells(ch => ch === 'T')); const comp = DM.matchRecipe(M, h.p); if (comp && cells((ch, c) => ch === '=' && empty(c)).length > 4) return drop(); return tr >= 0 ? go(tr, 'a', 'trash') : drop(); }
-      if (h.p.length === RECIPES[m.r].parts.length) { const c = tc(m.ti); if (st(c)) return go(c, 'a', 'serve' + m.key); const v = pass(c); return v >= 0 ? go(v, 'a', 'c' + v, { res: 1 }) : (bt.hold2 = (bt.hold2 || 0) + 1) > 8 ? (bt.hold2 = 0, drop()) : null; }
+      if (h.p.length === RECIPES[m.r].parts.length) { const c = tc(m.ti); if (waitAll(m.ti)) { let b = -1, bd = 1e9; const tb = M.tables[m.ti]; for (const q of cells((ch, q) => ch === '=' && empty(q) && !belt(q) && M.pairs[q] === undefined)) { const s = st(q); if (!s) continue; const e = s.d + 1.4 * (Math.abs(q % W - tb.x) + Math.abs((q / W | 0) - tb.y)); if (e < bd) { bd = e; b = q; } } if (b >= 0) return go(b, 'a', 'drop' + b, { res: 1 }); } if (st(c)) return go(c, 'a', 'serve' + m.key); const v = pass(c); return v >= 0 ? go(v, 'a', 'c' + v, { res: 1 }) : (bt.hold2 = (bt.hold2 || 0) + 1) > 8 ? (bt.hold2 = 0, drop()) : null; }
       let best = null; for (const q of m.miss) { if (h.p.indexOf(q.part) >= 0) continue; if (isReady(q) && q.src.w === 'slot') { const s = st(q.src.c); if (s && (!best || s.d < best.d)) best = { d: s.d, c: q.src.c }; } else if (!MADE[q.part]) { const c = near(cells(ch => DM.isCrate(ch) && CRATES[ch] === q.part)); if (c >= 0) { const s = st(c); if (!best || s.d < best.d) best = { d: s.d, c }; } } }
       if (best) return go(best.c, 'a', 'dish' + m.key);
       // chờ nếu đồ sắp chín, không thì đặt xuống. Còn thiếu mà ở vùng khác: chuyền
@@ -117,7 +127,7 @@
     if (noBoard && needCut) for (const c of cells((ch, c) => ch === 'C' && S.slots[c] && S.slots[c].it && S.slots[c].it.k === 'd')) add(c, 'a', 3.2, 'c' + c); // đĩa chiếm hết thớt: dọn ra
     for (const m of K.dem) {
       const u = 6 + Math.max(0, 30 - m.pat) * .12 + (gold && gold.r === m.r && gold.in > 6 ? .9 : 0); const T1 = M.tables[m.ti].y * W + M.tables[m.ti].x, full = m.dish && m.dish.it.p.length === RECIPES[m.r].parts.length;
-      if (full) { if (m.dish.w === 'slot' && better(m.dish.c, tc(m.ti))) add(m.dish.c, 'a', u + 5, 'dish' + m.key); continue; }
+      if (full) { if (m.dish.w === 'slot' && !waitAll(m.ti) && better(m.dish.c, tc(m.ti))) add(m.dish.c, 'a', u + 5, 'dish' + m.key); continue; }
       const rdy = m.miss.filter(q => isReady(q) || !MADE[q.part]), un = m.miss.filter(q => !isReady(q) && MADE[q.part]);
       const hot = m.miss.some(q => isReady(q) && (STATIONS[DM.tile(G, q.src.c)] || {}).burn && S.slots[q.src.c].ov > 3);
       if (rdy.length && (!un.length || hot)) { if (m.dish) { if (m.dish.w === 'slot' && !un.length) { const q0 = rdy[0], tgt = q0.src ? q0.src.c : cells(ch => DM.isCrate(ch) && CRATES[ch] === q0.part)[0]; if (better(m.dish.c, tgt)) add(m.dish.c, 'a', u + 4, 'dish' + m.key); } } else { const pl = cells((ch, c) => (ch === 'D' && S.slots[c] && S.slots[c].n > 0) || (ch === 'U' && S.slots[c] && S.slots[c].c > 0) || (ch === '=' && S.slots[c] && S.slots[c].it && S.slots[c].it.k === 'd' && !S.slots[c].it.p.length)); const c = near(pl); if (c >= 0) { const q0 = rdy.find(q => q.src) || rdy[0]; const tgt = q0.src ? q0.src.c : cells(ch => DM.isCrate(ch) && CRATES[ch] === q0.part)[0]; if (this.hop(me, tgt).n < 99) add(c, 'a', u + 3.5, 'dish' + m.key); } } }

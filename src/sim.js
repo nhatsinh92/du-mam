@@ -226,11 +226,12 @@
   function serve(G, p, ti, i) {
     const S = G.S, t = S.T[ti], d = p.h, r = RECIPES[t.o[i]], tb = G.M.tables[ti];
     let nb = 0; for (let k = 0; k < S.n; k++) if (d.by >> k & 1) nb++;
-    const pay = Math.round(r.price * (S.n > 1 ? 1 + .1 * Math.min(3, nb - 1) : 1.1)); t.g[i] = 1; const ht = hotDish(G), hx = ht && ht.r === t.o[i] ? pay : 0, gx = lit(G, ti) ? Math.round(pay * .6) : 0; t.paid += pay; S.score += pay + hx + gx; S.served++; p.st.serve++; t.pat = Math.min(t.pm, t.pat + t.pm * .22);
+    const pay = Math.round(r.price * (S.n > 1 ? 1 + .1 * Math.min(3, nb - 1) : 1.1)); t.g[i] = 1; const sm = G.M.map.sync && t.o.length > 1; if (sm && t.g.filter(v => v).length === 1) t.sy = G.M.map.sync; const ht = hotDish(G), hx = ht && ht.r === t.o[i] ? pay : 0, gx = lit(G, ti) ? Math.round(pay * .6) : 0; t.paid += pay; S.score += pay + hx + gx; S.served++; p.st.serve++; t.pat = Math.min(t.pm, t.pat + t.pm * .22);
     p.h = null; if (!G.M.map.dirty) { /* đĩa tự biến mất khi khách ăn xong */ } else if (tb.ship) returnPlate(G); else t.dn++;
     ev(S, 'serve', tb.x + tb.w / 2, tb.y + .5, pay, nb); if (hx) ev(S, 'hot', tb.x + tb.w / 2, tb.y + .5, hx); if (gx) ev(S, 'glow', tb.x + tb.w / 2, tb.y + .5, gx);
     if (t.g.every(v => v)) {
       const q = t.pat / t.pm, rush = S.time < 40 ? 1.25 : 1, tip = Math.round(t.paid * .5 * q * (1 + .1 * Math.min(5, S.streak)) * (t.type === 'vip' ? 2 : 1) * rush) + (tb.ship ? Math.round(t.paid * .4) : 0);
+      if (sm && t.sy > 0) { const x = Math.round(t.paid * .6); S.score += x; ev(S, 'sync', tb.x + tb.w / 2, tb.y + .5, x, t.o.length); }
       S.streak++; S.best = Math.max(S.best, S.streak); S.full++; S.score += tip; t.st = 'eat'; t.t = tb.ship ? 1.5 : t.type === 'slow' ? 13 : 5.5; ev(S, 'full', tb.x + tb.w / 2, tb.y + .5, tip, S.streak);
     }
   }
@@ -313,7 +314,7 @@
   function dwell(G) { return G.M.map.dirty ? 3 : 0; }
   function spawn(G, ti, size) {
     const S = G.S, M = G.M, t = S.T[ti], tb = M.tables[ti], g = M.map.guests || {}; let type = '', u = rnd(S); for (const k in g) { if (u < g[k]) { type = k; break; } u -= g[k]; }
-    if (type === 'group') size = Math.max(2, size); size = Math.min(size, tb.cap); if (tb.ship) { type = 'ship'; size = Math.min(3, S.n + 1); } t.type = type; t.o = []; t.g = []; const same = pickRecipe(G); for (let i = 0; i < size; i++) { t.o.push(type === 'group' ? same : (i ? pickRecipe(G) : same)); t.g.push(0); }
+    if (type === 'group') size = Math.max(2, size); size = Math.min(size, tb.cap); if (tb.ship) { type = 'ship'; size = Math.min(3, S.n + 1); } t.type = type; t.sy = 0; t.o = []; t.g = []; const same = pickRecipe(G); for (let i = 0; i < size; i++) { t.o.push(type === 'group' ? same : (i ? pickRecipe(G) : same)); t.g.push(0); }
     let bd = 99; let di = 0; M.doors.forEach((d, i) => { const e = Math.hypot(d[0] - tb.x, d[1] - tb.y); if (e < bd) { bd = e; di = i; } }); t.cl = 0; t.st = 'walk'; t.t = Math.min(5, bd / 3.2 + .3); t.tw = t.t; t.door = di; t.pm = 34 * patK(G, t); t.pat = t.pm; t.paid = 0; t.dn = 0; t.look = Math.floor(rnd(S) * 9999); ev(S, 'enter', M.doors[di] ? M.doors[di][0] + .5 : 0, M.doors[di] ? M.doors[di][1] + .5 : 0, ti);
     let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost + dwell(G); }); return cost + 3;
   }
@@ -431,7 +432,7 @@
     const S = G.S, M = G.M; S.T.forEach((t, i) => {
       const tb = M.tables[i], X = tb.x + tb.w / 2, Y = tb.y + .5;
       if (t.st === 'walk') { t.t -= DT; if (t.t <= 0) { if (tb.ship) { let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost; }); t.pm = t.pat = (36 + .95 * cost) * patK(G, t); t.st = 'food'; ev(S, 'ship', X, Y, i); } else { t.st = 'order'; ev(S, 'sit', X, Y, i); } } }
-      else if (t.st === 'order' || t.st === 'food') { const wet = S.rain && (tb.ship || over(G, tb.y * W + tb.x) === 's') ? 2 : lit(G, i) ? .15 : 1; const q0 = t.pat / t.pm; t.pat -= DT * wet; if (q0 >= .25 && t.pat / t.pm < .25) ev(S, 'cough', X, Y, i); if (t.pat <= 0) { S.score = Math.max(0, S.score - (t.st === 'order' ? 5 : 10)); S.streak = 0; S.left++; ev(S, 'leave', X, Y, i, t.st === 'order' ? 5 : 10); const dn = t.dn; if (dn > 0) { t.st = 'dirty'; } else t.st = 'empty'; t.o = []; t.g = []; } }
+      else if (t.st === 'order' || t.st === 'food') { const wet = S.rain && (tb.ship || over(G, tb.y * W + tb.x) === 's') ? 2 : lit(G, i) ? .15 : 1; const q0 = t.pat / t.pm; t.pat -= DT * wet; if (t.sy > 0) t.sy = Math.max(0, t.sy - DT); if (q0 >= .25 && t.pat / t.pm < .25) ev(S, 'cough', X, Y, i); if (t.pat <= 0) { S.score = Math.max(0, S.score - (t.st === 'order' ? 5 : 10)); S.streak = 0; S.left++; ev(S, 'leave', X, Y, i, t.st === 'order' ? 5 : 10); const dn = t.dn; if (dn > 0) { t.st = 'dirty'; } else t.st = 'empty'; t.o = []; t.g = []; } }
       else if (t.st === 'eat') { t.t -= DT; if (t.t <= 0) { t.st = M.map.dirty && !tb.ship ? 'dirty' : 'empty'; ev(S, 'bye', X, Y, i); t.o = []; t.g = []; } }
     });
   }
