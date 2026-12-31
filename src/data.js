@@ -106,6 +106,7 @@
   /* map có xôi thì thùng gạo là gạo nếp (không map nào vừa cơm vừa xôi) */
   const tenGao = menu => { NAMES.rice = menu.some(r => R[r].parts.includes('rice_h')) ? 'gạo nếp' : 'gạo'; };
   const verbVi = (id, v) => Tr(VB1[rawOf(id) + '|' + v] || VB[v] || 'nấu');
-  Object.assign(DM, { verbVi, tenGao, CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, VES, vesOf, vesKinds, vesFor, recFor });
+  /* chồng đồ dơ đang bưng: gọi đúng tên theo thứ có trong đó */ const doDo = h => { const l = h.l | 0, t = h.to | 0, d = h.n - l - t; return l >= h.n ? 'Ly dơ' : t >= h.n ? 'Tô dơ' : d >= h.n ? 'Đĩa dơ' : 'Đồ dơ'; };
+  Object.assign(DM, { doDo, verbVi, tenGao, CRATES, NAMES, STATIONS, TRANS: T, RECIPES: R, MADE, chain, rawOf, VERB_TILE, needDish, VES, vesOf, vesKinds, vesFor, recFor });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

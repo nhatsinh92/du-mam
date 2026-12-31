@@ -338,7 +338,8 @@ Sắp đổi|Changing soon
 Bão cát sắp tới!|Sandstorm coming!
 Sắp tối! GỌI để soi rộng|Dark soon! CALL to light up
 Ly dơ|Dirty glass
-Đĩa, ly dơ|Dirty dishes
+Đồ dơ|Dirty dishes
+Tô dơ|Dirty bowl
 Đĩa dơ|Dirty plate
  dở dang| in progress
  trống| (empty)
@@ -404,7 +405,7 @@ Bếp nào cũng đủ củi. Để tạm lên quầy trống|Every stove has wo
 Bếp tắt vì hết củi! {0} vào đống củi để lấy một khúc|The stove ran out of wood! {0} the wood pile to take a log
 Bếp tắt vì hết củi! {0} vào khúc củi đang trôi để vớt|The stove ran out of wood! {0} a floating log to grab it
 Bếp tắt rồi, chờ củi trôi tới|The stove is out, wait for a log to float by
- vào bồn rửa: bỏ đĩa dơ vào rồi rửa| the sink: drop the dirty plates in, then wash
+ vào bồn rửa: bỏ {0} vào rồi rửa| the sink to wash the {0}
 Chờ phà cập bến {0} rồi đưa {1} qua cửa sổ|Wait for the ferry to dock {0}, then pass the {1} through the window
 {0} cho khách bến {1}. Phà chưa tới, để sẵn lên quầy gần cửa sổ|{0} is for the {1} bank. Not docked yet, leave it on a counter near the window
 {0} xong! {1} vào bàn {2} để bưng ra|{0} ready! {1} table {2} to serve it
