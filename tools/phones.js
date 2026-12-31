@@ -3,7 +3,7 @@ const { chromium, devices } = require('playwright'), fs = require('fs'), O = pro
 const MAP = process.argv[2] || '1-3', SEC = +process.argv[3] || 40, URL = process.env.URL || 'http://localhost:8090/', LAT = +process.env.LAT || 0;
 (async () => {
   const b = await chromium.launch(), err = [], t0 = Date.now(), L = ['iPhone 13', 'iPhone 13 landscape', 'Pixel 5 landscape', null], P = [];
-  for (const d of L) { const c = await b.newContext(d ? { ...devices[d], deviceScaleFactor: 1 } : { viewport: { width: 1280, height: 720 } }), p = await c.newPage(); p.on('pageerror', e => err.push((d || 'PC') + ' ' + e.message)); p.touch = !!d; P.push(p);
+  for (const d of L) { const c = await b.newContext(d ? { locale: 'vi-VN', ...devices[d], deviceScaleFactor: 1 } : { locale: 'vi-VN', viewport: { width: 1280, height: 720 } }), p = await c.newPage(); p.on('pageerror', e => err.push((d || 'PC') + ' ' + e.message)); p.touch = !!d; P.push(p);
     if (process.env.PEER) await p.addInitScript(q => { window.DUMAM_PEER = { host: '127.0.0.1', port: +q, path: '/' }; }, process.env.PEER); await p.addInitScript(() => { localStorage.setItem('dumam1', JSON.stringify({ opt: { all: 1 }, stars: { '1-1': 2 } })); }); }
   const tap = (p, l) => p.touch ? l.tap() : l.click();
   await P[0].goto(URL); await P[0].waitForTimeout(500); await tap(P[0], P[0].getByText('Chơi với bạn')); await P[0].fill('#nm2', 'Lan'); await tap(P[0], P[0].getByText('Tạo phòng mới')); await P[0].waitForSelector('.qr'); await P[0].screenshot({ path: O + 'moi.png' });

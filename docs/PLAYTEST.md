@@ -433,3 +433,12 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Vẽ chậm hơn trung bình 3,4%.
 - Chạy thử hai máy mới lộ: gói tin gửi sai hướng món đang bay nên máy khách không thấy dáng đón. Đã sửa.
 - Chữ nổi né bong bóng thoại; vọt xuống thì bụi toé hai bên chân, không phủ mặt.
+
+## Vòng khách được mời, chỉ biết tiếng Anh (1/1)
+- Một agent đóng hai người lạ mở link mời (iPhone dọc, Android nhỏ), chơi 3 ván; bưng đĩa đầu sau 28–47 giây; báo 12 điểm, sửa hết:
+  - Mở link mời trên máy không có tiếng Việt thì vào thẳng tiếng Anh. Gõ tên thì thay tên cũ, Enter là vào phòng. Lỡ chạm ra ngoài không mất lời mời; đóng khung thì màn chính có nút "Tới phòng".
+  - Đóng tab rồi mở lại link: nhận lại đúng ghế ngay (trước phải chờ 20 giây hoặc thành hai người).
+  - Lời chỉ: câu vừa hiện giữ gần 1 giây trừ khi tay đổi đồ; hết cảnh nhặt lên rồi bảo đặt xuống; đã bưng đĩa đầu thì thôi nhắc cách đi.
+  - Đổi chủ phòng: đợi cả phòng nối lại rồi mới báo, chỉ người thật sự lên thay mới thấy. Chủ dừng ván, tạm dừng: khách được báo rõ, lời chỉ và mũi tên tắt.
+  - Vào giữa ván: tên món theo ngôn ngữ, đợi hình nhắc xoay máy tắt rồi mới hiện. Bảy giây đầu ghi BẠN dưới chân mình. Tên bot có bản tiếng Anh.
+- Bài thử mới: tools/khachtest.js.
