@@ -2,6 +2,12 @@
 (function (root) {
   'use strict';
   const DM = root.DM = root.DM || {};
+  /* máy đời cũ (iOS 14-15, Chrome dưới 99): bù vài hàm trình duyệt còn thiếu */
+  if (typeof document !== 'undefined') {
+    const rr = function (x, y, w, h, r) { r = Math.max(0, Math.min(Array.isArray(r) ? r[0] : r || 0, Math.abs(w) / 2, Math.abs(h) / 2)); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+    for (const C of [root.CanvasRenderingContext2D, root.Path2D]) if (C && !C.prototype.roundRect) C.prototype.roundRect = rr;
+    for (const C of [Element, DocumentFragment]) if (!C.prototype.replaceChildren) C.prototype.replaceChildren = function (...k) { while (this.lastChild) this.removeChild(this.lastChild); this.append(...k); };
+  }
   /* Hai ngôn ngữ. Trong mã viết tiếng Việt, tiếng Anh tra ở lang.js. Dùng: Tr('câu') hoặc Tr`câu có ${biến}` (biến là chữ thì cũng được tra luôn).
      Câu không có bản dịch thì để nguyên. tools/langtest.js canh không để sót câu nào. */
   const EV = { chop: ['chopping', 'chopped'], boil: ['boiling', 'boiled'], fry: ['frying', 'fried'], grill: ['grilling', 'grilled'], steam: ['steaming', 'steamed'], blend: ['blending', 'blended'], knead: ['kneading', 'kneaded'], score: ['scoring', 'scored'], brew: ['brewing', 'brewed'] };

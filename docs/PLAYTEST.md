@@ -338,3 +338,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - iPhone SE dọc và ngang, hai tiếng: chọn map, giới thiệu, kết quả không có nút nào bị cắt.
 - Người chơi chậm (2 giây một chạm): 324 ván, 14 ván không sao.
 - Phòng 4 máy chơi lại trọn 12-4: không lệch.
+
+### Máy đời cũ, mạng chậm, mốc sao cho người chậm
+- **iOS 15 trở xuống, Chrome dưới 99, Samsung Internet cũ:** thiếu `roundRect` nên hình vỡ, thiếu `replaceChildren` nên không vào được ván. Đã bù trong `src/data.js`; `tools/cutest.js` gỡ 25 API mới rồi chơi thử một ván.
+- **Mạng chậm:** 3G mất khoảng 8 giây, trước đây là màn hình nâu trống. Giờ màn chờ hiện sau 0,5 giây; phông chữ tải sau, không chặn trang; quá 15 giây thì có nút tải lại.
+- Mốc 1 sao hạ ở 7 ô mà người chậm (2 giây một chạm, 4 ván mỗi ô, 1296 ván) trung bình không tới hoặc vừa chạm: 9-3, 6-4, 7-3, 10-3, 10-5. Mốc 2 và 3 sao giữ nguyên.
+- `enctest.js` chạy thêm bốn bộ Đổi gió: 0 lệch. Phòng 4 máy trên 11-6 (mèo trộm) và 18-3 (củi): không lệch.
