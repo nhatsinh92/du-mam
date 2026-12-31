@@ -148,3 +148,4 @@ body.tall.thin:not(.rot) .brief .rcs:not(.n1) .rc:nth-child(odd):last-child{grid
 body.lo .res .aw.c2{grid-template-columns:1fr 1fr;gap:10px}body.lo .res .aw.c1>div,body.lo .res .aw.c2>div{display:block;text-align:center;padding:6px 6px 10px}body.lo .res .aw.c1 canvas,body.lo .res .aw.c2 canvas{width:112px!important;height:118px!important}body.lo .res .aw.c1 b,body.lo .res .aw.c2 b{font-size:16px;margin:2px 0}
 body.lo.xlo .res .aw.c1 canvas,body.lo.xlo .res .aw.c2 canvas{width:88px!important;height:93px!important}body.lo.xlo .res .aw.c1>div::before,body.lo.xlo .res .aw.c2>div::before{top:70px;width:90px;margin-left:-45px;height:24px}
 body.touch.rot .guide{font-size:14.5px;padding:4px 12px 2px}
+select.btn{font-family:inherit}.set .lng button{white-space:nowrap;padding-inline:9px}

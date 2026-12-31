@@ -314,3 +314,11 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Tô, đĩa mới có một phần giờ cũng hiện bong bóng ba phần còn thiếu.
 - Người chơi đứng yên quá 15 giây thì ngủ gật, Zzz bay lên cho cả đội biết ai đang rảnh.
 - Phòng 4 máy, hai tiếng, chơi trọn 9-3: không lệch.
+
+### Giữ màn hình sáng, chơi khi mất mạng, cài game
+- Đang chơi hoặc chờ bạn trong phòng thì màn hình không tự tắt (Wake Lock): máy chủ phòng tự khoá là cả phòng rớt.
+- `sw.js`: lưu game vào máy, lần sau mở nhanh, mất mạng vẫn chơi một mình. Tệp có `?v=` lấy từ máy; trang luôn hỏi mạng trước (chờ tối đa 4 giây) nên có bản mới là nhận ngay. Giữ hai phiên bản gần nhất. Trên máy phát triển chỉ bật khi thêm `?sw`.
+- Cài đặt: Android có nút Cài game, iPhone có hướng dẫn Thêm vào MH chính (Safari không cho phóng to toàn màn hình).
+- Thớt bị đồ sống chiếm: nhắc cắt luôn thay vì "chờ thớt trống".
+- Dò bế tắc: bản đêm 216 ván (1 lần, chờ toa bếp), Đổi gió 216 ván (1 lần, đã sửa), bot 324 ván (1 lần đứng 8 giây).
+- Phòng 4 máy, hai tiếng, chơi trọn 10-3: không lệch.

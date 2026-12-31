@@ -3,7 +3,7 @@
 tools_dir="$(dirname "$0")"; "$tools_dir/stamp.sh"; cd "$(dirname "$0")/.." && mkdir -p dist && rm -f dist/dumam-web.zip && python3 - <<'P'
 import zipfile,os
 z=zipfile.ZipFile('dist/dumam-web.zip','w',zipfile.ZIP_DEFLATED)
-for f in ['index.html','manifest.webmanifest']: z.write(f)
+for f in ['index.html','manifest.webmanifest','sw.js']: z.write(f)
 for r in ('src','assets'):
     for d,_,fs in os.walk(r):
         for f in sorted(fs):

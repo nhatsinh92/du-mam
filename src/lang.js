@@ -419,6 +419,9 @@ Hết đĩa sạch rồi! {0} vào bồn để rửa|No clean plates left! {0} t
 Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0} a dirty table to clear it
 Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
+Màn hình chính|Home screen
+Cài game|Install
+iPhone, iPad: bấm nút Chia sẻ của trình duyệt rồi chọn Thêm vào MH chính để chơi toàn màn hình.|iPhone, iPad: tap the browser's Share button, then Add to Home Screen to play full screen.
 Hết quầy trống! {0} vào món thừa để đổi lấy, đem bỏ thùng rác|No free counter! {0} the extra dish to swap, then trash it
 Hết quầy trống, chờ một chút|No free counter, wait a moment
 Chưa có {0}. Để {1} xuống quầy trống rồi đi làm|No {0} yet. Put the {1} on an empty counter and go get some
