@@ -270,7 +270,7 @@
     if (l) { p.fx = ix / l; p.fy = iy / l; }
     const c = cellAt(p.x, p.y), o = over(G, c); let sp = SPEED * (G.M.map.spd || 1) * (o === ',' ? G.M.map.slow || .55 : 1), ax = ix * sp, ay = iy * sp;
     if (p.d > 0) { ax = p.fx * SPEED * 2.3; ay = p.fy * SPEED * 2.3; }
-    const ice = o === '*', k = p.stun > 0 ? .12 : ice ? (l ? .075 : .03) : .55; p.vx += (ax - p.vx) * k; p.vy += (ay - p.vy) * k; if (!l && !ice && Math.hypot(p.vx, p.vy) < .05) p.vx = p.vy = 0;
+    const ice = o === '*', k = p.stun > 0 ? .12 : ice ? (l ? .075 : p.work >= 0 ? .5 /* đang cắt, rửa thì vịn vào quầy, không trượt đi */ : .03) : .55; p.vx += (ax - p.vx) * k; p.vy += (ay - p.vy) * k; if (!l && !ice && Math.hypot(p.vx, p.vy) < .05) p.vx = p.vy = 0;
     let vx = p.vx, vy = p.vy; const b = p.work < 0 && DIRS[o]; if (b) { vx += b[0] * (M.map.beltSpeed || 1.9); vy += b[1] * (M.map.beltSpeed || 1.9); }
     if (M.wind && p.stun <= 0 && p.work < 0) { const w = windAt(G, c); vx += w[0]; vy += w[1]; }
     const ow = ONEWAY[o]; if (ow) { if (vx * ow[0] < 0) vx = 0; if (vy * ow[1] < 0) vy = 0; }
@@ -507,7 +507,7 @@
   };
   const TWC = {};
   function twist(m, ks) { ks = ks.split('').filter((k, i, L) => TW[k] && L.indexOf(k) === i).sort((a, b) => (b === 'r') - (a === 'r')).join(''); if (!ks) return m; const id = m.id + 'x' + ks; if (TWC[id]) return TWC[id]; let N = m, k = 1; for (const c of ks) { N = TW[c].f(N); k *= TW[c].k; } return TWC[id] = Object.assign({}, N, { id, base: m.id, night: 0, twist: ks.split('').map(c => ({ k: c, n: TW[c].n, d: TW[c].d })), tk: k }); }
-  function mapOf(id) { const b = DM.BALANCE || {}; const m = /x/.test(id) ? DM.mapById(id) : null; if (!m) return b[id]; const q = b[m.base]; return q && { load: q.load, stars: q.stars.map(s => s.map(v => Math.round(v * m.tk / 5) * 5)) }; }
+  function mapOf(id) { const b = DM.BALANCE || {}; const m = /x/.test(id) ? DM.mapById(id) : null; if (!m) return b[id]; const q = b[m.base]; return q && { load: q.load, stars: q.stars.map(s => s.map((v, i) => Math.round(v * m.tk * (!i && /x.*t/.test(id) ? .85 : 1) / 5) * 5)) }; }
   const balC = {}; DM.balOf = id => /x/.test(id) ? balC[id] || (balC[id] = mapOf(id)) : (DM.BALANCE || {})[id];
   DM.twistOf = (m, r) => { const L = Object.keys(TW).filter(k => TW[k].ok(m)), a = L[Math.floor(r() * L.length)]; const L2 = L.filter(k => k !== a), b = L2[Math.floor(r() * L2.length)]; return twist(m, a + b); };
   DM.daily = d => { const s = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(); let q = (s * 48271) % 2147483647; const r = () => (q = (q * 48271) % 2147483647) / 2147483647; r(); r(); const L = DM.WORLDS.filter(w => w.id !== 'test').flatMap(w => w.maps); return DM.twistOf(L[Math.floor(r() * L.length)], r); };

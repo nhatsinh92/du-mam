@@ -364,3 +364,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Máy dưới 22 khung/giây được giảm nét ngay hai nấc thay vì từng nấc 2 giây.
 - `tools/nham.js` so 2267 cặp hình cùng map ở cỡ điện thoại, mắt thường và mù màu đỏ-lục. 16 cặp gần nhất đã xem bằng mắt: khác dáng, không cần vẽ lại.
 - Phòng 4 máy trên 6-5: 1178 điểm, không lệch.
+
+### Sàn trơn: vịn vào quầy khi làm việc
+- Lỗi: trên sàn trơn, chạm vào thớt hay bồn thì đầu bếp bắt đầu cắt rồi trượt khỏi quầy, việc dở dang, phải chạm lại 3-6 lần. Người chậm chơi Đổi gió "Sàn dầu mỡ" có ván 0 điểm. Giờ đang cắt, rửa, cạo thì đứng lại; đi trên sàn vẫn trơn. Áp dụng cả cho 4-1, 4-2, 8-6, 12-3, 16-4.
+- Người chậm (2 giây một chạm) với lật gương + sàn trơn: ô tệ nhất từ 0 lên 0,7 mốc 1 sao. Mốc 1 sao của "Sàn dầu mỡ" hạ thêm 15%.
+- Bảy cặp luật khác (357 ô): 9 ô không có sao, 2,5%.
+- Phòng bốn điện thoại tới màn kết quả với tên dài 12 chữ: cả bốn máy tạo được ảnh Khoe. Bảng kết quả 4 người trên iPhone SE được thu gọn vì hàng nút sát mép.

@@ -150,3 +150,5 @@ body.lo.xlo .res .aw.c1 canvas,body.lo.xlo .res .aw.c2 canvas{width:88px!importa
 body.touch.rot .guide{font-size:14.5px;padding:4px 12px 2px}
 select.btn{font-family:inherit}.set .lng button{white-space:nowrap;padding-inline:9px}
 .res .khoe{min-height:40px;padding:3px 14px;margin-left:14px;vertical-align:middle}
+body.lo .res .khoe{margin-block:-6px;min-height:36px;padding-block:1px}body.lo.xlo .res .khoe{min-height:32px;font-size:14px}
+@media(max-height:345px){body.lo.xlo .res .aw.c4{gap:4px}body.lo.xlo .res .aw.c4>div{padding:0 8px;border-width:5px 2.5px 2.5px}body.lo.xlo .res .aw.c4 canvas{width:40px!important;height:42px!important}body.lo.xlo .res .aw.c4 small{font-size:12px;line-height:1.05}body.lo.xlo .res .aw.c4 b{font-size:13.5px;line-height:1.05}}
