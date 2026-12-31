@@ -370,3 +370,12 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Người chậm (2 giây một chạm) với lật gương + sàn trơn: ô tệ nhất từ 0 lên 0,7 mốc 1 sao. Mốc 1 sao của "Sàn dầu mỡ" hạ thêm 15%.
 - Bảy cặp luật khác (357 ô): 9 ô không có sao, 2,5%.
 - Phòng bốn điện thoại tới màn kết quả với tên dài 12 chữ: cả bốn máy tạo được ảnh Khoe. Bảng kết quả 4 người trên iPhone SE được thu gọn vì hàng nút sát mép.
+
+### Hai lượt chơi thử của người mới: tải lại trang giữa ván, lời nhắc, nút bấm
+- **Lỗi nặng:** khách tải lại trang giữa ván thì đi được nhưng chạm vào đâu cũng không có tác dụng, vì số đếm lệnh về 0 mà máy chủ phòng vẫn nhớ số cũ. Đã sửa trong `sim.js`; `tools/laitest.js` thử lại đúng tình huống này (bản cũ 0/3, bản mới 3/3).
+- Dải thông báo che bếp và nuốt cú chạm: giờ chạm xuyên qua được, câu chào người vào giữa ván ngắn hơn.
+- Lời nhắc bưng món chỉ đúng bàn mà phiếu đang ghi XONG cho mình (200/200 lần trên 6 map). Khách vẫy tay ngay cạnh thì nhắc ghi món trước. Đồng đội đứng yên thì không bảo chờ họ nữa.
+- Chạm thớt lần hai khi việc còn trong hàng chờ = cắt xong thì cầm lên; trước đây là huỷ việc mà không báo.
+- Bot không giành món người chơi vừa làm khi người đó đang cầm đĩa đứng gần, và không đẩy người đang đứng yên.
+- Thứ tự việc vẽ bằng chấm xúc xắc, khỏi lẫn với số bàn. Nút Khoe đứng cạnh hàng sao. Ca đêm khoá thì ghi rõ cách mở. Ba nút ca đứng yên một chỗ. Chơi một mình quá 20 giây, bỏ ván phải bấm hai lần.
+- Dáng trượt trên băng: người nghiêng, tay dang, bụi tuyết.

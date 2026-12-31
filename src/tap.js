@@ -48,6 +48,7 @@
     const q = this.q, last = q[q.length - 1];
     if (h.k === 'cell' && p.work === h.c && !long && DM.tile(this.G, h.c) === 'C') h.take = 1;   // đang cắt mà chạm lại thớt = cắt xong thì cầm lên
     if (h.k === 'floor' || h.k === 'thief') { this.q = [h]; h.now = 1; return h; }
+    if (h.k === 'cell' && !long && !h.take && DM.tile(this.G, h.c) === 'C' && q.length < MAXQ && q.some(z => z.k === 'cell' && z.c === h.c && !z.take && !z.done)) { const s = this.G.S.slots[h.c], id = s && s.it && s.it.id; if (!id || DM.TRANS[id + '|cut']) h.take = 1; }   // xếp hàng: bỏ lên thớt rồi chạm thớt lần nữa = cắt xong thì cầm lên
     if (last && same(last, h) && !last.done) { if (!last.sent && q.length > 1) q.pop(); return last; }        // chạm lại việc đang chờ = bỏ việc đó
     for (let i = q.length - 2; i > 0; i--) if (same(q[i], h)) return q.splice(i, 1)[0];
     if (q[0] && (q[0].idle || q[0].k === 'floor')) q.shift();

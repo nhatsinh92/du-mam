@@ -50,7 +50,8 @@
     const lim = Math.min(dem.length, S.n * 2 + 2); const act = dem.slice(0, lim);
     // ghép đĩa có sẵn với order
     const ds = items.filter(i => i.dish && i.it.p.length).sort((a, b) => b.it.p.length - a.it.p.length); const mem = this.pair = this.pair || new WeakMap(); for (const d of ds) { const k = mem.get(d.it), m = k && dem.find(q => q.key === k); if (m && !m.dish && d.it.p.every(q => RECIPES[m.r].parts.indexOf(q) >= 0)) { m.dish = d; d.u = m; if (act.indexOf(m) < 0) act.push(m); } } for (const d of ds) if (!d.u) for (const m of dem) { if (m.dish) continue; const rp = RECIPES[m.r].parts; if (d.it.p.every(q => rp.indexOf(q) >= 0)) { m.dish = d; d.u = m; mem.set(d.it, m.key); if (act.indexOf(m) < 0) act.push(m); break; } }
-    const ns = items.filter(i => !i.dish); for (const m of act) { m.miss = RECIPES[m.r].parts.filter(q => !m.dish || m.dish.it.p.indexOf(q) < 0).map(q => ({ part: q, src: null, m })); }
+    /* món người chơi vừa cắt, vừa nấu mà người đó đang cầm đĩa đứng gần: để họ lấy, bot đừng giành */ const cua = it => it.w === 'slot' && !it.cooking && (it.it.by | 0) && !(G.S.slots[it.c].ov > 2) && S.P.some(q => !q.bot && it.it.by & 1 << q.i && q.h && q.h.k === 'd' && DM.canJoin(G.M, q.h.p, it.id) && Math.hypot(it.c % W + .5 - q.x, (it.c / W | 0) + .5 - q.y) < 7);
+    const ns = items.filter(i => !i.dish && !cua(i)); for (const m of act) { m.miss = RECIPES[m.r].parts.filter(q => !m.dish || m.dish.it.p.indexOf(q) < 0).map(q => ({ part: q, src: null, m })); }
     for (const pass of [0, 1]) for (const m of act) for (const q of m.miss) { if (q.src) continue; let b = null, bs = -1; for (const it of ns) { if (it.u || !derives(it.id, q.part)) continue; if (pass === 0 && it.id !== q.part) continue; const s = stage(it.id) * 2 + (it.w === 'hand' ? 1 : 0) - (it.cooking ? .5 : 0); if (s > bs) { bs = s; b = it; } } if (b) { b.u = q; q.src = b; } }
     return { dem: act, all: dem, items, ns };
   };

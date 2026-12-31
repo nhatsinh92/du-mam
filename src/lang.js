@@ -422,6 +422,10 @@ Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0
 Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
+Đạt 2 sao ca ngày để mở|Get 2 stars by day first
+Đạt 1 sao ở map trước|Get 1 star on the map before
+Bỏ ván này?|Quit this round?
+Món: |On the menu: 
 Rung điện thoại|Phone vibration
 Khoe|Share
 Đã lưu ảnh kết quả.|Result picture saved.
@@ -459,7 +463,7 @@ Chín|Cooked
 {0} {1} rồi! {2} vào {3} lấy {4} để đựng|{0} ready! {2} the {3} to get a {4}
 {0} vào {1} đang làm dở để đi lấy {2}|{0} the unfinished {1}, then go get the {2}
 {0} vào {1} để cầm lên|{0} to pick up the {1}
-Làm {0}: {1} vào thùng {2}|Make {0}: {1} the {2} crate
+Làm {0}: {1} vào thùng {2}|For the {0}: {1} the {2} crate
 {0} đang bị chiếm. {1} vào {2} để lấy ra|{0} is taken. {1} to remove the {2}
 Chờ tới lúc có {0}|Wait for a {0}
 Đang {0} {1}, chờ hiện dấu xanh rồi lấy|{0G} the {1}. Wait for the green tick
@@ -541,12 +545,12 @@ Vào phòng|Join room
 ← Về|← Back
 Đổi gió|Remix
 Map cũ, thêm hai luật lạ. Mỗi ngày có một thử thách chung cho cả nhà.|Familiar maps with two odd rules. One shared challenge every day.
-Đảo map khác|Shuffle
+Đảo map|Shuffle
 Hôm nay|Today
 Chọn ca|Choose a shift
 Ca ngày|Day shift
 Ca đêm|Night shift
-Bếp lật ngược, khách nóng tính, lửa mau cháy. Đạt 2 sao ca ngày để mở.|Mirrored kitchen, short tempers, faster fires. Get 2 stars on the day shift to unlock.
+Đạt 2 sao ca ngày để mở. Bếp lật ngược, khách nóng tính, lửa mau cháy.|Get 2 stars on the day shift to unlock. Mirrored kitchen, short tempers, faster fires.
 Cần {0} sao để mở, bạn đang có {1}.|Needs {0} stars to unlock, you have {1}.
 mở ở {0} sao|{0} stars
 Đạt 2 sao ca ngày của map này để mở.|Get 2 stars on this map's day shift to unlock.
@@ -559,7 +563,7 @@ NÉM|THROW
 THÔI NÉM|STOP
 Xoay ngang điện thoại|Turn your phone sideways
 Bếp rộng hơn, chạm dễ hơn. Không cần bật chế độ xoay màn hình.|A bigger kitchen, easier to tap. No need to turn on auto-rotate.
-để nguyên|as is
+để nguyên|no prep needed
 Bếp chỉ cháy khi còn củi. Cầm một khúc củi rồi chạm vào bếp để châm. Vòng tròn góc bếp là củi còn lại, bếp trống thì không hao.|Stoves only burn while they have wood. Carry a log and tap a stove to feed it. The ring shows the wood left, an empty stove uses none.
 Voi đi ngang đường đất. Làn chớp đỏ thì nép ra, bị huých là choáng một nhịp.|Elephants cross the dirt road. Step aside when the lane flashes red, a bump will stun you.
 Khách trên bờ báo món trước một chặng. Làm sẵn, để gần cửa sổ, phà cập đúng bên thì đưa. Đưa đủ hết món của một phiếu thì được thưởng thêm 40% tiền.|Guests on shore order one stop ahead. Cook early, keep it near the window, hand it over when docked. Hand over every dish on a ticket for 40% extra pay.

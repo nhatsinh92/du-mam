@@ -373,7 +373,7 @@
     // người chơi
     for (const p of S.P) {
       const q = inputs[p.i] || { x: 0, y: 0, a: p.ia | 0, b: p.ib | 0, d: p.id | 0, s: p.is | 0 }; p.d = Math.max(0, p.d - DT); p.dcd = Math.max(0, p.dcd - DT); p.stun = Math.max(0, p.stun - DT); p.scd = Math.max(0, p.scd - DT); if (p.sayT > 0) { p.sayT -= DT; if (p.sayT <= 0) p.say = null; }
-      if (p.ia === undefined) { p.ia = q.a | 0; p.ib = q.b | 0; p.id = q.d | 0; p.is = q.s | 0; } if ((q.s | 0) > (p.is | 0)) { p.is = q.s | 0; shout(G, p, 1); }
+      if (p.ia === undefined) { p.ia = q.a | 0; p.ib = q.b | 0; p.id = q.d | 0; p.is = q.s | 0; } /* người chơi vừa tải lại trang: số đếm lệnh về 0, đếm lại từ đó, không thì mọi cú chạm bị bỏ qua */ if ((q.a | 0) < p.ia) p.ia = q.a | 0; if ((q.b | 0) < p.ib) p.ib = q.b | 0; if ((q.d | 0) < p.id) p.id = q.d | 0; if ((q.s | 0) < (p.is | 0)) p.is = q.s | 0; if ((q.s | 0) > (p.is | 0)) { p.is = q.s | 0; shout(G, p, 1); }
       if (p.jp > 0) { p.jp = Math.max(0, p.jp - DT); p.x += p.vx * DT; p.y += p.vy * DT; p.tgt = -1; p.work = -1;
         // xiếc: bưng món nhún qua đầu bóng, mỗi đĩa ăn thêm một lần
         if (p.h && p.h.k === 'd' && p.h.p.length && !p.h.xi) for (const car of M.cars) if (car.kind === 'ball') { const cs = carState(car, t), a = cs.on && DM.carPoint(car, cs.s); if (a && Math.hypot(a.x - p.x, a.y - p.y) < 1.5) { p.h.xi = 1; S.score += 10; ev(S, 'stunt', p.x, p.y, 10, p.i); break; } }
@@ -392,7 +392,7 @@
         if (p.work >= 0) { if (Math.hypot(q.x || 0, q.y || 0) > .3 || p.tgt !== p.work) p.work = -1; else working(G, p); }
       } else p.work = -1;
     }
-    for (let i = 0; i < S.P.length; i++) for (let j = i + 1; j < S.P.length; j++) { const a = S.P[i], b = S.P[j]; if (a.jp > 0 || b.jp > 0) continue; let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d < .5) { if (d < .01) { dx = .01 * (i + 1); dy = .007; d = Math.hypot(dx, dy); } const f = (.5 - d) * .22; nudge(G, a, -dx / d * f, -dy / d * f); nudge(G, b, dx / d * f, dy / d * f); } }
+    for (let i = 0; i < S.P.length; i++) for (let j = i + 1; j < S.P.length; j++) { const a = S.P[i], b = S.P[j]; if (a.jp > 0 || b.jp > 0) continue; let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d < .5) { if (d < .01) { dx = .01 * (i + 1); dy = .007; d = Math.hypot(dx, dy); } /* bot không đẩy người đang đứng yên đi chỗ khác: bot tự lách */ const f = (.5 - d) * .22, ya = b.bot && !a.bot && !a.mv, yb = a.bot && !b.bot && !b.mv; if (!ya) nudge(G, a, -dx / d * f, -dy / d * f); if (!yb) nudge(G, b, dx / d * f, dy / d * f); } }
     // xe
     for (const car of M.cars) { const cs = carState(car, t); const w0 = carState(car, t - DT); if (cs.warn && !w0.warn) ev(S, 'horn', car.path[0][0] + .5, car.path[0][1] + .5, car.kind); if (!cs.on) continue; for (let s = cs.s - car.len; s <= cs.s; s += .45) { if (s < 0 || s > car.L) continue; const q = carPoint(car, s); for (const p of S.P) { const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < car.w / 2 + .22 && p.stun <= 0 && !(p.inv > 0) && !(p.jp > 0)) { p.stun = .9; p.inv = 1.8; let sx = -q.dy, sy = q.dx; if ((p.x - q.x) * sx + (p.y - q.y) * sy < 0) { sx = -sx; sy = -sy; } p.vx = sx * 9 + q.dx * 3; p.vy = sy * 9 + q.dy * 3; p.st.hit++; ev(S, 'hit', p.x, p.y, p.i); } } } }
     for (const p of S.P) if (p.inv > 0) p.inv -= DT;
@@ -512,6 +512,8 @@
   DM.twistOf = (m, r) => { const L = Object.keys(TW).filter(k => TW[k].ok(m)), a = L[Math.floor(r() * L.length)]; const L2 = L.filter(k => k !== a), b = L2[Math.floor(r() * L2.length)]; return twist(m, a + b); };
   DM.daily = d => { const s = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(); let q = (s * 48271) % 2147483647; const r = () => (q = (q * 48271) % 2147483647) / 2147483647; r(); r(); const L = DM.WORLDS.filter(w => w.id !== 'test').flatMap(w => w.maps); return DM.twistOf(L[Math.floor(r() * L.length)], r); };
   DM.twist = twist; DM.TWISTS = TW;
+  /* đĩa nào đang dành cho phiếu nào: phiếu trên màn hình và lời nhắc bưng món cùng đọc ở đây */
+  DM.making = function (G, L) { const S = G.S, out = {}, ds = []; S.P.forEach(p => { if (p.h && p.h.k === 'd' && p.h.p.length) ds.push({ p: p.h.p, i: p.i }); }); for (const k in S.slots) { const it = S.slots[k].it; if (it && it.k === 'd' && it.p.length) ds.push({ p: it.p, i: -1 }); } S.floor.forEach(f => { if (f.it.k === 'd' && f.it.p.length) ds.push({ p: f.it.p, i: -1 }); }); ds.sort((a, b) => b.p.length - a.p.length); for (const d of ds) { let b = null, bs = -1; for (const [t, i] of L) t.o.forEach((r, n) => { const k = i + '.' + n; if (t.g[n] || out[k]) return; const q = RECIPES[r].parts; if (!d.p.every(v => q.indexOf(v) >= 0)) return; const s = d.p.length / q.length + (d.i >= 0 && t.cl === d.i + 1 ? .5 : 0); if (s > bs + 1e-6) { bs = s; b = k; } }); if (b) out[b] = d; } return out; };
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
