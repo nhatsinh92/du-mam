@@ -426,3 +426,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
   - 25 ô quầy khuất sau bàn không ai với tới: đổi thành tường.
 - Một agent hoạ sĩ xem 36 map: cá khứa, gạo trong nồi, sáu loại ly đang uống, biểu tượng thế giới, món trên thẻ map, tủ đồ, chữ nổi đè nhau, màn hình chính máy hẹp.
 - Ly làm dở mang đúng dáng ly của món. Khung chỉ dẫn né cả sang hai bên. Bấm NÉM thì vẽ tầm ném và khoanh chỗ nhận được món.
+
+## Vòng diễn hoạt nhân vật (1/1)
+- Một agent hoạ sĩ sửa 8 chỗ: dáng vọt, ném, đón và bắt; đà khi đi và dừng; cả người nhún theo nhịp dao, miếng rửa, sạn; chồng đĩa cao không che mắt; vui, buồn rõ hơn; khách thêm mức sốt ruột, về vui thì vẫy tay, về giận thì vung tay; áo choàng và bím tóc nhìn nghiêng.
+- Tắt "Rung màn hình" (hoặc máy đặt giảm chuyển động) thì đầu bếp không nảy.
+- Vẽ chậm hơn trung bình 3,4%.
+- Chạy thử hai máy mới lộ: gói tin gửi sai hướng món đang bay nên máy khách không thấy dáng đón. Đã sửa.
+- Chữ nổi né bong bóng thoại; vọt xuống thì bụi toé hai bên chân, không phủ mặt.
