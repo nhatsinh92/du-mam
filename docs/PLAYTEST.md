@@ -260,3 +260,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Bột nhào lẫn với củ khoai, bánh bao: trên phiếu và lời nhắc có thêm cây cán. Cầm trên tay vẫn chỉ là cục bột.
 - 27 món: không có cặp nào trong cùng màn gần giống nhau.
 - Phòng 4 máy, hai tiếng, chơi trọn 7-1.
+
+### Máy yếu và màn hình nhỏ
+- Giả lập máy chậm 4 và 6 lần: ván vẫn trôi đúng giờ. Ca đêm trước vẽ chồng chừng 20 quầng đèn mỗi khung, giờ gộp một lớp, chỉ vẽ lại khi bàn hoặc bếp đổi trạng thái; hình không đổi, nhẹ hơn chút ít.
+- iPhone SE cầm dọc (hình xoay ngang): lời nhắc hai dòng che cả dãy bàn, giờ chữ gọn lại và nằm một dòng.
+- Rà luật cầm nắm: mọi thứ đã nấu, hấp, xay, pha đều phải có đĩa, tô hoặc ly; chỉ ném được nguyên liệu rời. Không còn chỗ lệch.
+- Phòng 4 máy, hai tiếng, chơi trọn 18-4 ca đêm.
