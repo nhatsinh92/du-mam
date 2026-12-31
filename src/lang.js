@@ -409,6 +409,14 @@ cho|put
 Hết quầy trống! {0} vào món đã xong để đổi lấy, bưng ra bàn|No free counter! {0} the finished dish to swap, then serve it
 Hết quầy trống! {0} vào {1} để đổi lấy, làm tiếp|No free counter! {0} the {1} to swap and keep going
 Hết quầy trống! {0} vào {1} trống để đổi, rồi cất về chồng|No free counter! {0} the empty {1} to swap, then put it back on the stack
+Hết quầy trống! {0} vào {1} gần xong để đổi lấy, làm nốt|No free counter! {0} the {1} that is nearly done to swap, then finish it
+Hết quầy trống mà {0} này đã có cái giống. {1} vào thùng rác đổ bớt|No free counter, and there is another {0} just like this. {1} the trash bin to empty it
+{0} mất điện, {1} ngưng chín. {2} vào cầu dao để gạt|No power at the {0}, the {1} has stopped cooking. {2} the switch to flip it
+{0} vào {1} làm dở kia để gộp lại cho đủ món|{0} the other unfinished {1} to combine them into a full dish
+Có hai phần làm dở gộp lại là đủ món. {0} vào đây để cầm lên|Two unfinished plates make one full dish. {0} here to pick it up
+{0} trống|empty {0}
+Hết đĩa sạch rồi! {0} vào bồn để rửa|No clean plates left! {0} the sink to wash
+Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0} a dirty table to clear it
 Hết quầy trống! {0} vào món thừa để đổi lấy, đem bỏ thùng rác|No free counter! {0} the extra dish to swap, then trash it
 Hết quầy trống, chờ một chút|No free counter, wait a moment
 Chưa có {0}. Để {1} xuống quầy trống rồi đi làm|No {0} yet. Put the {1} on an empty counter and go get some
@@ -439,6 +447,7 @@ Làm {0}: {1} vào thùng {2}|Make {0}: {1} the {2} crate
 Chờ tới lúc có {0}|Wait for a {0}
 Đang {0} {1}, chờ hiện dấu xanh rồi lấy|{0G} the {1}. Wait for the green tick
 Bếp tắt vì hết củi! Để {0} xuống quầy trống rồi đi lấy củi|The stove is out of wood! Put the {0} on a free counter and go get wood
+{0} đầy {1} hết rồi. {2} vào {3} lấy {4} múc bớt ra|Every {0} is full of {1}. {2} the {3} for a {4} and scoop some out
 {0} sắp xong. {1} vào {2} lấy sẵn {3}|{0} almost done. {1} the {2} to grab a {3}
 {0} sắp xong. {1} vào {2} đang làm dở để cầm sẵn|{0} almost done. {1} the unfinished {2} to have it ready
 {0} vào {1} đang làm dở để cầm lên|{0} to pick up the unfinished {1}

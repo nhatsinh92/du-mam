@@ -301,3 +301,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Bưng chồng đĩa dơ chạm vào bàn khách, trước báo "Chưa chế biến": giờ báo "Đang bưng đồ dơ, bỏ vào bồn rửa đã".
 - Xem lại màn hình ngoài ván ở điện thoại ngang và dọc, hai tiếng; món vơi dần khi khách ăn; nhạc 18 thế giới: đều ổn.
 - Phòng 4 máy, hai tiếng, chơi trọn 16-3; người vào giữa ván, rời ván, chủ phòng rời: ổn.
+
+### Lời nhắc: hết những ca cả bếp đứng chờ nhau
+- Đo bằng `tools/saonm.js` (người mới làm đúng lời nhắc, đếm sao từng map) và `tools/xemnhac.js` (in từng lời nhắc của một ván). 108 map với 4 người: khách bỏ về 42–49 còn 11–12, map 0 sao từ 2–4 còn 0, tổng điểm +9%. Hai người: khách bỏ về 15–19 còn 7–10. Bản đêm: không map nào 0 sao.
+- Các ca đã sửa: mọi nồi đầy nước dùng mà không ai múc (4-4, 0 điểm); đồ ngưng chín vì mất điện mà không ai gạt cầu dao (3-3, 81 → 1005 điểm); toa bếp mới tới mà vẫn bảo chờ nồi (5-3); đĩa trống nằm trên quầy không được tính là đĩa (9-3, 407 → 1201); hết đĩa sạch mà vẫn nấu tiếp (8-4, 5-4); hai phần làm dở gộp lại là đủ món; thêm rau vào đĩa đã dư (6-2, 94 → 241).
+- "Khách đói meo" và "Lửa lớn" của Đổi gió đặt mốc sao quá thấp, đã nâng.
+- Người chậm tay (2 giây mới chạm một lần) đạt phần lớn 1–2 sao, người nhanh tay 3 sao.

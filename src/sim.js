@@ -499,11 +499,11 @@
     r: { n: 'Lật gương', d: 'Bếp đảo trái sang phải.', k: 1, ok: () => true, f: m => { const q = night(m), N = Object.assign({}, m, { rows: q.rows, over: q.over, over2: q.over2, mech: q.mech, q: q.q }); return N; } },
     t: { n: 'Sàn dầu mỡ', d: 'Cả quán trơn như đổ mỡ.', k: .68, ok: m => !/[*<>^v{}AV]/.test([m.over, ...(m.mech || []).flatMap(k => (k.seq || []).map(s => s.over))].join()) && !/jump|crumble/.test(JSON.stringify(m.mech || '')), f: m => { const ic = (rows, ov) => rows.map((r, y) => r.padEnd(W, ' ').split('').map((c, x) => { const o = ((ov || [])[y] || '').padEnd(W, ' ')[x]; return o === ' ' && (c === '.' || c === '@') ? '*' : o; }).join('')); const N = Object.assign({}, m, { over: ic(m.rows, m.over) }); N.mech = (m.mech || []).map(k => k.seq ? Object.assign({}, k, { seq: k.seq.map(s => Object.assign({}, s, { over: ic(s.rows || m.rows, s.over || m.over) })) }) : k); return N; } },
     d: { n: 'Cúp đèn', d: 'Chỉ thấy quanh mình và quanh bếp đang nấu.', k: .85, ok: m => !(m.mech || []).some(k => k.type === 'dark'), f: m => Object.assign({}, m, { mech: (m.mech || []).concat([{ type: 'dark', r: 2.6, lamps: [[8, 5, 2.4]] }]) }) },
-    g: { n: 'Khách đói meo', d: 'Khách mất kiên nhẫn nhanh hơn hẳn.', k: .85, ok: () => true, f: m => Object.assign({}, m, { pat: (m.pat || 1) * .74 }) },
+    g: { n: 'Khách đói meo', d: 'Khách mất kiên nhẫn nhanh hơn hẳn.', k: .93, ok: () => true, f: m => Object.assign({}, m, { pat: (m.pat || 1) * .74 }) },
     v: { n: 'Toàn khách VIP', d: 'Trả gấp đôi, nhưng chờ kém.', k: 1.1, ok: m => !(m.guests && m.guests.vip >= .4), f: m => Object.assign({}, m, { guests: Object.assign({}, m.guests, { vip: .6 }) }) },
     f: { n: 'Phiếu chớp nhoáng', d: 'Phiếu chỉ hiện 7 giây. Nhớ lấy!', k: .85, ok: m => !m.forget, f: m => Object.assign({}, m, { forget: 7 }) },
     c: { n: 'Chân thần tốc', d: 'Ai cũng chạy nhanh gấp rưỡi.', k: 1.12, ok: () => true, f: m => Object.assign({}, m, { spd: 1.4 }) },
-    h: { n: 'Lửa lớn', d: 'Nấu nhanh gấp đôi, cháy cũng nhanh hơn hẳn.', k: .72, ok: m => !m.fast, f: m => Object.assign({}, m, { fast: 2, burn: (m.burn || 9) * .6 }) }
+    h: { n: 'Lửa lớn', d: 'Nấu nhanh gấp đôi, cháy cũng nhanh hơn hẳn.', k: .92, ok: m => !m.fast, f: m => Object.assign({}, m, { fast: 2, burn: (m.burn || 9) * .6 }) }
   };
   const TWC = {};
   function twist(m, ks) { ks = ks.split('').filter((k, i, L) => TW[k] && L.indexOf(k) === i).sort((a, b) => (b === 'r') - (a === 'r')).join(''); if (!ks) return m; const id = m.id + 'x' + ks; if (TWC[id]) return TWC[id]; let N = m, k = 1; for (const c of ks) { N = TW[c].f(N); k *= TW[c].k; } return TWC[id] = Object.assign({}, N, { id, base: m.id, night: 0, twist: ks.split('').map(c => ({ k: c, n: TW[c].n, d: TW[c].d })), tk: k }); }
