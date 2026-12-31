@@ -283,7 +283,7 @@
     for (let it = 0; it < 2; it++) { const X = Math.floor(nx), Y = Math.floor(ny); for (let y = Y - 1; y <= Y + 1; y++) for (let x = X - 1; x <= X + 1; x++) {
       const cc = (x < 0 || y < 0 || x >= W || y >= H) ? -1 : y * W + x; if (cc !== -1 && !solid(G, cc) ) continue;
       const qx = Math.max(x, Math.min(x + 1, nx)), qy = Math.max(y, Math.min(y + 1, ny)), dx = nx - qx, dy = ny - qy, d = Math.hypot(dx, dy);
-      if (d < R) { if (d > 1e-6) { nx = qx + dx / d * R; ny = qy + dy / d * R; } else { const wasX = Math.floor(p.x), wasY = Math.floor(p.y); if (wasX !== x) nx = p.x; if (wasY !== y) ny = p.y; if (wasX === x && wasY === y) { unstick(G, p); return; } } }
+      if (d < R) { if (d > 1e-6) { nx = qx + dx / d * R; ny = qy + dy / d * R; } else { const wasX = Math.floor(p.x), wasY = Math.floor(p.y); if (wasX !== x) nx = p.x; if (wasY !== y) ny = p.y; if (wasX === x && wasY === y) { const sap = G.M.crAt[cc] && G.S.cr[cc] < 0; unstick(G, p); if (sap && p.stun <= 0) { /* cầu sập ngay dưới chân: rơi tõm rồi leo lên */ p.stun = 1; p.st.fall++; ev(G.S, 'plop', cx(cc), cy(cc), p.i); } return; } } }
     } }
     if (l) p.mv = 1; else p.mv = 0;
     p.vx = Math.abs(nx - p.x) < 1e-4 ? 0 : p.vx; p.vy = Math.abs(ny - p.y) < 1e-4 ? 0 : p.vy; p.x = nx; p.y = ny;
@@ -522,7 +522,7 @@
     h: { n: 'Lửa lớn', d: 'Nấu nhanh gấp đôi, cháy cũng nhanh hơn hẳn.', k: .92, ok: m => !m.fast, f: m => Object.assign({}, m, { fast: 2, burn: (m.burn || 9) * .6 }) }
   };
   const TWC = {};
-  function twist(m, ks) { ks = ks.split('').filter((k, i, L) => TW[k] && L.indexOf(k) === i).sort((a, b) => (b === 'r') - (a === 'r')).join(''); if (!ks) return m; const id = m.id + 'x' + ks; if (TWC[id]) return TWC[id]; let N = m, k = 1; for (const c of ks) { N = TW[c].f(N); k *= TW[c].k; } return TWC[id] = Object.assign({}, N, { id, base: m.id, night: 0, twist: ks.split('').map(c => ({ k: c, n: TW[c].n, d: TW[c].d })), tk: k }); }
+  function twist(m, ks) { ks = ks.split('').filter((k, i, L) => TW[k] && L.indexOf(k) === i).sort((a, b) => (b === 'r') - (a === 'r')).join(''); if (!ks) return m; const id = m.id + 'x' + ks; if (TWC[id]) return TWC[id]; let N = m, k = 1; for (const c of ks) { N = TW[c].f(N); k *= TW[c].k; } if (/t/.test(ks)) N = Object.assign({}, N, { burn: Math.max(N.burn || 9, m.burn || 9) * 1.5 }); return TWC[id] = Object.assign({}, N, { id, base: m.id, night: 0, twist: ks.split('').map(c => ({ k: c, n: TW[c].n, d: TW[c].d })), tk: k }); }
   function mapOf(id) { const b = DM.BALANCE || {}; const m = /x/.test(id) ? DM.mapById(id) : null; if (!m) return b[id]; const q = b[m.base]; return q && { load: q.load, stars: q.stars.map(s => s.map((v, i) => Math.round(v * m.tk * (!i && /x.*t/.test(id) ? .85 : 1) / 5) * 5)) }; }
   const balC = {}; DM.balOf = id => /x/.test(id) ? balC[id] || (balC[id] = mapOf(id)) : (DM.BALANCE || {})[id];
   DM.twistOf = (m, r) => { const L = Object.keys(TW).filter(k => TW[k].ok(m)), a = L[Math.floor(r() * L.length)]; const L2 = L.filter(k => k !== a), b = L2[Math.floor(r() * L2.length)]; return twist(m, a + b); };

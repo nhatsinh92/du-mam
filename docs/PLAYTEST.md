@@ -442,3 +442,16 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
   - Đổi chủ phòng: đợi cả phòng nối lại rồi mới báo, chỉ người thật sự lên thay mới thấy. Chủ dừng ván, tạm dừng: khách được báo rõ, lời chỉ và mũi tên tắt.
   - Vào giữa ván: tên món theo ngôn ngữ, đợi hình nhắc xoay máy tắt rồi mới hiện. Bảy giây đầu ghi BẠN dưới chân mình. Tên bot có bản tiếng Anh.
 - Bài thử mới: tools/khachtest.js.
+
+## Vòng map khó, thế giới 15–18 (1/1)
+- Một agent chạy hàng nghìn ván mô phỏng (người làm đúng theo lời chỉ, nghỉ 1 giây giữa hai việc) và báo 10 điểm. Đã sửa 8:
+  - "Sàn dầu mỡ" ghép "Lửa lớn" gần như không chơi nổi (6-5: 10/10 ván 0 sao). Sàn trơn thì đồ khét chậm hơn một nửa: còn 1/10.
+  - Cầm đĩa chạm bếp hết củi hay mất điện: nói lý do ngay, trước đứng im tới 31 giây.
+  - Map phà: lời chỉ thôi bắt nhấc lên đặt xuống mãi, và ưu tiên bến đang đậu.
+  - 7-3 Nắng Quét: chỉ vào bếp có nắng đủ lâu, điểm người theo lời tăng khoảng 40%.
+  - Món chín sắp khét mà còn khách gọi thì nhắc vớt trước: 17-5 từ 29 lần khét còn 2.
+  - Hai nồi cùng món, một tắt một cháy: chỉ vào nồi đang cháy.
+  - Mốc sao một người của ca đêm không thấp hơn 90% ca ngày (28 map).
+  - Cầu sập dưới chân thì rơi và choáng một nhịp, như lúc nước dâng.
+- Chưa sửa: lời chỉ vẫn bảo cầm đĩa đứng chờ lúc mưa hoặc khuất nắng; bốn người cùng theo lời ở 15-3, 18-4 đôi lúc cầm đĩa dở lên rồi lại để xuống.
+- Kiểm đếm đồ: 130.000 lượt chạm của 2–4 người vào cùng một chỗ, không món nào mất hay nhân đôi.

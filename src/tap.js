@@ -71,7 +71,7 @@
     /* chạm đồ không hợp vào đĩa: nói lý do, đừng tráo tay. Hết quầy trống thì mới tráo */ if (A && a.a === 'swap' && s.it.k !== p.h.k && (s.it.k === 'd' || p.h.k === 'd') && quayTrong(G)) return { no: 'join' };
     if (A) return { btn: 'a', r: a }; if (B) return { btn: 'b', r: b };
     if (ch === 'C' && !p.h && !(s && s.it)) return { no: 'board' };
-    if (a && a.no === 'cooking') { const q = !p.h && s && s.it && DM.STATIONS[ch] && DM.TRANS[s.it.id + '|' + DM.STATIONS[ch].verb]; return q && DM.needDish({ k: 'n', id: q.out }) ? { no: 'cooking' } : { wait: 25 }; }   // món này chín cũng phải có đĩa: báo ngay, đừng bắt đứng đợi
+    if (a && a.no === 'cooking' && p.h && (DM.cold(G, c) || G.M.power && !DM.active(G, c))) return { no: 'cooking' }; /* bếp tắt, mất điện: đứng chờ cũng vô ích, nói ngay */ if (a && a.no === 'cooking') { const q = !p.h && s && s.it && DM.STATIONS[ch] && DM.TRANS[s.it.id + '|' + DM.STATIONS[ch].verb]; return q && DM.needDish({ k: 'n', id: q.out }) ? { no: 'cooking' } : { wait: 25 }; }   // món này chín cũng phải có đĩa: báo ngay, đừng bắt đứng đợi
     const no = (a && a.no) || (b && b.no); return no ? { no } : null;
   };
   /* cắt xong mà việc kế là lên đĩa / vào nồi: tự cầm đồ vừa cắt đi luôn (trừ khi đã xếp việc quay lại thớt này) */
