@@ -440,6 +440,7 @@ Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arri
 Màn hình chính|Home screen
 CÓ TÔI!|ON IT!
 Bồn chỉ để rửa đồ dơ. Muốn đổ thì ra thùng rác|The sink is for dirty dishes. Use the bin to throw things out
+{0} khét rồi. Để tạm lên quầy trống rồi cạo sạch|The {0} is burnt. Put this on an empty counter, then scrape it
 Món tới rồi, ráng chờ!|Food's here, hold on!
 {0} ƠI, NHẬN NÈ!|{0}, TAKE THIS!
 chủ phòng|host
