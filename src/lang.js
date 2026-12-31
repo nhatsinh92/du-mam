@@ -422,6 +422,22 @@ Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0
 Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
+đổi đồ|dress up
+Đổi nhân vật, đồ diện của |Change chef and outfit of 
+Mở đồ diện mới: {0}! Ở màn chính, chạm vào nhân vật để mặc.|New outfit unlocked: {0}! Tap your chef on the home screen to wear it.
+Nhân vật|Chef
+Đồ diện|Outfit
+Không mặc|Nothing
+{0}: cần {1} sao, bạn đang có {2}.|{0}: needs {1} stars, you have {2}.
+Kính râm|Sunglasses
+Gùi bánh mì|Baguette basket
+Bong bóng|Balloon
+Cánh chuồn chuồn|Dragonfly wings
+Áo choàng siêu bếp|Super chef cape
+Đèn ông sao|Star lantern
+Gà con|Baby chick
+Cánh thiên thần|Angel wings
+Vòng sao|Ring of stars
 Đạt 2 sao ca ngày để mở|Get 2 stars by day first
 Đạt 1 sao ở map trước|Get 1 star on the map before
 Bỏ ván này?|Quit this round?
@@ -492,7 +508,6 @@ Bạn là chủ phòng mới|You are the new host
 Thiếu một món, cả bàn chưa ai đụng đũa!|Nobody eats until every dish is served!
  đổi gió,| remix,
  đêm,| night,
-Đổi nhân vật của |Change character of 
 bạn|you
 Bỏ |Remove 
 + Mời bạn|+ Invite

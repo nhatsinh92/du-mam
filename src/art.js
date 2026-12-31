@@ -85,7 +85,7 @@
   // sprite cache theo tỉ lệ
   const cache = new Map(); let SC = 2; DM.setArtScale = s => { s = Math.max(1, Math.min(4, Math.ceil(s * 2) / 2)); if (s !== SC) { SC = s; cache.clear(); } };
   function sprite(key, w, h, draw) { let s = cache.get(key); if (!s) { s = document.createElement('canvas'); s.width = w * SC; s.height = h * SC; const c = s.getContext('2d'); c.scale(SC, SC); c.translate(w / 2, h / 2); draw(c); s._w = w; s._h = h; cache.set(key, s); if (cache.size > 900) cache.delete(cache.keys().next().value); } return s; }
-  function blit(c, s, x, y, k) { k = k || 1; c.drawImage(s, x - s._w * k / 2, y - s._h * k / 2, s._w * k, s._h * k); }
+  function blit(c, s, x, y, k) { k = k || 1; const mn = k < .72; if (mn) c.imageSmoothingQuality = 'high'; /* thu nhỏ nhiều thì lọc kỹ cho nét viền khỏi vỡ */ c.drawImage(s, x - s._w * k / 2, y - s._h * k / 2, s._w * k, s._h * k); if (mn) c.imageSmoothingQuality = 'low'; }
   DM.icon = (c, id, x, y, k) => blit(c, sprite('i' + id, 48, 48, g => (I[id] || I.burnt)(g)), x, y, k);
 
   function vesselOf(parts, menu) { for (const r of menu || Object.keys(DM.RECIPES)) { const R = DM.RECIPES[r]; if (parts.length && parts.every(p => R.parts.indexOf(p) >= 0)) return R.v; } return 'dia'; }
