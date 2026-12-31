@@ -363,7 +363,7 @@ Món này không cần|Not needed here
 Xong rồi, cho lên {0} đi|It is ready, put it on a {0}
  còn trống mà!| is still empty!
 Thớt để cắt. Đặt {0} lên quầy trống|Boards are for chopping. Put the {0} on an empty counter
-{0} không để lên bếp được. Đặt lên quầy trống|{0} cannot go on the stove. Use an empty counter
+{0} không để lên {1} được. Đặt lên quầy trống|{0} cannot go on the {1}. Use an empty counter
 {0} phải {1} đã. Để {2} xuống quầy trống|{0} must be {1p} first. Put the {2} on an empty counter
 Món này không cần thêm|This dish does not need it
 Đừng vứt {0}! Để lên quầy trống|Do not throw the {0} away! Use an empty counter

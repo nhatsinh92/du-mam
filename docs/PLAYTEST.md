@@ -288,3 +288,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Bếp củi tắt lúc tay đang cầm đĩa: lời nhắc vẫn nói "đang chiên", chờ mãi không chín. Giờ bảo để đĩa xuống đi lấy củi (18-4 chơi một mình: 114 lên 356 điểm).
 - Điểm của nhóm 4 người mới tăng khoảng 21%, chơi một mình tăng 7%, khách bỏ về từ 16 còn 8.
 - Nồi lẩu làm dở: tôm, rau, cà chua nằm hai bên ống khói, không bị che nữa.
+
+### Nồi cháy, tiếng xe, map đêm
+- Đặt cùng lúc 6 mức nấu lên bếp thật ở cỡ điện thoại: sống, đang nấu, chín, sắp cháy đều rõ, riêng cháy khét không có dấu gì. Thêm dấu ✕ đỏ cùng chỗ với dấu ✓.
+- Đàn cá và quả bóng lăn kêu "bíp bíp" như ô tô: giờ cá thì ùng ục, bóng thì nảy, cua lách cách, xe đẩy rung chuông, jeep còi trầm, xe máy còi cao. Đổi đồ và nhận món đã có tiếng.
+- Đặt đĩa lên máy xay, xửng mà game nói "không để lên bếp được": giờ gọi đúng tên.
+- 4 người mới chơi hết 108 map đêm: không map nào kẹt.
+- Phòng 4 máy, hai tiếng, chơi trọn 12-2.
