@@ -473,3 +473,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
   - Một đùi gà sống ra một đùi gà rán. Cơm, xôi, bún, phở, bánh bao nở dần khi gần chín (từ khoảng 3/4 thời gian). Đá bào thành tuyết đá.
   - Tên: "Nước dưa hấu", "thái" thịt, "Bánh bao chay" (bánh không nhân), tiếng Anh sửa bốn món.
 - Lời chỉ cho nhiều người: vừa bảo đặt đĩa dở xuống thì không bảo cầm lên lại ngay (39 lần còn 1 trên 4 map).
+
+## Vòng người chơi lâu, các màn ngoài ván (1/1)
+- Nút vàng chỉ đúng chỗ đang dở; màn chính và kết quả nói còn mấy sao mở thế giới nào; thua ba lần thì có nút Map tiếp.
+- Điện thoại nhỏ cầm ngang: bảng kết quả và tạm dừng đủ nút. Nút Xong của Cài đặt luôn thấy.
+- Nút lùi của điện thoại lùi từng bước thay vì thoát game. Esc và Tab đúng hộp trên cùng.
+- Kỷ lục tách theo số người trong bếp (bản lưu cũ vẫn dùng được).
+- Bài thử mới: `node tools/luongtest.js` (13 luồng màn ngoài ván).

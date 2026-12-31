@@ -711,7 +711,6 @@ rơi xuống nước |fell in the water
 đổ bỏ |threw away 
  thứ| items
 Hụt vì |What went wrong: 
- Chỉ thiếu {0}k!| Only {0}k short!
 Khách bỏ về vì chờ lâu: ghi món liền tay, món nào chín thì bưng ra trước.|Guests left because they waited too long: take orders fast and serve whatever is ready.
 Trong lúc món đang nấu thì cắt sẵn phần kế tiếp nhé.|While something cooks, chop for the next dish.
 Bưng đủ món cho cả bàn, nhiều bàn liên tiếp thì tiền boa tăng dần.|Complete whole tables one after another and the tips keep growing.
@@ -719,6 +718,18 @@ Chưa qua màn. |Not cleared.
 Kỷ lục mới! |New record! 
 Kỷ lục {0}k. |Best: {0}k. 
 {0}k là được {1} sao.|{0}k for {1} stars.
+Thiếu {0}k nữa là được {1} sao.|{0}k short of {1} stars.
+Còn {0} sao nữa mở {1}|{0} stars to unlock {1}
+Còn {0} sao nữa có {1}|{0} stars to get {1}
+Còn {0} map chưa đủ 3 sao|Maps without 3 stars yet: {0}
+Đủ sao cả rồi! Thử map Hôm nay ở Đổi gió nhé.|Every star earned! Try today's Remix map.
+Mở thế giới mới: {0}!|New world open: {0}!
+Map sau đã mở. Qua chơi thử, lúc nào quay lại cũng được.|The next map is open. Try it, you can come back here any time.
+Thử thêm {0} lần nữa là map sau tự mở.|Try {0} times more and the next map opens anyway.
+Chơi tiếp đây|Play next
+Thêm sao|More stars
+Bấm lùi lần nữa là rời phòng.|Go back again to leave the room.
+{0} trên 3 sao|{0} of 3 stars
 món bưng ra|dishes served
 bàn đủ món|full tables
 chuỗi dài nhất|best streak
