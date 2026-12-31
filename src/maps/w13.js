@@ -53,7 +53,7 @@
           'N..@...=.......E',
           '=..@...##......#',
           'x......##..k..k#',
-          '#sXXDDU##UT=####'] }, { t: 18, name: 'Lối dưới', rows: [
+          '#sXXDDU##UT#####'] }, { t: 18, name: 'Lối dưới', rows: [
           '################',
           '#gp=C=C##..k..k#',
           'H......##......#',
@@ -63,7 +63,7 @@
           'N..@...=.......E',
           '=..@...........#',
           'x..........k..k#',
-          '#sXXDDU##UT=####'] }] }],
+          '#sXXDDU##UT#####'] }] }],
         rows: [
           '################',
           '#gp=C=C....k..k#',
@@ -74,7 +74,7 @@
           'N..@...=.......E',
           '=..@...##......#',
           'x......##..k..k#',
-          '#sXXDDU##UT=####'] },
+          '#sXXDDU##UT#####'] },
       { id: '13-5', name: 'Bão Cát', q: 'Bão tới là mù mịt. Nhớ sẵn thớt ở đâu, bàn ở đâu chưa?', menu: ['cahap', 'caphe'], time: 200, party: 2, dirty: true, diff: .68,
         mech: [{ type: 'dark', r: 2.3, period: 26, dur: 10, sand: 1, lamps: [[4, 1, 1.8], [11, 1, 1.8], [8, 4.5, 1.7]] }],
         rows: [
@@ -87,7 +87,7 @@
           'E..@........@..E',
           '#..............#',
           '#.k..k....k..k.#',
-          '#T=DU=####=UU=T#'] },
+          '#T#DU######UU#T#'] },
       { id: '13-6', name: 'Hoàng Hôn Trên Đồi', q: 'Từng đoàn jeep đổ khách. Cát lún, gió lùa: chia lối làm sao?', menu: ['buncha', 'goicuon', 'trada'], time: 215, party: 3, dirty: true, diff: .74, pat: 1.2,
         waveName: 'ĐOÀN JEEP TỚI!', waveTag: 'Đoàn tới', waves: [{ t: 4, n: 3 }, { t: 54, n: 4 }, { t: 108, n: 5 }, { t: 162, n: 4 }],
         mech: [{ type: 'car', kind: 'jeep', path: [[-2, 5], [17, 5]], period: 13, offset: 3, speed: 5, len: 1.6, w: .9 }, { type: 'wind', period: 10, force: 2.2, dirs: [[1, 0], [0, 0], [-1, 0], [0, 0]] }],

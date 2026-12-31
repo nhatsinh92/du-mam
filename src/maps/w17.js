@@ -14,7 +14,7 @@
           'k..............k',
           '#..............#',
           'E...kk....kk...E',
-          '##UU=#====#=UU##'],
+          '##UU##====##UU##'],
         over: ['', '', '', '', '$              $', '', '$              $', '', '', ''] },
       { id: '17-2', name: 'Bếp Giữa Boong', q: 'Bếp nằm giữa, hai bờ hai đầu. Ai giữ mạn trái, ai giữ mạn phải?', menu: ['comga', 'sinhtoxoai'], time: 195, party: 2, dirty: true, diff: .7, pha: { run: 20, stop: 15 },
         rows: [
@@ -68,7 +68,7 @@
           '#..kk..kk..kk..#',
           'k..............k',
           '#...k......k...#',
-          '#UU==#====#==UU#'],
+          '#UU=##====##=UU#'],
         over: ['', '', '', '$              $', '', '', '', '$              $', '', ''] },
       { id: '17-6', name: 'Chuyến Phà Về Tết', q: 'Cả bến về quê ăn Tết: trên phà đông, hai bờ còn gọi với. Chia người sao đây?', menu: ['xoiga', 'bone_', 'trada'], time: 215, party: 3, dirty: true, plates: 14, diff: .76, pat: 1.1, pha: { run: 18, stop: 14 },
         waveName: 'KHÁCH LÊN PHÀ!', waveTag: 'Khách lên', waves: [{ t: 4, n: 3 }, { t: 56, n: 3 }, { t: 110, n: 4 }, { t: 162, n: 3 }],

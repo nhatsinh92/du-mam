@@ -13,7 +13,7 @@
           '#.....~~~~.k..k#',
           '#..............E',
           '#.....~~~~.k..k#',
-          '#T==UU~~~~==D###'] },
+          '#T==UU~~~~=#D###'] },
       { id: '12-2', name: 'Cửa Khoang Thở', q: 'Cửa mở theo nhịp, hai cửa lệch giờ nhau. Đi cửa nào kịp?', menu: ['banhbao', 'sinhtodua'], time: 190, party: 2, dirty: true, diff: .72, thr: .8,
         mech: [{ type: 'gate', cells: [[7, 3], [7, 4]], period: 13, dur: 7, offset: 0 }, { type: 'gate', cells: [[7, 7]], period: 13, dur: 6, offset: 7 }],
         rows: [

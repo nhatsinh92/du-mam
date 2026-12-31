@@ -997,6 +997,9 @@ Kéo rèm giữa|Middle curtain shut
 Tiệc Dưới Thủy Cung|Undersea Feast
 Long Vương mở tiệc: nước đẩy, bong bóng bay, cá bơi ngang bếp.|The Dragon King's party: currents, bubbles, fish in the kitchen.
 Hai Làn Nước Xoáy|Two Whirlpools
+Làn ngoài xoáy phải, làn trong xoáy trái. Bước vào làn nào?|The outer ring spins right, the inner spins left. Which do you take?
+Vào lồng bên phải, ra bên trái, vòng rất xa. Ai ở trong chuyền ra?|In on the right, out on the left, a very long way. Who stays inside?
+Có kẻ trộm đồ! Bấm GỌI hoặc chạy lại gần để đuổi|A thief! Press CALL or run up close to chase it off
 Làn ngoài xoáy trái, làn trong xoáy phải. Bước vào làn nào?|The outer ring spins left, the inner spins right. Which do you take?
 Đàn Cá Đi Ngang|Fish Crossing
 Chờ đàn cá bơi qua, hay vòng ra bong bóng bay qua đầu nó?|Wait for the fish, or take a bubble over them?

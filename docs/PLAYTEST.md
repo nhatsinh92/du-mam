@@ -414,3 +414,15 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
   - Lời: "nấu cơm", "grill the dough".
 - Băng chuyền: chạm món đang trôi thì bếp ra đón đầu thay vì chạy theo sau. Bot dùng chung cách này: 6-2 hơn 30 đến 50%, nên nâng mốc sao 6-2.
 - Thêm `tools/luattest.js`: 15 ca nhỏ cho các luật trên.
+
+## Vòng map có cơ chế lạ và khung hình (1/1)
+- Một agent chạm thật trên các map gió, nước, xe, phà, khỉ, cửa, mưa, cầu sập; báo 11 điểm, sửa cả 11:
+  - Gió và dòng nước làm mất câu mách khi làm sai (có map im một phần ba số lần): giờ luôn nói lý do, và không còn đặt nhầm sang quầy bên cạnh.
+  - Bếp tự tìm đường không đi dọc hay đứng thái thịt giữa làn xe nữa: 9-3 từ 36 lần bị tông còn 0, 3-5 từ 29 còn 7.
+  - 14-5: nước ngập sâu từng nhốt người ở góc rửa bát; dời tấm ván trái.
+  - Giật lại đồ từ khỉ giữa sông thì đồ rơi chỗ khô. Khỉ tới thì khung chỉ dẫn nhắc bấm GỌI.
+  - Mưa dập đám cháy ngoài hiên. Cửa đóng chặn đồ ném. Cầu sập thì đồ trên cầu rơi theo.
+  - Phà còn 3 giây nữa cập thì đứng chờ rồi đưa luôn. Ca đêm lật gương thì lời dặn cũng đổi bên trái, phải.
+  - 25 ô quầy khuất sau bàn không ai với tới: đổi thành tường.
+- Một agent hoạ sĩ xem 36 map: cá khứa, gạo trong nồi, sáu loại ly đang uống, biểu tượng thế giới, món trên thẻ map, tủ đồ, chữ nổi đè nhau, màn hình chính máy hẹp.
+- Ly làm dở mang đúng dáng ly của món. Khung chỉ dẫn né cả sang hai bên. Bấm NÉM thì vẽ tầm ném và khoanh chỗ nhận được món.

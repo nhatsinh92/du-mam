@@ -56,7 +56,7 @@
       { id: '8-5', name: 'Truyền Miệng', q: 'Phiếu chỉ hiện 4 giây! Ai ghi món thì la to cho hai bếp nghe.', menu: ['phobo', 'bmthit', 'goi'], time: 210, party: 3, dirty: true, forget: 4, diff: .85,
         rows: [
           '################',
-          '#nwPPP=#=GGamlc#',
+          '#nwPPP###GGamlc#',
           'b..@..=#=..@...C',
           'U.....C#C......U',
           'D..@..T#T..@...D',

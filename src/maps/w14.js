@@ -14,7 +14,7 @@
           'E.k..k....k..k.E',
           '#..............#',
           '#...k..kk..k...#',
-          '##UU=#=##=#=UU##'] },
+          '##UU##=##=##UU##'] },
       { id: '14-2', name: 'Giờ Vàng', q: 'Món đang vàng ăn gấp đôi. Làm món vàng, hay làm theo khách?', menu: ['bmtrung', 'goi', 'sinhtoxoai'], time: 190, party: 2, dirty: true, diff: .7, hot: 30,
         rows: [
           '################',
@@ -54,7 +54,7 @@
           'T..............T',
           '##=UU==##==UU=##'] },
       { id: '14-5', name: 'Triều Cường', q: 'Nước dâng hai nấc, ngập sâu chỉ còn ba lối ván. Rửa đĩa lúc nào?', menu: ['lau', 'caphe'], time: 205, party: 2, dirty: true, diff: .7, pat: 1.1, slow: .4,
-        mech: [{ type: 'phase', warn: 4, seq: [{ t: 20, name: 'Nước rút' }, { t: 11, name: 'Nước lên', over: ['', '', '', '', '', ' ,,,,,,,,,,,,,,', ' ,,,,,,,,,,,,,,', ' ,,.,,,..,,,.,,'.replace(/\./g, ' '), '', ''] }, { t: 15, name: 'Ngập sâu', over: ['', '', '', '', '', ' ,,,,,,,,,,,,,,', ' ,,,,,,,,,,,,,,', '', '', ''], rows: [
+        mech: [{ type: 'phase', warn: 4, seq: [{ t: 20, name: 'Nước rút' }, { t: 11, name: 'Nước lên', over: ['', '', '', '', '', ' ,,,,,,,,,,,,,,', ' ,,,,,,,,,,,,,,', ' ,,,.,,..,,,.,,'.replace(/\./g, ' '), '', ''] }, { t: 15, name: 'Ngập sâu', over: ['', '', '', '', '', ' ,,,,,,,,,,,,,,', ' ,,,,,,,,,,,,,,', '', '', ''], rows: [
           '################',
           '#wtPPPP=lcCC=DD#',
           'X..............q',
@@ -62,9 +62,9 @@
           '#=..==....==..=#',
           '#..............#',
           'E..k..kk..k..k.E',
-          '#~~.~~~..~~~.~~#',
+          '#~~~.~~..~~~.~~#',
           '#.k...k..k...k.#',
-          '#T=UU=#==#=UU=T#'] }] }],
+          '#T#UU=#==#=UU#T#'] }] }],
         rows: [
           '################',
           '#wtPPPP=lcCC=DD#',
@@ -75,7 +75,7 @@
           'E..k..kk..k..k.E',
           '#..............#',
           '#.k...k..k...k.#',
-          '#T=UU=#==#=UU=T#'] },
+          '#T#UU=#==#=UU#T#'] },
       { id: '14-6', name: 'Hội Hoa Đăng', q: 'Đoàn thuyền đổ khách, nước lên, món vàng đổi liên tục. Ai coi món nào?', menu: ['cakhoai', 'goicuon', 'sinhtoxoai'], time: 220, party: 3, dirty: true, diff: .74, pat: 1.14, hot: 34, slow: .38,
         waveName: 'ĐOÀN THUYỀN TỚI!', waveTag: 'Thuyền tới', waves: [{ t: 4, n: 3 }, { t: 56, n: 4 }, { t: 112, n: 5 }, { t: 168, n: 4 }],
         mech: [{ type: 'phase', warn: 4, seq: [{ t: 28, name: 'Nước rút' }, { t: 16, name: 'Nước lên', over: ['', '', '', '', '', '  ,,,,,  ,,,,,  ', '  ,,,,,  ,,,,,  ', '  ,,,,,  ,,,,,  ', '  ,,,,,,,,,,,,  ', ''] }] }],
