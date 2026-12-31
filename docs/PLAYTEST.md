@@ -357,3 +357,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 ### Trình duyệt nhúng trong ứng dụng chat, map đêm cho người chậm
 - Thử ba kiểu trình duyệt bị giới hạn: cấm bộ nhớ, thiếu chia sẻ/clipboard/service worker thì vẫn vào phòng được. Thiếu WebRTC thì không chơi chung được: game báo mở bằng Chrome hoặc Safari và cho chép link phòng.
 - Người chậm (2 giây một chạm) trên map đêm: 13 ô điểm thấp nhất được chạy thêm 4 ván mỗi ô. Hạ mốc 1 sao ở 9-3 đêm (1 và 2 người) và 7-3 đêm (1 người).
+
+### Khoe kết quả, rung, máy yếu, hình dễ nhầm
+- Màn kết quả có nút "Khoe": vẽ ảnh vuông 1080 (sao, map, điểm, các đầu bếp) để gửi qua bảng chia sẻ của điện thoại; không có thì tải về.
+- Android rung nhẹ khi đủ bàn, cháy bếp, khách bỏ về, bị va; có công tắc trong Cài đặt.
+- Máy dưới 22 khung/giây được giảm nét ngay hai nấc thay vì từng nấc 2 giây.
+- `tools/nham.js` so 2267 cặp hình cùng map ở cỡ điện thoại, mắt thường và mù màu đỏ-lục. 16 cặp gần nhất đã xem bằng mắt: khác dáng, không cần vẽ lại.
+- Phòng 4 máy trên 6-5: 1178 điểm, không lệch.
