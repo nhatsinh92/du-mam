@@ -127,7 +127,7 @@
   DM.chef = (c, x, y, o) => {
     const n = (o.ch | 0) % N, K = CH[n], fx = o.fx || 0, fy = o.fy || 0, bk = fy < -.45, sd = abs(fx) > .5, run = o.mv && !o.stun, t = o.t, ph = t * 14, w = run ? sin(ph) : 0, m = o.stun ? 'stun' : o.work ? 'work' : o.mood || (o.cheer ? 'joy' : ''), q = Object.assign({}, o, { mood: m, mv: run }), free = !run && !o.h, joy = m === 'joy' && free;
     const hop = joy ? abs(sin(t * 8)) * 6 : 0, bob = run ? abs(cos(ph)) * 3 : 0, br = run || joy ? 0 : sin(t * 2.6), sw = run ? -fx * 4 + w * 2.4 : sin(t * 1.9) * 1.6;
-    c.save(); c.translate(x, y); if (o.k) c.scale(o.k, o.k); if (o.stun) c.rotate(sin(t * 22) * .09); c.translate(0, -hop);
+    c.save(); c.translate(x, y); if (o.k) c.scale(o.k, o.k); if (o.stun) c.rotate(sin(t * 22) * .09); if (o.ngu) c.rotate(.05 + sin(t * 1.5) * .06); c.translate(0, -hop);
     // chân
     const skirt = n === 6; for (const s of fx > 0 ? [1, -1] : [-1, 1]) { const lift = run ? Math.max(0, cos(ph) * s) * 4.5 : 0, X = s * (sd ? 4.6 : 6.6) + fx * w * s * 8, Y = -1.6 - lift + (sd ? 0 : fy * w * s * 2.4); limb(c, s * (sd ? 4 : 6), -10 - bob * .5, X, Y - 2.6, K.leg, 6.6, 0, 0); if (n === 2) limb(c, s * (sd ? 4 : 6), -10 - bob * .5, s * (sd ? 4.2 : 6.4) + fx * w * s * 3, -7.6 - bob * .4, '#3F68B8', 7.6); c.save(); c.translate(X + fx * 2, Y); if (n === 2) { ov(c, 0, 1.4, 7.2, 3.8, INK); ov(c, 0, .9, 5.6, 2.4, K.shoe); ov(c, 0, -.6, 4.2, 2.6, K.skin); ln(c, -3.4, -.6, 0, -2.4, K.shoe, 1.8); ln(c, 3.4, -.6, 0, -2.4, K.shoe, 1.8); } else vol(c, E(0, 0, 6.8, 4.5), K.shoe, 2.4, .6); c.restore(); }
     c.translate(0, -bob); c.rotate(run ? fx * .07 : 0); c.scale(1 - br * .006, 1 + br * .012);

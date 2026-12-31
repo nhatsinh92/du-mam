@@ -307,3 +307,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Các ca đã sửa: mọi nồi đầy nước dùng mà không ai múc (4-4, 0 điểm); đồ ngưng chín vì mất điện mà không ai gạt cầu dao (3-3, 81 → 1005 điểm); toa bếp mới tới mà vẫn bảo chờ nồi (5-3); đĩa trống nằm trên quầy không được tính là đĩa (9-3, 407 → 1201); hết đĩa sạch mà vẫn nấu tiếp (8-4, 5-4); hai phần làm dở gộp lại là đủ món; thêm rau vào đĩa đã dư (6-2, 94 → 241).
 - "Khách đói meo" và "Lửa lớn" của Đổi gió đặt mốc sao quá thấp, đã nâng.
 - Người chậm tay (2 giây mới chạm một lần) đạt phần lớn 1–2 sao, người nhanh tay 3 sao.
+
+### Dò bế tắc tự động, ngủ gật
+- `tools/doket.js` dò lúc khách đang chờ mà cả bếp không ai có việc suốt 10 giây. 432 ván (108 map, 1–4 người, người chậm tay): từ 8 lần kẹt còn 3, đều là map phải chờ toa hay ghe chở bếp/nguyên liệu tới.
+- Sửa: một phần chín chỉ nhắc một người đi lấy đĩa; quầy trống chưa ai dùng bị đếm sót nên không ai múc bớt nồi đầy (10-3, 54 → 480); chọn tô làm dở gần xong nhất; món đang bí thì chuyển sang món khác khách gọi; cầm món chưa ai gọi thì đặt xuống; ghe chưa tới thì nói rõ đang thiếu thùng gì.
+- Tô, đĩa mới có một phần giờ cũng hiện bong bóng ba phần còn thiếu.
+- Người chơi đứng yên quá 15 giây thì ngủ gật, Zzz bay lên cho cả đội biết ai đang rảnh.
+- Phòng 4 máy, hai tiếng, chơi trọn 9-3: không lệch.

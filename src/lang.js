@@ -417,6 +417,8 @@ Có hai phần làm dở gộp lại là đủ món. {0} vào đây để cầm 
 {0} trống|empty {0}
 Hết đĩa sạch rồi! {0} vào bồn để rửa|No clean plates left! {0} the sink to wash
 Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0} a dirty table to clear it
+Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
+Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Hết quầy trống! {0} vào món thừa để đổi lấy, đem bỏ thùng rác|No free counter! {0} the extra dish to swap, then trash it
 Hết quầy trống, chờ một chút|No free counter, wait a moment
 Chưa có {0}. Để {1} xuống quầy trống rồi đi làm|No {0} yet. Put the {1} on an empty counter and go get some
