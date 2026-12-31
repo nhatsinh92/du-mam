@@ -439,6 +439,8 @@ Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
 CÓ TÔI!|ON IT!
+Bồn chỉ để rửa đồ dơ. Muốn đổ thì ra thùng rác|The sink is for dirty dishes. Use the bin to throw things out
+Món tới rồi, ráng chờ!|Food's here, hold on!
 {0} ƠI, NHẬN NÈ!|{0}, TAKE THIS!
 chủ phòng|host
 Chủ phòng đang chọn map...|The host is picking a map...
@@ -512,7 +514,7 @@ Lúc này chưa có {0}. Để sẵn {1} lên quầy trống|No {0} right now. L
 Hết chỗ rồi. Trả {0} về thùng|No space left. Return the {0} to its crate
 Chờ {0} trống|Wait for a free {0}
 {0} vào {1} đang làm dở để thêm {2}|{0} the unfinished {1} to add the {2}
-{0} vào {1} để lấy {2} đựng {3}|{0} the {1}: the {3} needs a {2}
+{0} vào {1} để lấy {2} đựng {3}|{0} the {1}: get a {2} for the {3}
 {0} vào {1} trống để lên {2}|{0} to pick up the empty {1}
 Hết đĩa sạch! Để tạm lên quầy trống|No clean plates! Leave it on an empty counter
 {0} rồi! {1} vào {2} để cầm lên|All done! {1} to pick up the {2}

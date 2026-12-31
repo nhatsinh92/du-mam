@@ -115,7 +115,7 @@
   function sunX(G) { const m = G.M.sun, p = m.period, u = (now(G.S) % (2 * p)) / p; const k = u < 1 ? u : 2 - u; return m.from + (m.to - m.from) * k; }
   function canPlace(G, c, it) {
     const ch = tile(G, c); if (ch === '=') return true; if (ch === 'C') return it.k === 'n';
-    if (STATIONS[ch]) return it.k === 'n' && !!TRANS[it.id + '|' + STATIONS[ch].verb]; return false;
+    if (STATIONS[ch]) { /* nấu ra thứ quán không bán (bò thái bỏ nồi thành bò kho ở quán phở) thì bếp không nhận */ const o = it.k === 'n' && TRANS[it.id + '|' + STATIONS[ch].verb]; return !!o && !!G.M.useful[o.out]; } return false;
   }
   function canTake(G, c, s) {
     if (!s || !s.it || s.fire || s.burnt) return false; if (needDish(s.it)) return false;
@@ -164,7 +164,7 @@
     }
     if (ch === 'U') {
       const cl = s ? s.c : 0; if (h && h.k === 'b') return { a: 'sinkput' }; if (!h) return cl > 0 ? { a: 'plate' } : { no: s && s.d ? 'wash' : 'norua' };
-      if (h.k === 'n') return cl > 0 && canJoin(M, [], h.id) ? { a: 'plateadd' } : null; if (h.k === 'd' && !h.p.length) return { a: 'plateback' }; return null;
+      if (h.k === 'n') return cl > 0 && canJoin(M, [], h.id) ? { a: 'plateadd' } : { no: 'bon' }; if (h.k === 'd' && !h.p.length) return { a: 'plateback' }; return { no: 'bon' };
     }
     if (ch === 'T') { if (!h) return { no: 'norac' }; if (h.k === 'n') return { a: 'trash' }; if (h.k === 'd' && h.p.length) return { a: 'trash' }; return { no: 'keep' }; }
     if (isSlot(ch)) {
@@ -218,7 +218,7 @@
   function apply(G, p, r, c) {
     const S = G.S, M = G.M, x = c >= 0 ? cx(c) : p.x, y = c >= 0 ? cy(c) : p.y, h = p.h, ch = tile(G, c);
     switch (r.a) {
-      case 'order': { const t = S.T[r.ti]; t.st = 'food'; let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost; }); t.pm = (36 + .95 * cost) * patK(G, t); t.pat = t.pm; t.t = 0; t.by = p.i; p.st.order++; ev(S, 'order', x, y, r.ti, p.i); dap(G, p, 'ban', r.ti); break; }
+      case 'order': { const t = S.T[r.ti]; t.st = 'food'; let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost; }); t.pm = (36 + .95 * cost) * patK(G, t); t.pat = t.pm; t.t = 0; t.an = 0; t.by = p.i; p.st.order++; ev(S, 'order', x, y, r.ti, p.i); dap(G, p, 'ban', r.ti); break; }
       case 'clear': { const t = S.T[r.ti]; if (h) h.n += t.dn; else p.h = { k: 'b', n: t.dn }; if (t.ly) p.h.l = (p.h.l || 0) + Math.min(t.ly, t.dn); if (t.to) p.h.to = (p.h.to || 0) + Math.min(t.to, t.dn); t.ly = t.to = 0; t.dn = 0; t.st = 'empty'; ev(S, 'clear', x, y, r.ti); break; }
       case 'serve': serve(G, p, r.ti, r.i); dap(G, p, 'ban', r.ti); break;
       case 'lever': S.sw = S.sw ? 0 : 1; ev(S, 'lever', x, y); break;
@@ -292,11 +292,12 @@
   function windAt(G, c) { const w = G.M.wind, t = now(G.S), i = Math.floor(t / w.period) % w.dirs.length, d = w.dirs[i], f = w.force || 1.5; if (w.cells && !w.cells.some(([x, y]) => y * W + x === c)) return [0, 0]; const k = Math.min(1, (t % w.period) / 1.2); if (d.length > 2) { const y = c / W | 0, row = d.find(r => r[0] === y || (r[3] !== undefined && y >= r[0] && y <= r[3])); return row ? [row[1] * f * k, row[2] * f * k] : [0, 0]; } return [d[0] * f * k, d[1] * f * k]; }
   function portalLink(G, c) { const P = G.M.floorPortals, i = P.indexOf(c); if (i < 0) return -1; if (!G.M.shift) return P[i ^ 1]; const k = Math.floor(now(G.S) / G.M.shift.period) % 3, L = [[1, 0, 3, 2], [2, 3, 0, 1], [3, 2, 1, 0]][k]; const base = i - i % 4; return P[base + L[i % 4]] === undefined ? P[i ^ 1] : P[base + L[i % 4]]; }
 
-  function throwItem(G, p) { const S = G.S; S.fly.push({ id: S.fid++, it: p.h, x: p.x, y: p.y, dx: p.fx, dy: p.fy, t: 0, by: p.i }); p.h = null; p.st.thr++; ev(S, 'throw', p.x, p.y, p.i); }
+  function throwItem(G, p) { const S = G.S; S.fly.push({ tm: p.nd > 0 ? Math.min(G.M.map.thr || .46, p.nd / 9.5) : 0, /* ngắm một chỗ thì rơi đúng chỗ đó, vuốt thì bay hết tầm */ id: S.fid++, it: p.h, x: p.x, y: p.y, dx: p.fx, dy: p.fy, t: 0, by: p.i }); p.h = null; p.st.thr++; ev(S, 'throw', p.x, p.y, p.i); }
   function land(G, f) {
     const S = G.S, c = cellAt(f.x, f.y), ch = tile(G, c), it = f.it;
     if (it.id === 'wood' && roomCui(G, c)) { addCui(G, c); return; }
-    if (interactive(ch) && isSlot(ch)) { const s = S.slots[c]; if ((!s || !s.it) && canPlace(G, c, it)) { setSlot(S, c, it, f.by); ev(S, 'put', cx(c), cy(c)); pipe(G, c); return; } if (s && s.it && s.it.k === 'd' && canJoin(G.M, s.it.p, it.id)) { s.it.p.push(it.id); s.it.by |= it.by; ev(S, 'join', cx(c), cy(c)); return; } }
+    if (interactive(ch) && isSlot(ch)) { const s = S.slots[c]; if ((!s || !s.it) && canPlace(G, c, it)) { setSlot(S, c, it, f.by); ev(S, 'put', cx(c), cy(c)); pipe(G, c); return; } if (s && s.it && s.it.k === 'd' && canJoin(G.M, s.it.p, it.id)) { fits(G, s.it, it.id, cx(c), cy(c)); s.it.p.push(it.id); s.it.by |= it.by; joined(G, null, s.it, cx(c), cy(c)); return; } }
+    if (ch === 'T' && it.k === 'n' && it.id !== 'wood') { ev(S, 'trash', cx(c), cy(c)); return; }
     if (ch === '~' || (G.M.crAt[c] && S.cr[c] < 0)) { gone(G, it); ev(S, 'plop', f.x, f.y); return; }
     let x = f.x, y = f.y; if (c < 0 || solid(G, c)) { const q = { x: f.x - f.dx * .5, y: f.y - f.dy * .5, vx: 0, vy: 0 }; if (solid(G, cellAt(q.x, q.y))) unstick(G, q); x = q.x; y = q.y; }
     for (let k = 0; k < 8 && S.floor.some(o => Math.hypot(o.x - x, o.y - y) < .34); k++) { const a = k * 2.4 + 1, X = x + Math.cos(a) * .42, Y = y + Math.sin(a) * .42, q = cellAt(X, Y); if (q >= 0 && !solid(G, q) && tile(G, q) !== '~' && !(G.M.crAt[q] && S.cr[q] < 0)) { x = X; y = Y; } }
@@ -367,7 +368,7 @@
   function step(G, inputs) {
     const S = G.S, M = G.M; if (S.over) return; if (S.pre > 0) { S.pre -= DT; S.P.forEach((p, i) => { const q = inputs[i]; if (q) { p.ia = q.a | 0; p.ib = q.b | 0; p.id = q.d | 0; p.is = q.s | 0; } }); if (S.pre <= 0) { S.pre = 0; ev(S, 'go', 8, 5); } return; }
     S.tick++; S.time -= DT; const t = now(S);
-    if (S.time <= 0) { S.time = 0; S.over = 1; ev(S, 'end', 8, 5); return; }
+    if (S.time <= 0) { S.time = 0; /* món đã tới sát bàn lúc hết giờ: vẫn tính */ for (const p of S.P) if (p.h && p.h.k === 'd' && p.stun <= 0 && p.tgt >= 0 && tile(G, p.tgt) === 'k') { const r = resolve(G, p, 'a', p.tgt); if (r && r.a === 'serve') apply(G, p, r, p.tgt); } S.over = 1; ev(S, 'end', 8, 5); return; }
     if (Math.abs(S.time - 40) < DT / 2 && !M.map.waves) ev(S, 'rush', 8, 5); if (S.time < 10 && Math.floor(S.time) !== Math.floor(S.time + DT)) ev(S, 'tick', 8, 5);
     if (M.phase) phaseStep(G, t);
     if (M.rain) { const k = t % M.rain.period, on = k >= M.rain.period - M.rain.dur ? 1 : 0; if (on !== S.rain) { S.rain = on; ev(S, on ? 'rain' : 'dry', 8, 2); } }
@@ -389,7 +390,7 @@
       if (M.hasJump && p.stun <= 0) { const to = M.jumpAt[nc]; if (to !== undefined && Math.hypot(p.x - cx(nc), p.y - cy(nc)) < .4) { p.jp = JT; p.jt = to; p.vx = (cx(to) - p.x) / JT; p.vy = (cy(to) - p.y) / JT; const l = Math.hypot(p.vx, p.vy) || 1; p.fx = p.vx / l; p.fy = p.vy / l; p.d = 0; ev(S, 'jump', p.x, p.y, p.i); continue; } }
       p.tgt = p.stun > 0 ? -1 : pickTarget(G, p); if (p.work >= 0 && p.stun <= 0 && Math.hypot(q.x || 0, q.y || 0) <= .3 && Math.hypot(p.x - cx(p.work), p.y - cy(p.work)) < 1.4) p.tgt = p.work;
       if (p.tgt >= 0) { const rb = resolve(G, p, 'b', p.tgt); if (rb && rb.a) { p.lb = p.tgt; p.lbt = S.tick; } }
-      const na = q.a | 0, nb = q.b | 0; if (na > p.ia) { p.ia = na; p.ba = .16; } if (nb > p.ib) { p.ib = nb; p.bb = .16; }
+      const na = q.a | 0, nb = q.b | 0; if (na > p.ia) { p.ia = na; p.ba = .16; } if (nb > p.ib) { p.ib = nb; p.bb = .16; p.nd = Math.max(0, Math.min(9, (q.n | 0) / 10)); }
       if (p.stun <= 0) {
         if (p.ba > 0) { if (pressA(G, p, p.ba <= DT * 1.5)) p.ba = 0; else p.ba = Math.max(0, p.ba - DT); }
         if (p.bb > 0) { if (pressB(G, p, p.bb <= DT * 1.5)) p.bb = 0; else p.bb = Math.max(0, p.bb - DT); }
@@ -420,6 +421,7 @@
       if (!m.h) { m.h = by(p, p.h); p.h = null; trao(p.st, m.i); ev(S, 'give', m.x, m.y, p.i, m.i); return true; }
       if (p.h.k === 'n' && m.h.k === 'd' && canJoin(G.M, m.h.p, p.h.id)) { m.h.p.push(p.h.id); m.h.by |= p.h.by; by(p, m.h); p.h = null; trao(p.st, m.i); joined(G, p, m.h, m.x, m.y); return true; }
       if (p.h.k === 'd' && m.h.k === 'n' && canJoin(G.M, p.h.p, m.h.id)) { p.h.p.push(m.h.id); p.h.by |= m.h.by; m.h = null; joined(G, p, p.h, p.x, p.y); return true; }
+      if (p.h.k === 'd' && m.h.k === 'd' && p.h.p.length && m.h.p.length && canMerge(G.M, m.h.p, p.h.p)) { m.h.p.push(...p.h.p); m.h.by |= p.h.by; by(p, m.h); p.h.p = []; p.h.by = 1 << p.i; trao(p.st, m.i); joined(G, p, m.h, m.x, m.y); return true; }
       /* bạn đang bận tay: hô cho bạn biết có đồ đang chờ */ p.say = ['dua', m.i]; p.sayT = 2;
     }
     if (last && no) ev(S, 'no', cx(p.tgt), cy(p.tgt), no, p.i); return last;
@@ -427,7 +429,8 @@
   // quay mặt gần thẳng vào ô c: chỉ khi đó mới coi là đang nhắm quầy, đứng cạnh quầy vẫn ném dọc theo quầy được
   const facing = (p, c) => { const dx = cx(c) - p.x, dy = cy(c) - p.y; return dx * p.fx + dy * p.fy > .66 * Math.hypot(dx, dy); };
   function pressB(G, p, last) {
-    const S = G.S; if (p.tgt >= 0) { const r = resolve(G, p, 'b', p.tgt); if (r && r.a) { apply(G, p, r, p.tgt); return true; } if (r && r.no) { if (last) ev(S, 'no', cx(p.tgt), cy(p.tgt), r.no, p.i); return last; } }
+    const S = G.S; if (p.nd > 0 && p.h && p.h.k === 'n' && !G.M.map.noThrow) { throwItem(G, p); p.nd = 0; return true; } /* đã chạm chọn chỗ ném: ném luôn, kể cả qua đầu bếp đang đứng cạnh */
+    if (p.tgt >= 0) { const r = resolve(G, p, 'b', p.tgt); if (r && r.a) { apply(G, p, r, p.tgt); return true; } if (r && r.no) { if (last) ev(S, 'no', cx(p.tgt), cy(p.tgt), r.no, p.i); return last; } }
     // nhớ mục tiêu vừa lướt qua ~0,2 giây: bấm LÀM hơi trễ vẫn trúng thớt thay vì ném đồ
     if (S.tick - (p.lbt || -99) <= 6 && Math.hypot(p.x - cx(p.lb), p.y - cy(p.lb)) < 1.45) { const r = resolve(G, p, 'b', p.lb); if (r && r.a) { p.tgt = p.lb; p.vx *= .25; p.vy *= .25; apply(G, p, r, p.lb); return true; } }
     if (!last) return false; if (p.h && p.h.k === 'n') { const ch = p.tgt >= 0 && facing(p, p.tgt) ? tile(G, p.tgt) : ''; if (ch && (isCrate(ch) || ch === 'D' || ch === 'U' || ch === 'T' || ch === 'k')) { ev(S, 'no', cx(p.tgt), cy(p.tgt), 'aim', p.i); return true; } if (!G.M.map.noThrow) throwItem(G, p); else ev(S, 'no', p.x, p.y, 'nothrow', p.i); return true; }
@@ -438,18 +441,18 @@
     if (r.w === 'cut') { const tr = TRANS[s.it.id + '|cut']; s.pr += DT; if (S.tick % 8 === 0) ev(S, 'chop', cx(c), cy(c), s.it.id); if (s.pr >= tr.t) { s.it = by(p, { k: 'n', id: tr.out, by: s.it.by }); s.pr = 0; p.work = -1; p.st.cut++; ev(S, 'cutdone', cx(c), cy(c), tr.out); } }
     else if (r.w === 'wash') { s.pr += DT; if (S.tick % 12 === 0) ev(S, 'wash', cx(c), cy(c)); if (s.pr >= 1.5) { s.pr = 0; s.d--; s.c++; p.st.wash++; ev(S, 'washed', cx(c), cy(c)); if (!s.d) p.work = -1; } }
     else if (r.w === 'scrape' || r.w === 'dump') { s.wk = (s.wk || 0) + DT; if (S.tick % 10 === 0) ev(S, 'chop', cx(c), cy(c), 'burnt'); if (s.wk >= 1.4) { clearSlot(S, c); p.work = -1; ev(S, 'trash', cx(c), cy(c)); } }
-    else if (r.w === 'fire') { s.wk = (s.wk || 0) + DT; if (S.tick % 6 === 0) ev(S, 'spray', cx(c), cy(c)); if (s.wk >= 1.3) { clearSlot(S, c); (S.wet = S.wet || {})[c] = S.tick + 240; p.work = -1; p.st.fire++; ev(S, 'out', cx(c), cy(c)); } }
+    else if (r.w === 'fire') { s.wk = (s.wk || 0) + DT; if (S.tick % 6 === 0) ev(S, 'spray', cx(c), cy(c)); if (s.wk >= 1.3) { if (s.burnt && s.it) { /* dập xong còn cái nồi khét phải cạo */ s.fire = 0; s.wk = s.ov = s.ft = 0; } else clearSlot(S, c); (S.wet = S.wet || {})[c] = S.tick + 240; p.work = -1; p.st.fire++; ev(S, 'out', cx(c), cy(c)); } }
   }
   // đoán chỗ rơi nếu ném bây giờ (để vẽ vòng ngắm)
-  function aimEnd(G, p) { let x = p.x, y = p.y, t = 0, tp = 0; while (t < (G.M.map.thr || .46)) { t += DT; const nx = x + p.fx * 9.5 * DT, ny = y + p.fy * 9.5 * DT, c = cellAt(nx, ny), ch = c < 0 ? '#' : tile(G, c); if (ch === '#' || ch === 'E') break; x = nx; y = ny; if (G.M.floorPortals.length && !tp) { const lk = portalLink(G, c); if (lk >= 0) { x = cx(lk); y = cy(lk); tp = 1; } } if (t > .12 && (p.h && p.h.id === 'wood' ? roomCui(G, c) : STATIONS[ch] && ch !== 'C' && !(G.S.slots[c] && G.S.slots[c].it) && canPlace(G, c, p.h))) return { x: cx(c), y: cy(c) - .25, hit: 1 }; } const c = cellAt(x, y); return { x, y, bad: tile(G, c) === '~' || (G.M.crAt[c] && G.S.cr[c] < 0) }; }
+  function aimEnd(G, p, xa) { let x = p.x, y = p.y, t = 0, tp = 0; const T1 = Math.min(G.M.map.thr || .46, xa > 0 ? xa / 9.5 : 9); while (t < T1) { t += DT; const nx = x + p.fx * 9.5 * DT, ny = y + p.fy * 9.5 * DT, c = cellAt(nx, ny), ch = c < 0 ? '#' : tile(G, c); if (ch === '#' || ch === 'E') break; x = nx; y = ny; if (G.M.floorPortals.length && !tp) { const lk = portalLink(G, c); if (lk >= 0) { x = cx(lk); y = cy(lk); tp = 1; } } if (t > .12 && (p.h && p.h.id === 'wood' ? roomCui(G, c) : STATIONS[ch] && ch !== 'C' && !(G.S.slots[c] && G.S.slots[c].it) && canPlace(G, c, p.h))) return { x: cx(c), y: cy(c) - .25, hit: 1 }; } const c = cellAt(x, y); return { x, y, bad: tile(G, c) === '~' || (G.M.crAt[c] && G.S.cr[c] < 0) }; }
   function flying(G) {
     const S = G.S; for (let i = S.fly.length - 1; i >= 0; i--) {
       const f = S.fly[i]; f.t += DT; const sp = 9.5, nx = f.x + f.dx * sp * DT, ny = f.y + f.dy * sp * DT, c = cellAt(nx, ny); let done = false;
       if (c < 0 || tile(G, c) === '#' || tile(G, c) === 'E') { S.fly.splice(i, 1); land(G, f); continue; }
       f.x = nx; f.y = ny; if (G.M.floorPortals.length && !f.tp) { const lk = portalLink(G, c); if (lk >= 0) { f.x = cx(lk); f.y = cy(lk); f.tp = 1; ev(S, 'tp', f.x, f.y, 1); } }
       if (f.t > .05) for (const p of S.P) if (p.i !== f.by && p.stun <= 0 && Math.hypot(p.x - f.x, p.y - f.y) < .62) { if (!p.h) { p.h = by(p, f.it); done = true; p.st.cat++; S.P[f.by] && trao(S.P[f.by].st, p.i); ev(S, 'catch', p.x, p.y, p.i); break; } if (p.h.k === 'd' && canJoin(G.M, p.h.p, f.it.id)) { p.h.p.push(f.it.id); p.h.by |= f.it.by; by(p, p.h); done = true; p.st.cat++; S.P[f.by] && trao(S.P[f.by].st, p.i); joined(G, p, p.h, p.x, p.y); break; } }
-      if (!done && f.t > .12) { const ch = tile(G, c); if (f.it.id === 'wood' && roomCui(G, c)) { addCui(G, c); done = true; } if (STATIONS[ch] && ch !== 'C') { const s = S.slots[c]; if ((!s || !s.it) && canPlace(G, c, f.it)) { setSlot(S, c, f.it, f.by); ev(S, 'cook', cx(c), cy(c), ch); done = true; } } }
-      if (done) { S.fly.splice(i, 1); continue; } if (f.t > (G.M.map.thr || .46)) { S.fly.splice(i, 1); land(G, f); }
+      if (!done && f.t > .12) { const ch = tile(G, c); if (f.it.id === 'wood' && roomCui(G, c)) { addCui(G, c); done = true; } const gan = !f.tm || (f.tm - f.t) * 9.5 < .9, s = S.slots[c]; if (gan && !done && ch === '=' && s && s.it && s.it.k === 'd' && canJoin(G.M, s.it.p, f.it.id)) { land(G, f); done = true; } if (gan && !done && STATIONS[ch] && ch !== 'C') { if ((!s || !s.it) && canPlace(G, c, f.it)) { setSlot(S, c, f.it, f.by); ev(S, 'cook', cx(c), cy(c), ch); done = true; } } }
+      if (done) { S.fly.splice(i, 1); continue; } if (f.tm ? f.t + DT / 2 > f.tm : f.t > (G.M.map.thr || .46)) { S.fly.splice(i, 1); land(G, f); }
     }
   }
   function stations(G) {
@@ -476,7 +479,7 @@
     const S = G.S, M = G.M; S.T.forEach((t, i) => {
       const tb = M.tables[i], X = tb.x + tb.w / 2, Y = tb.y + .5;
       if (t.st === 'walk') { t.t -= DT; if (t.t <= 0) { if (tb.ship) { let cost = 0; t.o.forEach(o => { cost += RECIPES[o].cost; }); t.pm = t.pat = (36 + .95 * cost) * patK(G, t); t.st = 'food'; ev(S, 'ship', X, Y, i); } else { t.st = 'order'; ev(S, 'sit', X, Y, i); } } }
-      else if (t.st === 'order' || t.st === 'food') { const wet = S.rain && (tb.ship || over(G, tb.y * W + tb.x) === 's') ? 2 : lit(G, i) ? .15 : 1; const q0 = t.pat / t.pm; t.pat -= DT * wet; if (t.sy > 0) t.sy = Math.max(0, t.sy - DT); if (q0 >= .25 && t.pat / t.pm < .25) ev(S, 'cough', X, Y, i); if (q0 >= .13 && t.pat / t.pm < .13 && t.pat > 0) ev(S, 'dap', X, Y, i); if (t.pat <= 0 && tb.ship && M.map.pha) { ev(S, 'lo', X, Y, i); S.lo = (S.lo || 0) + 1; t.st = 'empty'; t.o = []; t.g = []; } else if (t.pat <= 0) { S.score = Math.max(0, S.score - (t.st === 'order' ? 5 : 10)); S.streak = 0; S.left++; ev(S, 'leave', X, Y, i, t.st === 'order' ? 5 : 10); const dn = t.dn; if (dn > 0) { t.st = 'dirty'; } else t.st = 'empty'; t.o = []; t.g = []; } }
+      else if (t.st === 'order' || t.st === 'food') { const wet = S.rain && (tb.ship || over(G, tb.y * W + tb.x) === 's') ? 2 : lit(G, i) ? .15 : 1; const q0 = t.pat / t.pm; t.pat -= DT * wet; if (t.sy > 0) t.sy = Math.max(0, t.sy - DT); if (q0 >= .25 && t.pat / t.pm < .25) ev(S, 'cough', X, Y, i); if (q0 >= .13 && t.pat / t.pm < .13 && t.pat > 0) ev(S, 'dap', X, Y, i); if (t.pat <= 0 && tb.ship && M.map.pha) { ev(S, 'lo', X, Y, i); S.lo = (S.lo || 0) + 1; t.st = 'empty'; t.o = []; t.g = []; } else if (t.pat <= 0 && t.st === 'food' && !(t.an > 1.5) && S.P.some(p => p.h && p.h.k === 'd' && p.h.p.length && Math.hypot(p.x - X, p.y - Y) < 2.2 + tb.w / 2 && (r => r && t.o.some((o, k) => o === r && !t.g[k]))(matchRecipe(M, p.h.p)))) { /* món tới tận bàn rồi thì khách ráng ngồi thêm, mỗi bàn một lần, tối đa 1,5 giây */ if (!t.an) ev(S, 'rang', X, Y, i); t.an = (t.an || 0) + DT; t.pat = .001; } else if (t.pat <= 0) { S.score = Math.max(0, S.score - (t.st === 'order' ? 5 : 10)); S.streak = 0; S.left++; ev(S, 'leave', X, Y, i, t.st === 'order' ? 5 : 10); const dn = t.dn; t.ly = t.o.filter((q, k) => t.g[k] && RECIPES[q].v === 'ly').length; t.to = t.o.filter((q, k) => t.g[k] && RECIPES[q].v === 'to').length; if (dn > 0) { t.st = 'dirty'; } else t.st = 'empty'; t.o = []; t.g = []; } }
       else if (t.st === 'eat') { t.t -= DT; if (t.t <= 0) { t.st = M.map.dirty && !tb.ship ? 'dirty' : 'empty'; t.ly = t.o.filter(q => RECIPES[q].v === 'ly').length; t.to = t.o.filter(q => RECIPES[q].v === 'to').length; ev(S, 'bye', X, Y, i); t.o = []; t.g = []; } }
     });
   }

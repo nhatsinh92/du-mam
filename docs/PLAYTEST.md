@@ -401,3 +401,16 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Chia việc theo quãng đường đi bộ thật nên cả nhóm không còn chạy ra ghi món cho một khách. Hai người cùng bưng một món thì bàn nào về người gần bàn đó.
 - Phòng chờ ghi ai là chủ, chủ đang chọn map; tủ đồ mở đúng nhân vật ở ghế; nút "Tôi sẵn sàng!" cho khách, chủ thấy 2/3. Kết quả có "Cặp ăn ý nhất".
 - Chạm đầu bạn đứng sát bếp là đưa đồ. Câu chờ không còn mũi tên mời chạm. Khung chỉ dẫn né đường xe.
+
+## Vòng "vô lý thì sửa" và phân biệt món (1/1)
+- Một agent chỉ nhìn ảnh, không đọc mã, đoán tên món: các món chung một map giờ khác nhau ở đĩa, dáng hoặc màu (thịt heo là miếng ba chỉ có bì, bún có rổ tre, bánh mì trứng đĩa xanh, trung thu đĩa đỏ, lẩu nồi đỏ hai quai).
+- Đồ dơ gọi đúng tên: tô dơ, ly dơ, đĩa dơ. Khách bỏ về giữa bữa cũng để lại đúng loại.
+- Agent soi điểm vô lý nấu đủ 27 món bằng chạm thật, báo 13 điểm:
+  - Bếp không nhận nấu ra món quán không bán (bò thái bỏ nồi ở quán phở từng thành bò kho kẹt trong nồi, dính 23 map). Giờ nói phải làm gì thay.
+  - NÉM ngắm chỗ nào rơi đúng chỗ đó; ném vào đĩa trên quầy, vào thùng rác đều được.
+  - Món tới sát bàn đúng lúc khách sắp về thì khách ráng thêm tối đa 1,5 giây; hết giờ lúc đang đặt món vẫn tính tiền.
+  - Chạm đồ không hợp vào đĩa thì nói lý do, không tráo tay nữa (hết quầy trống mới tráo).
+  - Dập lửa xong còn nồi khét phải cạo. Chạm bồn rửa khi cầm rau thịt thì có câu trả lời.
+  - Lời: "nấu cơm", "grill the dough".
+- Băng chuyền: chạm món đang trôi thì bếp ra đón đầu thay vì chạy theo sau. Bot dùng chung cách này: 6-2 hơn 30 đến 50%, nên nâng mốc sao 6-2.
+- Thêm `tools/luattest.js`: 15 ca nhỏ cho các luật trên.
