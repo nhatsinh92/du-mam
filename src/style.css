@@ -175,3 +175,5 @@ body.lo .ttr{font-size:14px;margin-top:0}
 
 .stat.dung{padding:12px 22px 9px;font-size:20px!important;font-weight:800;border-radius:16px;box-shadow:0 0 0 200vmax rgba(59,34,24,.38)}
 body.thin .seat .ct{font-size:11.5px}body.thin .doi{padding:0 4px;border-width:1.5px}
+/* iPhone: nhấn giữ là thao tác của game, đừng hiện kính lúp, bôi đen chữ hay bảng chép */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,.code{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
