@@ -455,3 +455,12 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
   - Cầu sập dưới chân thì rơi và choáng một nhịp, như lúc nước dâng.
 - Chưa sửa: lời chỉ vẫn bảo cầm đĩa đứng chờ lúc mưa hoặc khuất nắng; bốn người cùng theo lời ở 15-3, 18-4 đôi lúc cầm đĩa dở lên rồi lại để xuống.
 - Kiểm đếm đồ: 130.000 lượt chạm của 2–4 người vào cùng một chỗ, không món nào mất hay nhân đôi.
+
+## Vòng cảm giác chơi (1/1)
+- Một agent đo tiếng và chụp chuỗi khung của từng sự kiện, sửa 10 chỗ:
+  - Sắp khét: vòng đỏ cạn dần, bíp gấp dần. Nồi khét bỏ quên thì lửa nhú 5 giây trước khi bùng; lửa có tiếng kéo dài tới khi dập.
+  - Chuỗi mâm: nhạc lên cao theo chuỗi, từ x3 chữ vàng và pháo giấy. Đạt thêm sao giữa ván thì sao nảy ngay trên bảng điểm. Bưng kịp phút chót có "Vừa kịp!".
+  - Khách sắp bỏ về: viền đỏ đập quanh phiếu; tiếng ho, đập bàn nghe được trên loa điện thoại. Mười giây cuối đồng hồ nảy theo giây.
+  - Việc lặp nhiều (lấy, đặt, cắt) lệch cao độ chút xíu; các sự kiện trước câm nay có tiếng.
+- Mũi tên chỉ dẫn không đè lên biển sắp khét nữa. "GIỜ CAO ĐIỂM!" nhỏ lại, dời lên trên. Máy bảng: chữ "ĐỦ MÂM!" của bàn đầu nằm dưới phiếu.
+- iPhone: nhấn giữ không hiện kính lúp hay bôi đen chữ.

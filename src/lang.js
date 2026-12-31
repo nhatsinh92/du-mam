@@ -253,6 +253,7 @@ CẬP BẾN PHẢI!|DOCKED RIGHT!
 CẬP BẾN TRÁI!|DOCKED LEFT!
 Lỡ chuyến!|Missed it!
 Chuỗi x|Streak x
+Vừa kịp!|Just in time!
 Thuyền chở món! +|Boat delivery! +
 Bỏ về! -|Walked out! -
 BỎ VỀ!|LEFT!
@@ -279,7 +280,6 @@ HẾT GIỜ!|TIME'S UP!
 KHÁCH TỚI!|GUESTS!
 MƯA RỒI!|RAIN!
 Khách ngoài hiên mau nản|Patio guests lose patience
-Của bạn nè!|Here you go!
 ĐỦ MÂM! +|ALL SERVED! +
 BẾN PHẢI|RIGHT BANK
 BẾN TRÁI|LEFT BANK
