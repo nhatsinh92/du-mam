@@ -37,11 +37,12 @@ phở trụng|cooked pho noodles
 bột|flour
 bột nhào|dough
 bánh bao|steamed bun
-vỏ bánh nướng|baked crust
+vỏ bánh|mooncake crust
 gà|chicken
 gà chặt|chopped chicken
 gà rán|fried chicken
-cà phê hạt|coffee beans
+cà phê bột|ground coffee
+gạo nếp|sticky rice grains
 cà phê|coffee
 đá|ice
 đá bào|shaved ice
@@ -84,6 +85,12 @@ nhào|knead
 khứa|score
 chặt|chop
 pha|brew
+trụng|boil
+luộc|boil
+hầm|simmer
+kho|stew
+áp chảo|sear
+bào|shave
 Đĩa dưa hấu|Watermelon Plate
 Gỏi vườn|Garden Salad
 Bánh mì trứng|Egg Banh Mi
@@ -93,7 +100,7 @@ Bò né|Sizzling Beef
 Cơm tấm sườn trứng|Pork & Egg Rice
 Cơm gà rán|Fried Chicken Rice
 Phở bò|Beef Pho
-Phở đặc biệt|Special Pho
+Phở bò hành|Beef & Scallion Pho
 Bún chả|Bun Cha
 Bún riêu tôm|Shrimp Noodle Soup
 Gỏi cuốn|Spring Rolls
@@ -366,10 +373,12 @@ Tay đang bận. Đặt {0} xuống đã rồi cạo nồi|Hands full. Put the {
 {0} đang có {1} rồi, tìm chỗ khác|{0} already holds {1}, find another
 Củi chỉ để nhóm bếp|Wood is only for the stoves
 {0} phải {1} đã|{0} must be {1p} first
-Cho lên {0} đã|Put it on a {0} first
+Cho {0} đã|Put it on a {0} first
 Món này không cần|Not needed here
 {0} phải {1} trước|{0} must be {1p} first
-Xong rồi, cho lên {0} đi|It is ready, put it on a {0}
+Xong rồi, cho {0} đi|It is ready, put it on a {0}
+{0} để nguyên, cho {1} đi|{0} needs no prep, put it on a {1}
+{0} này có {1} rồi|{0} already has {1}
  còn trống mà!| is still empty!
 Thớt để cắt. Đặt {0} lên quầy trống|Boards are for chopping. Put the {0} on an empty counter
 {0} không để lên {1} được. Đặt lên quầy trống|{0} cannot go on the {1}. Use an empty counter
@@ -401,12 +410,18 @@ Chờ phà cập bến {0} rồi đưa {1} qua cửa sổ|Wait for the ferry to 
 {0} xong! {1} vào bàn {2} để bưng ra|{0} ready! {1} table {2} to serve it
 {0} xong rồi! {1} vào bàn vẫy tay để ghi món|{0} ready! {1} the waving table to take the order
 Món đã sẵn! Chờ khách gọi rồi bưng ra|Dish ready! Wait for someone to order it
-{0} vào {1} để cho lên {2}|{0} to add the {1} to the {2}
-{0} vào thùng {1} để thêm lên {2}|{0} the {1} crate to add {1} to the {2}
+{0} vào {1} để cho {2}|{0} to add the {1} to the {2}
+{0} vào thùng {1} để thêm {2}|{0} the {1} crate to add {1} to the {2}
 {0} vào bàn vẫy tay để ghi món|{0} the waving table to take the order
-Đang {0} {1}, chờ {2}{3} rồi {4} lên {5}|{0G} the {1}. When ready, add to the {5}
+Đang {0} {1}, chờ {2} rồi {3} {4}|{0G} the {1}. When ready, add to the {4}
 chín|ready
 múc|scoop
+lên {0}|on the {0}
+vào {0}|into the {0}
+rót|pour
+vớt|scoop
+xới|scoop
+gắp|pick up
 cho|put
 Hết quầy trống! {0} vào món đã xong để đổi lấy, bưng ra bàn|No free counter! {0} the finished dish to swap, then serve it
 Hết quầy trống! {0} vào {1} để đổi lấy, làm tiếp|No free counter! {0} the {1} to swap and keep going
@@ -422,6 +437,15 @@ Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0
 Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
+Không có đĩa dơ để rửa|No dirty dishes to wash
+Tay không có gì để bỏ|Nothing in hand to throw away
+Mất điện rồi|No power
+Mưa ướt vỉ rồi|The grill is wet from the rain
+Chỗ này khuất nắng rồi|This spot is out of the sun
+{0}, món ngưng chín|{0}, cooking has stopped
+{0}, {1} ngưng chín. Chờ chút...|{0}, the {1} has stopped cooking. Hold on...
+{0}. Để sẵn {1} lên quầy trống, chờ chút|{0}. Leave the {1} on an empty counter for now
+{0} xong rồi! {1} vào {2} lấy {3} để đựng|{0} ready! {1} the {2} to get a {3}
 đổi đồ|dress up
 Đổi nhân vật, đồ diện của |Change chef and outfit of 
 Mở đồ diện mới: {0}! Ở màn chính, chạm vào nhân vật để mặc.|New outfit unlocked: {0}! Tap your chef on the home screen to wear it.
@@ -476,7 +500,6 @@ Hết đĩa sạch! Để tạm lên quầy trống|No clean plates! Leave it on
 Chín|Cooked
 {0} vào món đã xong để cầm lên|{0} to pick up the finished dish
 {0} rơi dưới sàn, {1} để nhặt|{0} on the floor, {1} to pick up
-{0} {1} rồi! {2} vào {3} lấy {4} để đựng|{0} ready! {2} the {3} to get a {4}
 {0} vào {1} đang làm dở để đi lấy {2}|{0} the unfinished {1}, then go get the {2}
 {0} vào {1} để cầm lên|{0} to pick up the {1}
 Làm {0}: {1} vào thùng {2}|For the {0}: {1} the {2} crate

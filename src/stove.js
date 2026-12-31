@@ -51,7 +51,7 @@
     },
     // ---------- phần động ----------
     // chín tới đâu đổi màu tới đó (chỉ những thứ sống và chín cùng dáng)
-    mix(c, ch, id, f, x, y, k, kh) { DM.cooking(c, id, x, y, k); const mau = TINT[id + ch]; if (mau && f > .15) { const a = c.globalAlpha; c.globalAlpha = a * Math.min(1, (f - .15) / .7); DM.ngamau(c, id, mau, x, y, k); c.globalAlpha = a; } if (kh > .02 && id !== 'burnt') { const a = c.globalAlpha; c.globalAlpha = a * kh * .85; DM.xem(c, id, x, y, k); c.globalAlpha = a; } const tr = RIPE[id + ch], u = tr ? Math.pow(Math.max(0, Math.min(1, (f - .3) / .68)), 1.6) : 0; if (u > 0) { const a = c.globalAlpha; c.globalAlpha = a * u; DM.cooking(c, tr, x, y, k); c.globalAlpha = a; } },
+    mix(c, ch, id, f, x, y, k, kh) { if (id === 'shrimp' && f > .55) { id = 'shrimp_b'; k *= 1 + Math.max(0, .7 - f); } /* tôm chín là cong mình, đỏ au */ DM.cooking(c, id, x, y, k); const mau = TINT[id + ch]; if (mau && f > .15) { const a = c.globalAlpha; c.globalAlpha = a * Math.min(1, (f - .15) / .7); DM.ngamau(c, id, mau, x, y, k); c.globalAlpha = a; } if (kh > .02 && id !== 'burnt') { const a = c.globalAlpha; c.globalAlpha = a * kh * .85; DM.xem(c, id, x, y, k); c.globalAlpha = a; } const tr = RIPE[id + ch], u = tr ? Math.pow(Math.max(0, Math.min(1, (f - .3) / .68)), 1.6) : 0; if (u > 0) { const a = c.globalAlpha; c.globalAlpha = a * u; DM.cooking(c, tr, x, y, k); c.globalAlpha = a; } },
     draw(c, ch, cx, cy, s, hot, t, i, o) {
       const it = s && s.it, id = it && it.id, cook = hot && !s.done && !s.burnt, /* chín rồi bếp vẫn đỏ lửa nhỏ: nhìn là biết để lâu sẽ khét */ lo = hot && !cook && !!it, kh = !s || s.burnt || !s.done ? 0 : Math.max(0, Math.min(1, o && o.kh || 0)); c.save(); c.translate(cx, cy);
       if (ch === 'P') {

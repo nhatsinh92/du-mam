@@ -379,3 +379,12 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Bot không giành món người chơi vừa làm khi người đó đang cầm đĩa đứng gần, và không đẩy người đang đứng yên.
 - Thứ tự việc vẽ bằng chấm xúc xắc, khỏi lẫn với số bàn. Nút Khoe đứng cạnh hàng sao. Ca đêm khoá thì ghi rõ cách mở. Ba nút ca đứng yên một chỗ. Chơi một mình quá 20 giây, bỏ ván phải bấm hai lần.
 - Dáng trượt trên băng: người nghiêng, tay dang, bụi tuyết.
+
+## Vòng: đồ diện, hình món đỡ nhầm, câu nhắc đúng đời thật
+- Đồ diện mở bằng sao (9 món, từ kính râm 5 sao tới vòng sao 160 sao). Chạm đầu bếp của mình ở màn hình chính để thay. Bạn cùng phòng đều thấy.
+- Đồ uống còn dở (cà phê, xoài xay, nước dưa) luôn nằm trong bình có nắp; ly chỉ dành cho món đã xong. Vẽ lại gà sống, vỏ bánh, bánh tráng, cà phê bột, bún trong bún chả và bún riêu, nước dùng trong nồi.
+- Đồ ngả màu dần khi nấu, sém dần khi sắp khét. Cắt tới đâu thành miếng tới đó. Lẩu còn thiếu đồ thì nằm trong tô thường.
+- Câu nhắc: pha trà, trụng phở, luộc tôm, hầm xương, kho và áp chảo thịt bò, bào đá; gắp, vớt, xới, rót đúng món; lên đĩa nhưng vào tô, vào ly. "Chưa có gạo chín" thành "Chưa có cơm". Cà phê hạt đổ thẳng vào phin thành cà phê bột.
+- Mưa, khuất nắng, mất điện: lời nhắc nói rõ món đang ngưng chín, không bảo "đang nướng" nữa.
+- Nhắc lấy đồ đựng nào thì tay cầm đúng đồ đó (đo trên 108 map chơi một mình: khớp 660/660).
+- Bong bóng gọi món của quầy ngay dưới bếp dạt sang bên, khỏi che vỉ. Phiếu ván cũ không còn bay ra ở ván mới.

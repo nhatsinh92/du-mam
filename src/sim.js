@@ -163,10 +163,10 @@
       if (h.k === 'd' && !h.p.length) return { a: 'plateback' }; return { no: 'hands' };
     }
     if (ch === 'U') {
-      const cl = s ? s.c : 0; if (h && h.k === 'b') return { a: 'sinkput' }; if (!h) return cl > 0 ? { a: 'plate' } : (s && s.d ? { no: 'wash' } : null);
+      const cl = s ? s.c : 0; if (h && h.k === 'b') return { a: 'sinkput' }; if (!h) return cl > 0 ? { a: 'plate' } : { no: s && s.d ? 'wash' : 'norua' };
       if (h.k === 'n') return cl > 0 && canJoin(M, [], h.id) ? { a: 'plateadd' } : null; if (h.k === 'd' && !h.p.length) return { a: 'plateback' }; return null;
     }
-    if (ch === 'T') { if (!h) return null; if (h.k === 'n') return { a: 'trash' }; if (h.k === 'd' && h.p.length) return { a: 'trash' }; return { no: 'keep' }; }
+    if (ch === 'T') { if (!h) return { no: 'norac' }; if (h.k === 'n') return { a: 'trash' }; if (h.k === 'd' && h.p.length) return { a: 'trash' }; return { no: 'keep' }; }
     if (isSlot(ch)) {
       if (s && s.fire) return { no: 'fire' }; if (s && s.burnt) return { no: 'burnt' };
       const it = s && s.it;
@@ -204,10 +204,14 @@
   function takeFrom(S, c) { const s = S.slots[c], it = s.it; if (s.pr > 0 && !s.done) it.pr = s.pr; clearSlot(S, c); return it; }
 
   // lấy đồ đựng: ra đúng loại của món đang cần (món chín chờ lâu nhất, rồi phần khách sắp hết kiên nhẫn nhất), v = mã món. Chỉ để nhìn, không đổi luật
-  function pickVes(G, have) {
-    const M = G.M, S = G.S; let id = have, o = -1; if (!id) for (const k in S.slots) { const s = S.slots[k]; if (s.it && s.done && !s.burnt && !s.fire && needDish(s.it) && s.ov > o) { o = s.ov; id = s.it.id; } }
-    let r = null, w = 1e9; for (const t of S.T) if (t.st === 'food' && t.pat < w) { const i = t.o.findIndex((q, j) => !t.g[j] && (!id || RECIPES[q].parts.indexOf(id) >= 0)); if (i >= 0) { w = t.pat; r = t.o[i]; } }
-    return r || DM.recFor(M.menu, id ? [id] : []) || M.menu[0];
+  function pickVes(G, have) { /* chưa có gì chín thì nhìn nồi nào sắp xong nhất */
+    const M = G.M, S = G.S, D = []; for (const k in S.slots) if (S.slots[k].it && S.slots[k].it.k === 'd') D.push(S.slots[k].it.p); for (const q of S.P) if (q.h && q.h.k === 'd') D.push(q.h.p.length ? q.h.p : q.h.v && RECIPES[q.h.v] ? RECIPES[q.h.v].parts : []); /* đồng đội cầm đĩa trống đi múc món nào thì coi như món đó có người lo */
+    /* phần này còn khách nào thiếu không (trừ những đĩa đã có nó): đồ thừa trong nồi thì bỏ qua */ const thieu = z => S.T.reduce((n, t) => n + (t.st === 'food' ? t.o.filter((q, j) => !t.g[j] && RECIPES[q].parts.indexOf(z) >= 0).length : 0), 0) > D.filter(q => q.indexOf(z) >= 0).length;
+    let id = have, o = -1; const chin = dk => { if (!id) for (const k in S.slots) { const s = S.slots[k]; if (s.it && s.done && !s.burnt && !s.fire && needDish(s.it) && s.ov > o && (!dk || thieu(s.it.id))) { o = s.ov; id = s.it.id; } } }; chin(1);
+    if (!id) { let L = 1e9; for (const k in S.slots) { const s = S.slots[k], ch = tile(G, +k), st = STATIONS[ch], q = s.it && s.it.k === 'n' && !s.done && !s.burnt && !s.fire && st && st.cook && TRANS[s.it.id + '|' + st.verb]; if (q && q.t - (s.pr || 0) < L && needDish({ k: 'n', id: q.out }) && thieu(q.out)) { L = q.t - (s.pr || 0); id = q.out; } } }
+    chin(0); const E = S.P.filter(q => q.h && q.h.k === 'd' && !q.h.p.length && q.h.v).map(q => q.h.v); let r = null, r0 = null;
+    for (const t of S.T.filter(t => t.st === 'food').sort((a, b) => a.pat - b.pat)) for (let j = 0; j < t.o.length && !r; j++) { const q = t.o[j]; if (t.g[j] || id && RECIPES[q].parts.indexOf(id) < 0) continue; const e = E.indexOf(q); if (e >= 0) { E.splice(e, 1); r0 = r0 || q; } else r = q; }
+    r = r || r0; return r || DM.recFor(M.menu, id ? [id] : []) || M.menu[0];
   }
   // đồ đựng trống nhận phần đầu tiên mà khác loại (đĩa, tô, ly) thì báo là vừa đổi
   function fits(G, d, id, x, y) { if (d.p.length || !d.v) return; const a = DM.vesFor(G.M.menu, [], d.v), b = DM.vesFor(G.M.menu, [id], d.v); if (a !== b) ev(G.S, 'doi', x, y, b); }
@@ -228,7 +232,7 @@
       case 'plateback': { const s = S.slots[c] || (S.slots[c] = ch === 'U' ? { d: 0, c: 0, pr: 0 } : { n: 0 }); if (ch === 'U') s.c++; else if (s.n < 90) s.n++; p.h = null; ev(S, 'plate', x, y); break; }
       case 'sinkput': { const s = S.slots[c] || (S.slots[c] = { d: 0, c: 0, pr: 0 }); s.d += h.n; p.h = null; ev(S, 'splash', x, y); break; }
       case 'trash': if (h.k === 'd') { p.h.v = DM.recFor(M.menu, h.p, h.v); p.h.p = []; } else p.h = null; p.st.trash++; ev(S, 'trash', x, y); break;
-      case 'take': p.h = by(p, takeFrom(S, c)); ev(S, 'take', x, y, p.h.id || ''); break;
+      case 'take': { const z = takeFrom(S, c); if (z.k === 'd' && !z.p.length) z.v = pickVes(G); p.h = by(p, z); } ev(S, 'take', x, y, p.h.id || ''); break;
       case 'put': { setSlot(S, c, by(p, h), p.i); p.h = null; if (STATIONS[ch] && STATIONS[ch].cook) { p.st.cook++; ev(S, 'cook', x, y, ch); } else ev(S, 'put', x, y); pipe(G, c); break; }
       case 'cui': p.h = null; addCui(G, c, p); break;
       case 'swap': { const it = takeFrom(S, c); setSlot(S, c, by(p, h), p.i); p.h = by(p, it); ev(S, STATIONS[ch] && STATIONS[ch].cook ? 'cook' : 'put', x, y, ch); ev(S, 'swap', x, y, p.i); break; }
@@ -517,6 +521,6 @@
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
-  Object.assign(DM, { mateInFront, facing, aimEnd, gateWin, fuel, cold, roomCui, woodCh, HZ, DT, W, H, compile, create, addP, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, phaAt, docked, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { pickVes, mateInFront, facing, aimEnd, gateWin, fuel, cold, roomCui, woodCh, HZ, DT, W, H, compile, create, addP, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, phaAt, docked, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);
