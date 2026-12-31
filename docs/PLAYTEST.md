@@ -247,3 +247,8 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 ### Bàn ăn mỗi thế giới một kiểu
 - Khăn trải bàn và ghế trước đây giống hệt nhau ở mọi nơi. Giờ 18 thế giới có màu khăn, màu ghế và hoa văn riêng (ca rô, chiếu cói, thổ cẩm, hoa mai, ô ly...). Mặt bàn luôn nhạt để món nổi rõ. Đã soi ở cỡ điện thoại, cả ca đêm.
 - Phòng 4 máy, hai tiếng, chơi trọn 9-3.
+
+### Bảng kết quả
+- Chơi 1 hoặc 2 người thì nửa bên phải trống, đầu bếp nhỏ xíu: giờ đầu bếp đứng to trên bục màu của mình. Chưa qua màn thì đầu bếp ôm đầu buồn (trước đây đứng yên). Đã soi iPhone SE, iPhone 13, ngang và dọc, 1, 2 và 4 người.
+- Soi lại trang chủ, chọn map, thẻ mở màn hai tiếng: không có chỗ tràn chữ.
+- Phòng 4 máy, hai tiếng, chơi trọn 16-5.
