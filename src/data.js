@@ -10,7 +10,7 @@
   }
   /* Hai ngôn ngữ. Trong mã viết tiếng Việt, tiếng Anh tra ở lang.js. Dùng: Tr('câu') hoặc Tr`câu có ${biến}` (biến là chữ thì cũng được tra luôn).
      Câu không có bản dịch thì để nguyên. tools/langtest.js canh không để sót câu nào. */
-  const EV = { chop: ['chopping', 'chopped'], boil: ['boiling', 'boiled'], fry: ['frying', 'fried'], grill: ['grilling', 'grilled'], steam: ['steaming', 'steamed'], blend: ['blending', 'blended'], knead: ['kneading', 'kneaded'], score: ['scoring', 'scored'], brew: ['brewing', 'brewed'], simmer: ['simmering', 'simmered'], stew: ['stewing', 'stewed'], sear: ['searing', 'seared'], shave: ['shaving', 'shaved'] };
+  const EV = { chop: ['chopping', 'chopped'], boil: ['boiling', 'boiled'], fry: ['frying', 'fried'], grill: ['grilling', 'grilled'], steam: ['steaming', 'steamed'], blend: ['blending', 'blended'], knead: ['kneading', 'kneaded'], score: ['scoring', 'scored'], brew: ['brewing', 'brewed'], simmer: ['simmering', 'simmered'], stew: ['stewing', 'stewed'], sear: ['searing', 'seared'], shave: ['shaving', 'shaved'], slice: ['slicing', 'sliced'] };
   DM.lang = 'vi'; DM.EN = new Map(); DM.Tr = (s, ...v) => { const en = DM.lang === 'en'; if (Array.isArray(s)) { if (!en) return s.reduce((a, q, i) => a + v[i - 1] + q); const k = s.reduce((a, q, i) => a + '{' + (i - 1) + '}' + q), t = DM.EN.get(k); return t === undefined ? s.reduce((a, q, i) => a + DM.Tr(v[i - 1]) + q) : t.replace(/\{(\d)([gGp]?)\}/g, (_, i, f) => { const w = DM.Tr(v[i]), q = f && EV[w]; /* {0g} chopping, {0G} Chopping, {0p} chopped */ return !q ? w : f === 'p' ? q[1] : f === 'G' ? q[0][0].toUpperCase() + q[0].slice(1) : q[0]; }); } if (!en || typeof s !== 'string') return s; const t = DM.EN.get(s); return t === undefined ? s : t; };
   const Tr = DM.Tr;
   // Chữ thường trên map = thùng nguyên liệu (k dành cho bàn khách)
@@ -69,11 +69,11 @@
     cahap: { name: 'Cá hấp hành', v: 'dia', parts: ['fish_h', 'onion_c'] },
     cakhoai: { name: 'Cá chiên khoai tây', v: 'dia', parts: ['fish_f', 'fries'] },
     khoai: { name: 'Khoai chiên', v: 'dia', parts: ['fries'] },
-    banhbao: { name: 'Bánh bao', v: 'dia', parts: ['bao'] },
+    banhbao: { name: 'Bánh bao chay', v: 'dia', parts: ['bao'] },
     xoiga: { name: 'Xôi gà', v: 'dia', parts: ['rice_h', 'chicken_f'] },
     xoidau: { name: 'Xôi đậu xanh', v: 'dia', parts: ['rice_h', 'bean_b'] },
     trungthu: { name: 'Bánh trung thu', v: 'dia', parts: ['crust', 'bean_b'] },
-    sinhtodua: { name: 'Nước ép dưa', v: 'ly', parts: ['melon_j'] },
+    sinhtodua: { name: 'Nước dưa hấu', v: 'ly', parts: ['melon_j'] },
     sinhtoxoai: { name: 'Sinh tố xoài', v: 'ly', parts: ['mango_j', 'milk'] },
     trada: { name: 'Trà đá', v: 'ly', parts: ['tea_b', 'ice'] },
     trasua: { name: 'Trà sữa trân châu', v: 'ly', parts: ['tea_b', 'milk', 'pearl_b'] },
@@ -101,8 +101,8 @@
   const recFor = (menu, parts, v) => { const ok = q => parts.every(p => R[q].parts.indexOf(p) >= 0); return v && R[v] && menu.indexOf(v) >= 0 && ok(v) ? v : menu.find(ok); };
   const vesFor = (menu, parts, v) => { const r = recFor(menu, parts, v); return r ? R[r].v : 'dia'; };
   const VERB_TILE = { cut: 'C', boil: 'P', fry: 'N', grill: 'G', steam: 'H', blend: 'X' };
-  // động từ đúng với từng thứ: bột thì nhào, cà phê thì pha phin, cá thì khứa, gà thì chặt
-  const VB = { cut: 'cắt', boil: 'nấu', fry: 'chiên', grill: 'nướng', steam: 'hấp', blend: 'xay' }, VB1 = { 'dough|cut': 'nhào', 'fish|cut': 'khứa', 'chicken|cut': 'chặt', 'coffee|blend': 'pha', 'tea|boil': 'pha', 'pho|boil': 'trụng', 'bun|boil': 'trụng', 'shrimp|boil': 'luộc', 'pearl|boil': 'luộc', 'bone|boil': 'hầm', 'beef|boil': 'kho', 'beef|fry': 'áp chảo', 'ice|blend': 'bào' };
+  // động từ đúng với từng thứ: bột thì nhào, cà phê thì pha phin, cá thì khứa, gà thì chặt, thịt thì thái
+  const VB = { cut: 'cắt', boil: 'nấu', fry: 'chiên', grill: 'nướng', steam: 'hấp', blend: 'xay' }, VB1 = { 'dough|cut': 'nhào', 'fish|cut': 'khứa', 'chicken|cut': 'chặt', 'beef|cut': 'thái', 'pork|cut': 'thái', 'coffee|blend': 'pha', 'tea|boil': 'pha', 'pho|boil': 'trụng', 'bun|boil': 'trụng', 'shrimp|boil': 'luộc', 'pearl|boil': 'luộc', 'bone|boil': 'hầm', 'beef|boil': 'kho', 'beef|fry': 'áp chảo', 'ice|blend': 'bào' };
   /* map có xôi thì thùng gạo là gạo nếp (không map nào vừa cơm vừa xôi) */
   const tenGao = menu => { NAMES.rice = menu.some(r => R[r].parts.includes('rice_h')) ? 'gạo nếp' : 'gạo'; };
   const verbVi = (id, v) => Tr(VB1[rawOf(id) + '|' + v] || VB[v] || 'nấu');

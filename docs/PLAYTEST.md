@@ -464,3 +464,12 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
   - Việc lặp nhiều (lấy, đặt, cắt) lệch cao độ chút xíu; các sự kiện trước câm nay có tiếng.
 - Mũi tên chỉ dẫn không đè lên biển sắp khét nữa. "GIỜ CAO ĐIỂM!" nhỏ lại, dời lên trên. Máy bảng: chữ "ĐỦ MÂM!" của bàn đầu nằm dưới phiếu.
 - iPhone: nhấn giữ không hiện kính lúp hay bôi đen chữ.
+
+## Vòng đầu bếp Việt khó tính (1/1)
+- Một agent soi 27 món từ phiếu tới bếp, sửa 10 nhóm:
+  - Bếp tắt giữa chừng thì món nửa chín không còn hiện lại như sống.
+  - Bỏ hành khỏi hình bảy món không có hành trong công thức. Dưa leo giống hành thì thay bằng chén tương ớt, nước mắm.
+  - Rau trong bánh mì thịt, bún chả, lẩu đúng là xà lách vừa cắt. Bánh trung thu nhân đậu xanh. Chè rắc đậu, xoài khứa ô vuông.
+  - Một đùi gà sống ra một đùi gà rán. Cơm, xôi, bún, phở, bánh bao nở dần khi gần chín (từ khoảng 3/4 thời gian). Đá bào thành tuyết đá.
+  - Tên: "Nước dưa hấu", "thái" thịt, "Bánh bao chay" (bánh không nhân), tiếng Anh sửa bốn món.
+- Lời chỉ cho nhiều người: vừa bảo đặt đĩa dở xuống thì không bảo cầm lên lại ngay (39 lần còn 1 trên 4 map).

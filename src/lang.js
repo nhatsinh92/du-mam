@@ -84,6 +84,7 @@ xay|blend
 nhào|knead
 khứa|score
 chặt|chop
+thái|slice
 pha|brew
 trụng|boil
 luộc|boil
@@ -103,21 +104,21 @@ Phở bò|Beef Pho
 Phở bò hành|Beef & Scallion Pho
 Bún chả|Bun Cha
 Bún riêu tôm|Shrimp Noodle Soup
-Gỏi cuốn|Spring Rolls
+Gỏi cuốn|Summer Rolls
 Lẩu tôm|Shrimp Hotpot
-Cá hấp hành|Steamed Fish
+Cá hấp hành|Scallion Steamed Fish
 Cá chiên khoai tây|Fish & Chips
 Khoai chiên|French Fries
-Bánh bao|Steamed Bun
+Bánh bao chay|Plain Steamed Bun
 Xôi gà|Chicken Sticky Rice
 Xôi đậu xanh|Mung Bean Sticky Rice
 Bánh trung thu|Mooncake
-Nước ép dưa|Watermelon Juice
+Nước dưa hấu|Watermelon Juice
 Sinh tố xoài|Mango Smoothie
 Trà đá|Iced Tea
 Trà sữa trân châu|Bubble Tea
 Cà phê sữa|Milk Coffee
-Chè đậu đá bào|Shaved Ice Dessert
+Chè đậu đá bào|Mung Bean Shaved Ice
 Cô Tư Nón Lá|Miss Tu
 Bếp Trưởng Mướp|Chef Tabby
 Tí Dép Lào|Flip-Flop Ti
