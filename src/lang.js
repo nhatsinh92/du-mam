@@ -437,6 +437,14 @@ Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0
 Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
+CÓ TÔI!|ON IT!
+chủ phòng|host
+Chủ phòng đang chọn map...|The host is picking a map...
+Không hụt bàn nào, chỉ thiếu {0}k: nấu sẵn món kế trong lúc chờ khách nhé.|No table missed, just {0}k short: prep the next dish while you wait.
+Cặp ăn ý nhất: |Best duo: 
+, {0} lần chuyền tay|, {0} handoffs
+Tôi sẵn sàng!|I'm ready!
+Đã sẵn sàng|Ready
 Thử thách: |Challenge: 
 Không để khách nào bỏ về|No guest leaves angry
 Chuỗi {0} bàn đủ món liền nhau|A streak of {0} full tables
@@ -1098,7 +1106,7 @@ Lối vừa lau thì trơn, lối khô thì xa. Lướt nhanh hay đi chắc?|Th
 Lau hành lang giữa|Mopping the middle
 Lau hai đầu|Mopping both ends
 Cửa Sổ Căng Tin|Canteen Window
-Bếp trong, sân ngoài, chỉ thông nhau qua ô cửa. Ai xếp món, ai đứng ngoài bưng?|Kitchen inside, yard outside, one window between. Who plates, who serves?
+Bếp trong, sân ngoài, đưa món qua ô cửa cho khỏi chạy vòng. Ai xếp món, ai đứng ngoài bưng?|Kitchen inside, yard outside: pass dishes through the window to save the walk. Who plates, who serves?
 Liên Hoan Bế Giảng|End-of-Year Party
 Bữa cuối năm học: bàn lớn, bóng lăn, trống giục. Món nào nấu trước cho kịp cả bàn?|Last day of school: big tables, rolling balls, drums. What do you cook first?
 Phà Qua Sông|River Ferry

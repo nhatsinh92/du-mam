@@ -56,7 +56,7 @@
           '#.k..........k.#',
           '#....kk..kk....#',
           '##UU=##==##=UU##'] },
-      { id: '16-5', name: 'Cửa Sổ Căng Tin', q: 'Bếp trong, sân ngoài, chỉ thông nhau qua ô cửa. Ai xếp món, ai đứng ngoài bưng?', menu: ['banhbao', 'bunrieu'], time: 210, party: 3, dirty: true, diff: .7, sync: 14, guests: { group: .6 }, pat: 1.08,
+      { id: '16-5', name: 'Cửa Sổ Căng Tin', q: 'Bếp trong, sân ngoài, đưa món qua ô cửa cho khỏi chạy vòng. Ai xếp món, ai đứng ngoài bưng?', menu: ['banhbao', 'bunrieu'], time: 210, party: 3, dirty: true, diff: .7, sync: 14, guests: { group: .6 }, pat: 1.08,
         rows: [
           '################',
           '#ouwtcCCHHPPPPT#',

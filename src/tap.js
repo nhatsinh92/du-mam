@@ -29,6 +29,7 @@
     if (G.M.map.pha && (x < -.15 || x > W + .15)) { let b = -1, bd = 1.7; G.M.tables.forEach((m, i) => { if (!m.ship || (m.x < W / 2) !== (x < 0)) return; const d = Math.abs(m.y + .4 - y) - (S.T[i].st === 'food' ? .4 : 0); if (d < bd) { bd = d; b = m.y * W + m.x; } }); if (b >= 0) return { k: 'cell', c: b, d: 0 }; }
     const inW = cx >= 0 && cy >= 0 && cx < W && cy < H, fc = inW ? cy * W + cx : -1, floor = inW && !DM.solid(G, fc);
     if (!p.h && !this.q.length) { let f = null, fd = .4; for (const e of S.floor) { const d = Math.hypot(e.x - x, e.y - y); if (d < fd) { fd = d; f = e; } } if (f) return { k: 'item', x: f.x, y: f.y }; }
+    /* chạm đầu bạn tay không đang đứng sát bếp: bếp không dùng được với đồ đang cầm thì là muốn đưa cho bạn */ if (p.h && best && !useful(G, p, best.c)) for (const m of S.P) if (m !== p && !m.h && Math.abs(m.x - x) < .5 && y > m.y - 1.25 && y < m.y + .35) return { k: 'mate', n: m.i };
     if (best && best.d < .02) return best;
     if (p.h) for (const m of S.P) if (m !== p && Math.abs(m.x - x) < .5 && y > m.y - 1.25 && y < m.y + .35) return { k: 'mate', n: m.i };
     if (!p.h || this.q.length) { let f = null, fd = .6; for (const e of S.floor) { const d = Math.hypot(e.x - x, e.y - y); if (d < fd) { fd = d; f = e; } } if (f) return { k: 'item', x: f.x, y: f.y }; }

@@ -54,18 +54,25 @@
   };
   /* Chia việc: người tay không số thứ tự nhỏ hơn nhận việc trước, mình nhận việc kế. Đồ bạn đang cầm coi như có người lo. Ai đứng im quá 4 giây thì thôi chờ người đó. */
   let EX = null;
+  /* quãng đường đi bộ thật tới ô c (vòng qua quầy, hẻm), không phải đường chim bay */
+  const BW = new WeakMap(); function buoc(G, z, c) {
+    const S = G.S, k0 = DM.cellAt(z.x, z.y); let B = BW.get(G); if (!B || B.t > S.tick || S.tick - B.t > 12) BW.set(G, B = { t: S.tick, m: {} }); let d = B.m[k0];
+    if (!d) { d = B.m[k0] = new Int16Array(W * H).fill(999); if (k0 >= 0) { d[k0] = 0; const Q = [k0]; for (let h = 0; h < Q.length; h++) { const q = Q[h]; for (const n of [q % W ? q - 1 : -1, q % W < W - 1 ? q + 1 : -1, q - W, q + W]) if (n >= 0 && n < W * H && d[n] > d[q] + 1 && !DM.solid(G, n)) { d[n] = d[q] + 1; Q.push(n); } } } }
+    const y = c / W | 0, m = DM.tile(G, c) === 'k' ? G.M.tables[G.M.tableAt[c]] : null, w = m ? m.w : 1, x0 = m ? m.x : c % W; let b = 999, e = 9; for (let i = 0; i < w; i++) { const q = y * W + x0 + i; for (const n of [q % W ? q - 1 : -1, q % W < W - 1 ? q + 1 : -1, q - W, q + W]) if (n >= 0 && n < W * H && d[n] < b) b = d[n]; }
+    e = Math.hypot(x0 + w / 2 - z.x, y + .5 - z.y); return b < 999 ? b + e * .1 : 40 + e; /* phần lẻ để hai người cùng số bước không bằng nhau */
+  }
   function team(G, i, m, R) {
     const S = G.S, p = S.P[i]; if (S.P.length < 2) return coach(G, i, m, R); const ex = { c: {}, q: {} }; S.P.forEach((q, j) => { if (j !== i && q.h) { if (q.h.k === 'n') ex.q[q.h.id] = (ex.q[q.h.id] || 0) + 1; else if (q.h.k === 'd') { (ex.d || (ex.d = [])).push(q.h.p); } } });
     m.tm = m.tm || []; S.P.forEach((q, j) => { if (j === i || q.bot) return; const u = m.tm[j] || (m.tm[j] = { x: q.x, y: q.y, k: S.tick, m: {} }); if (q.h || q.work >= 0 || Math.hypot(u.x - q.x, u.y - q.y) > .4) { u.x = q.x; u.y = q.y; u.k = S.tick; } });
     /* chỉ tính là vắng mặt khi đứng yên lúc có việc: đang chờ khách, chờ món chín thì vẫn là người chơi */
     if (!(m.tmk > S.tick)) { m.tmk = S.tick + 15; S.P.forEach((q, j) => { const u = m.tm[j]; if (j === i || !u || q.h || q.work >= 0) return; const a = coach(G, j, u.m, null); if (!a || a.w || a.c < 0 && !a.f) u.k = S.tick; }); }
-    EX = ex; const DC = (z, c) => Math.hypot(c % W + .5 - z.x, (c / W | 0) + .5 - z.y); try {
+    EX = ex; const DC = (z, c) => buoc(G, z, c); try {
       S.P.forEach((q, j) => { if (j !== i && q.work >= 0 && DM.tile(G, q.work) !== 'U') ex.c[q.work] = 1; });   // bạn đang làm dở ở đó thì để bạn làm nốt
       if (!p.h && p.work < 0) for (let j = 0; j < i; j++) { const q = S.P[j], u = m.tm[j]; if (!u || q.h || q.work >= 0 || q.stun > 0 || S.tick - u.k > 120) continue; const a = coach(G, j, u.m, null); if (!a) continue; if (a.e) { const e = ex.e || (ex.e = {}); e[a.e] = (e[a.e] || 0) + 1; } if (a.q) ex.q[a.q] = (ex.q[a.q] || 0) + 1; else if (a.f) ex.f = a.f; else if (a.c >= 0) { if (DC(p, a.c) < DC(q, a.c) - 1.5) continue; const s = S.slots[a.c]; if (s && s.it || DM.tile(G, a.c) === 'k') ex.c[a.c] = 1; else if ('DU'.includes(DM.tile(G, a.c))) ex.pl = (ex.pl || 0) + 1; } }
       // việc này có bạn tay không khác đứng gần hơn hẳn: nhường
       if (!p.h && p.work < 0) for (let j = i + 1; j < S.P.length; j++) { const q = S.P[j], u = m.tm[j]; if (!u || q.h || q.work >= 0 || q.stun > 0 || q.bot || S.tick - u.k > 120) continue; const a = coach(G, j, u.m, null); if (!a || a.f || a.c < 0 || DC(q, a.c) >= DC(p, a.c) - 1.5) continue; const s = S.slots[a.c]; if (s && s.it || DM.tile(G, a.c) === 'k') ex.c[a.c] = 1; }
       /* hai người cùng nhắm một nồi, một thớt, một quầy: người đang cầm đồ được trước người tay không, cùng cầm đồ thì ai gần hơn được, người kia lo chỗ khác */
-      if (p.work < 0) for (let j = 0; j < S.P.length; j++) { const q = S.P[j], u = m.tm[j]; if (j === i || !u || !q.h || q.work >= 0 || q.stun > 0 || q.bot || S.tick - u.k > 120) continue; const b = coach(G, j, u.m, null); if (!b || b.c < 0 || ex.c[b.c]) continue; if (DM.tile(G, b.c) === 'k') { /* cùng bưng một món tới bàn chỉ cần một đĩa */ const r = p.h && p.h.k === 'd' && q.h.k === 'd' && DM.matchRecipe(G.M, p.h.p), t = S.T[G.M.tableAt[b.c]]; if (!r || DM.matchRecipe(G.M, q.h.p) !== r || !t.o || t.o.filter((o, z) => o === r && !t.g[z]).length > 1) continue; } else if (!DM.isSlot(DM.tile(G, b.c))) continue; if (p.h) { const D = z => Math.hypot(b.c % W + .5 - z.x, (b.c / W | 0) + .5 - z.y), d = D(q) - D(p); if (d > .3 || d > -.3 && j > i) continue; } ex.c[b.c] = 1; }
+      if (p.work < 0) for (let j = 0; j < S.P.length; j++) { const q = S.P[j], u = m.tm[j]; if (j === i || !u || !q.h || q.work >= 0 || q.stun > 0 || q.bot || S.tick - u.k > 120) continue; const b = coach(G, j, u.m, null); if (!b || b.c < 0 || ex.c[b.c]) continue; if (DM.tile(G, b.c) === 'k') { /* cùng bưng một món tới bàn chỉ cần một đĩa */ const r = p.h && p.h.k === 'd' && q.h.k === 'd' && DM.matchRecipe(G.M, p.h.p), t = S.T[G.M.tableAt[b.c]]; if (!r || DM.matchRecipe(G.M, q.h.p) !== r || !t.o || t.o.filter((o, z) => o === r && !t.g[z]).length > 1) continue; } else if (!DM.isSlot(DM.tile(G, b.c))) continue; if (p.h) { const D = z => buoc(G, z, b.c), d = D(q) - D(p); if (d > .3 || d > -.3 && j > i) continue; } ex.c[b.c] = 1; }
       const a = coach(G, i, m, R); if (a && (a.c >= 0 || a.f)) return a; EX = null; const b = Object.keys(ex.c).length || ex.pl || ex.f ? coach(G, i, m, R) : a; return b && b.c >= 0 && b.w ? b : a || b;
     } finally { EX = null; }
   }
@@ -81,7 +88,7 @@
     if (f) for (const c in S.slots) { const q = S.slots[c].it, r = q && q.k === 'd' && q.p.length && DM.matchRecipe(M, q.p); if (r && want[r] && !soonR(r) && !--want[r]) delete want[r]; }
     // trạm làm việc v: here = lúc này trên map có không, room = có chỗ trống dùng được không
     const spot = (v, f) => cells((ch, c, s) => ch === DM.VERB_TILE[v] && (DM.active(G, c) || S.cui) && f(s)).length > 0, here = v => spot(v, () => 1), room = v => spot(v, s => !(s && (s.it || s.fire))) || M.power && cells((ch, c, s) => ch === DM.VERB_TILE[v] && !(s && s.it)).length > 0, pile = (K, v) => DM.tile(G, near(K)) === 'U' ? Tr('bồn có đồ sạch') : (z => z && z.it && z.it.k === 'd' && !z.it.p.length)(S.slots[near(K)]) ? Tr`${v} trống` : Tr`chồng ${v}`;
-    const wants = Object.keys(want), dt = (q, k) => Math.hypot(M.tables[k].x + M.tables[k].w / 2 - q.x, M.tables[k].y - q.y);   // bàn mà bạn khác đứng gần hơn, tay đang rảnh thì để bạn đó ghi
+    const wants = Object.keys(want), dt = (q, k) => buoc(G, q, M.tables[k].y * W + M.tables[k].x);   // bàn mà bạn khác đứng gần hơn, tay đang rảnh thì để bạn đó ghi
     if (p.work >= 0) { const w = DM.tile(G, p.work); return wt(w === 'U' ? Tr('Đang rửa...') : w === 'C' ? Tr`Đang ${vb('cut', ((S.slots[p.work] || {}).it || {}).id)}, chờ chút...` : Tr('Đang làm...'), p.work); }
     const burnt = cells((ch, c, s) => s && (s.fire || s.burnt)), blaze = burnt.filter(c => S.slots[c].fire); if (blaze.length && h) return say(Tr`Cháy rồi! ${tap} vào bếp để dập lửa`, near(blaze)); if (burnt.length && !h) { const c = near(burnt); return say(S.slots[c].fire ? Tr('Cháy rồi! Chạm vào bếp để dập lửa') : Tr('Đồ cháy khét: chạm vào để cạo sạch'), c); }
     // bếp củi

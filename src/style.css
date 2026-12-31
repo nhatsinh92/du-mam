@@ -168,3 +168,6 @@ body.lo.xlo .seat .ct{font-size:12px}body.lo.xlo .doi{padding:0 4px;border-width
 .card h3 .son{margin:0 0 0 .45em}.ttb:not(.ok) .son,.ttr:not(.ok) .son{background:transparent;color:transparent;box-shadow:inset 0 0 0 2px #B99A6B;transform:none}
 .ttr{font-weight:600;line-height:1.3;margin-top:3px}.ttr.ok .son{animation:dongdau .35s 1.5s cubic-bezier(.3,1.6,.6,1) backwards}@keyframes dongdau{from{transform:rotate(14deg) scale(3.4);opacity:0}}
 body.lo .ttr{font-size:14px;margin-top:0}
+
+.dem{display:inline-block;margin-left:8px;padding:0 9px;border-radius:12px;background:#FFF3DC;color:#3B2218;font-size:.82em}.dem[hidden]{display:none}.brief.du .go{animation:nhun .5s ease-in-out infinite alternate}@keyframes nhun{to{transform:translateY(-4px)}}.ct .chu{color:#B8720A;font-weight:800;white-space:nowrap}body.lo .ct .chu{font-size:11px;letter-spacing:-.3px}.aw .cap{grid-column:1/-1;margin:0;text-align:center;font-size:14px;line-height:1.2}
+.aw .cap b{display:inline;font-size:inherit}body.lo .aw .cap{font-size:12.5px;line-height:1.1}.btn:not(.go)>.dem{background:#FFD23F}

@@ -394,3 +394,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Tiếng cắt khác nhau cho gà, thịt cá, rau hành, trái mọng nước, bột; tiếng bày món theo thứ vừa cho vào (nước ọc ạch, đá lanh canh, đồ chiên rộp). Khách có giọng ê a khi ngồi, gọi món, khen, bực. Đo 20 giây map đông: đỉnh 0,95, không vỡ tiếng.
 - Thanh kiên nhẫn nằm trên bong bóng, không che mặt khách. Số bàn vẽ sau cùng ở góc bàn. Mũi tên băng chuyền không tràn. Đĩa dơ có vệt sốt. Thịt trên cơm tấm, bún chả, bò né đúng miếng vừa nấu. Thùng rác vẽ lại. Ghế nằm sau người đi ngang. Chữ MỜI VÀO đổi màu theo mái.
 - Phiếu ván cũ, chữ bay lặp từ, chữ bị cắt ở mép: đã sửa.
+
+## Vòng: bốn máy chơi chung 5 ván (1-4, 16-5, 3-1, 8-5n, Đổi gió 11-3)
+- Bốn máy không lệch nhau. Chỗ yếu là khách mới vào: Ca đêm và Đổi gió không chỉ câu nào, lời chỉ ở máy khách không bao giờ tắt. Đã sửa, người dưới 6 sao được chỉ 3 món đầu ở mọi loại map.
+- GỌI: chữ to hơn trên máy nhỏ, bàn hoặc thùng được nhắc nháy viền màu người gọi, map Truyền Miệng hiện lại phiếu 4 giây. Bạn khác làm đúng việc đó thì hô "CÓ TÔI!".
+- Chia việc theo quãng đường đi bộ thật nên cả nhóm không còn chạy ra ghi món cho một khách. Hai người cùng bưng một món thì bàn nào về người gần bàn đó.
+- Phòng chờ ghi ai là chủ, chủ đang chọn map; tủ đồ mở đúng nhân vật ở ghế; nút "Tôi sẵn sàng!" cho khách, chủ thấy 2/3. Kết quả có "Cặp ăn ý nhất".
+- Chạm đầu bạn đứng sát bếp là đưa đồ. Câu chờ không còn mũi tên mời chạm. Khung chỉ dẫn né đường xe.
