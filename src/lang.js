@@ -546,6 +546,9 @@ Hoa đăng soi trúng bàn thì khách mải ngắm, không sốt ruột. Bưng 
 Quầy xanh là đơn giao: khỏi ghi món, khỏi rửa đĩa. Gom đủ cả gói được thưởng lớn.|Green counters are deliveries: no order to take, no plates to wash. A complete bag pays a big bonus.
 Ô vàng báo món đang được chuộng: bưng đúng món đó ăn gấp đôi, khách cũng hay gọi món đó. Hết giờ thì đổi món.|The yellow box shows the hot dish: it pays double and gets ordered more. It changes when time is up.
 Nước lên thì lội rất chậm. Đi theo lối ván khô, hoặc ném đồ qua.|Wading in high water is very slow. Use the dry planks, or throw things across.
+Cầu sập rồi, chờ cầu nối lại|The bridge is down, wait for it to come back
+Đường đang bị chặn, chờ chút|The way is blocked, wait a moment
+ hoặc ném đồ qua| or throw it across
 Bến hết chỗ, thuyền kẹt giữa sông: |Dock is full, the boat is stuck: 
 Cuối băng chuyền hết chỗ: |End of the conveyor is full: 
  vào đây lấy bớt đồ| here to clear some space

@@ -173,7 +173,7 @@
       if (!h) { if (!it) return null; if (needDish(it)) return { no: s.done || ch === '=' ? 'dish' : 'cooking' }; return canTake(G, c, s) ? { a: 'take' } : { no: 'cooking' }; }
       if (!it) return canPlace(G, c, h) ? { a: 'put' } : { no: 'place' };
       if (h.k === 'n' && it.k === 'd') { if (canJoin(M, it.p, h.id)) return { a: 'join' }; }
-      if (h.k === 'd' && it.k === 'n') { if (ready(G, c, s) && canJoin(M, h.p, it.id)) return { a: 'scoop' }; if (!ready(G, c, s)) return { no: 'cooking' }; }
+      if (h.k === 'd' && it.k === 'n') { if (ready(G, c, s) && canJoin(M, h.p, it.id)) return { a: 'scoop' }; if (!ready(G, c, s)) { const o = TRANS[it.id + '|' + (STATIONS[ch] || {}).verb]; return { no: o && !canJoin(M, h.p, o.out) ? 'join' : 'cooking' }; } }   // nồi đang nấu thứ đĩa này không cần: báo ngay, đừng để đứng đợi
       if (h.k === 'd' && it.k === 'd' && h.p.length && it.p.length && canMerge(M, it.p, h.p)) return { a: 'pour' };
       if (h.k === 'b' && it.k === 'b' && h.n + it.n <= 8) return { a: 'stack' };
       if (canTake(G, c, s) && canPlace(G, c, h)) return { a: 'swap' }; return { no: h.k === 'n' && s.done && needDish(it) ? 'dish' : 'join' };
@@ -515,6 +515,6 @@
   DM.mapById = id => { id = String(id); const tx = /^(.+?)x([a-z]+)$/.exec(id); if (tx) { const m = DM.mapById(tx[1]); return m && twist(m, tx[2]); } const nt = /n$/.test(id), b = nt ? id.slice(0, -1) : id; for (const w of DM.WORLDS) for (const m of w.maps) if (m.id === b) return nt ? night(m) : m; return null; };
   DM.worldOf = id => { const b = String(id).replace(/x[a-z]+$/, '').replace(/n$/, ''); return DM.WORLDS.find(w => w.maps.some(m => m.id === b)); };
   DM.night = night;
-  Object.assign(DM, { facing, aimEnd, gateWin, fuel, cold, roomCui, woodCh, HZ, DT, W, H, compile, create, addP, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, phaAt, docked, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
+  Object.assign(DM, { mateInFront, facing, aimEnd, gateWin, fuel, cold, roomCui, woodCh, HZ, DT, W, H, compile, create, addP, step, move, resolve, tile, over, solid, cellAt, cx, cy, isSlot, isCrate, interactive, canJoin, canMerge, canPlace, canTake, matchRecipe, active, sunX, carState, carPoint, windAt, portalLink, gateOpen, starsOf, awards, ready, needDish, now, partyCap, pickTarget, nextWave, hotDish, phaAt, docked, lit, lampX, JT, DIRS, ONEWAY, EFF, rnd });
   if (typeof module !== 'undefined') module.exports = DM;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -273,3 +273,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Đã xem khách của cả 18 thế giới: mũ nón, trang phục mỗi nơi một kiểu.
 - Phòng 4 máy, hai tiếng, chơi trọn 14-3.
 - Ở 14-3, đĩa nằm trên thuyền giữa sông bị kẹt vì bến bên kia hết chỗ, lời nhắc lại bảo chạm vào đĩa đó: bếp đứng chờ 5 giây rồi báo không có đường. Giờ không chỉ vào đồ không với tới được, mà nhắc người gần nhất dọn bến (băng chuyền cũng vậy). Chơi lại 14-3 bốn máy: không còn lần nào.
+
+### Làm đúng lời nhắc trên cả 108 map
+- Cho 4 "người mới" chỉ biết làm theo lời nhắc chơi hết 108 map, ghi lại mọi lần game báo lỗi hoặc bếp đứng im quá 4 giây (`tools/ngocut.js`). Báo "không có đường" giảm từ 63 còn 15 lần, đứng im từ 71 còn 24; phần còn lại là chờ xe, đàn cá, cửa.
+- Lời nhắc giờ tính đường đúng như bếp sẽ đi: cầu sập, nước ngập, bàn nhún. Chỗ không tới được thì chỉ việc khác, không có việc khác thì nói rõ đang chờ gì.
+- Lỗi thật: chạm vào chỗ không hợp trong lúc có bạn đứng sát trước mặt thì món trên tay tự chuyển sang bạn. Đã sửa, muốn đưa phải chạm vào bạn.
+- Cầm tô đã có nước dùng mà chạm vào nồi nước dùng khác: trước đứng đợi chín rồi mới báo, giờ báo ngay "không hợp món".
+- Phòng 4 máy, hai tiếng, chơi trọn 11-2.
