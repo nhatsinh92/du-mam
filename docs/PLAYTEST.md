@@ -266,3 +266,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - iPhone SE cầm dọc (hình xoay ngang): lời nhắc hai dòng che cả dãy bàn, giờ chữ gọn lại và nằm một dòng.
 - Rà luật cầm nắm: mọi thứ đã nấu, hấp, xay, pha đều phải có đĩa, tô hoặc ly; chỉ ném được nguyên liệu rời. Không còn chỗ lệch.
 - Phòng 4 máy, hai tiếng, chơi trọn 18-4 ca đêm.
+
+### Khách sắp bỏ về
+- Trước đây khách còn 25% và 5% kiên nhẫn trông y hệt nhau. Giờ dưới 13% thì khách đứng bật dậy, vung nắm đấm, la to, kèm tiếng đập bàn hai cái: đang nấu quay lưng vẫn nghe biết.
+- Học sinh ở căng tin và em bé không còn ai tóc bạc.
+- Đã xem khách của cả 18 thế giới: mũ nón, trang phục mỗi nơi một kiểu.
+- Phòng 4 máy, hai tiếng, chơi trọn 14-3.
+- Ở 14-3, đĩa nằm trên thuyền giữa sông bị kẹt vì bến bên kia hết chỗ, lời nhắc lại bảo chạm vào đĩa đó: bếp đứng chờ 5 giây rồi báo không có đường. Giờ không chỉ vào đồ không với tới được, mà nhắc người gần nhất dọn bến (băng chuyền cũng vậy). Chơi lại 14-3 bốn máy: không còn lần nào.

@@ -115,7 +115,7 @@
       j.sent += DT; if (sig(G, p, c) !== j.sig || j.once && j.sent > .1) { if (p.work === c) { j.on = 1; return out; } const nx = j.was === 'sinkput' && this.q.length < 2, sv = j.was === 'order' && p.h && p.h.k === 'd' && p.h.p.length && isB(DM.resolve(G, p, 'a', c)); this.end(j); if (sv) this.q.unshift({ k: 'cell', c, id: ++this.seq, age: 0 }); else if (nx) this.q.push({ k: 'cell', c, alt: 1, id: ++this.seq, age: 0 }); return out; }
       if (j.sent > (this.o.lag ? this.o.lag + .55 : .3)) { j.sent = 0; j.try = (j.try || 0) + 1; j.f = 0; if (j.try > 2) this.end(j); } return out;
     }
-    let g = -1, gd = 1e8; for (const a of T.adj(c)) { const e = this.D.d[a] + (T.flow[a] ? 1.5 : 0) + (S.P.some(m => m !== p && !m.mv && Math.hypot(m.x - DM.cx(a), m.y - DM.cy(a)) < .5) ? 1.6 : 0); if (e < gd) { gd = e; g = a; } } if (g < 0) return this.stay(j, p, out, 'path', 5);
+    let g = -1, gd = 1e8; for (const a of T.adj(c)) { const e = this.D.d[a] + (T.flow[a] ? 1.5 : 0) + (S.P.some(m => m !== p && !m.mv && Math.hypot(m.x - DM.cx(a), m.y - DM.cy(a)) < .5) ? 1.6 : 0); if (e < gd) { gd = e; g = a; } } if (g < 0) return this.stay(j, p, out, 'path', DM.DIRS[DM.over(G, c)] ? 1.2 : 5); /* đồ đang trôi giữa sông: báo sớm, đừng bắt đứng chờ */
     const dx = DM.cx(c) - p.x, dy = DM.cy(c) - p.y, near = Math.abs(dx) < .62 && Math.abs(dy) < 1.2 || Math.abs(dy) < .62 && Math.abs(dx) < 1.2;
     if (near && (this.D.c === g || T.adj(c).indexOf(this.D.c) >= 0)) {
       const hz = Math.abs(dx) > Math.abs(dy), sx = hz ? Math.sign(dx) : 0, sy = hz ? 0 : Math.sign(dy); const facing = p.fx * sx + p.fy * sy > .5; j.f = facing && p.tgt === c ? (j.f || 0) + 1 : 0;
