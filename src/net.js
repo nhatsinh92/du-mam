@@ -44,10 +44,13 @@
      Trạm rớt thì các máy còn lại tự gọi lại; không ai bắt máy thì một máy nhận luôn id của phòng để làm trạm mới. */
   // đường nối: hỏi địa chỉ ở hai nơi, và máy tiếp sóng công cộng của PeerJS cho mạng 4G chặn nối thẳng (cả UDP lẫn TCP). Không cần tài khoản.
   const TU = ['eu-0', 'us-0'].map(x => 'turn:' + x + '.turn.peerjs.com:3478'), ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }, { urls: [...TU, TU[0] + '?transport=tcp'], username: 'peerjs', credential: 'peerjsp' }] };
+  // trình duyệt nhúng trong vài ứng dụng chat không có đường nối máy với máy
+  const NOBR = 'Trình duyệt này không chơi chung được. Hãy mở link phòng bằng Chrome hoặc Safari nhé.';
   const BLOCK = 'Đã thấy phòng nhưng mạng hai bên chặn nhau, hay gặp khi dùng 4G. Hãy vào chung một Wi-Fi, hoặc một người phát Wi-Fi từ điện thoại cho người kia, rồi vào phòng lại.';
   /* note(lời): có thì khách kiên nhẫn chờ chủ phòng (điện thoại chủ đang mở Zalo/Messenger là trang bị treo); trả về false = người chơi đã thôi. */
   Links.peer = async function (code, create, opt, note) {
     opt = Object.assign({ config: ICE }, opt);
+    if (!root.RTCPeerConnection) throw new Error(Tr(NOBR));
     if (!root.Peer) await new Promise((r, j) => { const s = document.createElement('script'); s.src = 'src/vendor/peerjs.min.js'; s.onload = r; s.onerror = () => j(new Error(Tr('Không tải được thư viện kết nối'))); document.head.appendChild(s); });
     const base = 'dumam-v1-' + code.toLowerCase(), J = JSON.stringify, busy = c => c.dataChannel && c.dataChannel.bufferedAmount > 60000;
     return new Promise((res, rej) => {
@@ -72,7 +75,7 @@
         q.on('connection', c => { if (hub && pr === q) wire(c); else c.close(); });
         q.on('disconnected', () => { if (bye || pr !== q || !hub) return; setTimeout(() => { if (!bye && pr === q && !q.destroyed && q.disconnected) try { q.reconnect(); } catch (e) { } }, 1500); });
         q.on('error', e => {
-          if (bye) return; const t = e.type; if (!done && t === 'peer-unavailable' && note && Date.now() - t0 < 80000) { clearTimeout(late); if (note(Tr('Chưa thấy phòng ') + code.toUpperCase() + Tr('. Đang chờ chủ phòng mở lại game... Lâu quá thì kiểm tra lại mã nhé.')) === false) { L.close(); rej(new Error('')); return; } tm = setTimeout(() => { if (!bye && !done) dial(); }, 1500); return; } if (!done) { if (redo && /webrtc|negotiation/.test(t)) return; fail(t === 'unavailable-id' ? Tr('Mã phòng đang có người dùng') : t === 'peer-unavailable' ? Tr('Không thấy phòng ') + code.toUpperCase() + Tr('. Kiểm tra lại mã nhé.') : /network|server|socket/.test(t) ? Tr('Không nối được máy chủ tìm phòng. Kiểm tra mạng rồi thử lại nhé.') : Tr('Lỗi kết nối (') + t + ')'); return; }
+          if (bye) return; const t = e.type; if (!done && t === 'peer-unavailable' && note && Date.now() - t0 < 80000) { clearTimeout(late); if (note(Tr('Chưa thấy phòng ') + code.toUpperCase() + Tr('. Đang chờ chủ phòng mở lại game... Lâu quá thì kiểm tra lại mã nhé.')) === false) { L.close(); rej(new Error('')); return; } tm = setTimeout(() => { if (!bye && !done) dial(); }, 1500); return; } if (!done) { if (redo && /webrtc|negotiation/.test(t)) return; fail(t === 'unavailable-id' ? Tr('Mã phòng đang có người dùng') : t === 'peer-unavailable' ? Tr('Không thấy phòng ') + code.toUpperCase() + Tr('. Kiểm tra lại mã nhé.') : /network|server|socket/.test(t) ? Tr('Không nối được máy chủ tìm phòng. Kiểm tra mạng rồi thử lại nhé.') : t === 'browser-incompatible' ? Tr(NOBR) : Tr('Lỗi kết nối (') + t + ')'); return; }
           if (t === 'unavailable-id') { if (pr === q) { pr = null; hub = false; C.clear(); P.clear(); } q.destroy(); again(500); } else if (t === 'peer-unavailable') { if (!hub && !C.size) again(60); } else if (pr !== q) { q.destroy(); again(900); } else if (!hub && !C.size) again(900);
         });
       };

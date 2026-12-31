@@ -422,6 +422,7 @@ Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0
 Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
+Trình duyệt này không chơi chung được. Hãy mở link phòng bằng Chrome hoặc Safari nhé.|This browser can't play together. Please open the room link in Chrome or Safari.
 Cả phòng chơi lại?|Restart for everyone?
 Dừng ván cả phòng?|End game for everyone?
 Máy đang chặn tiếng. Chạm vào màn hình để bật, hoặc vào Cài đặt bấm Thử tiếng.|Your device is blocking sound. Tap the screen to turn it on, or use Test sound in Settings.

@@ -353,3 +353,7 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Mạng trễ 200 và 350 ms một chiều (11-6, 15-2, 9-3, 12-6): khách vẫn bưng món được, không mất lệnh.
 - Tám nhân vật, mười tư thế: không thấy lỗi hình.
 - Bồn rửa: khi chỉ còn đĩa sạch thì chồng đĩa ra giữa, to và lấp lánh, để không nhầm với đĩa dơ.
+
+### Trình duyệt nhúng trong ứng dụng chat, map đêm cho người chậm
+- Thử ba kiểu trình duyệt bị giới hạn: cấm bộ nhớ, thiếu chia sẻ/clipboard/service worker thì vẫn vào phòng được. Thiếu WebRTC thì không chơi chung được: game báo mở bằng Chrome hoặc Safari và cho chép link phòng.
+- Người chậm (2 giây một chạm) trên map đêm: 13 ô điểm thấp nhất được chạy thêm 4 ván mỗi ô. Hạ mốc 1 sao ở 9-3 đêm (1 và 2 người) và 7-3 đêm (1 người).
