@@ -225,7 +225,7 @@
       case 'crateadd': fits(G, h, r.id, x, y); h.p.push(r.id); by(p, h); joined(G, p, h, x, y); break;
       case 'plate': { const s = S.slots[c]; if (ch === 'U') s.c--; else if (s.n < 90) s.n--; p.h = by(p, { k: 'd', p: [], v: pickVes(G) }); ev(S, 'plate', x, y); break; }
       case 'plateadd': { const s = S.slots[c]; if (ch === 'U') s.c--; else if (s.n < 90) s.n--; p.h = by(p, { k: 'd', p: [h.id], by: h.by, v: pickVes(G, h.id) }); joined(G, p, p.h, x, y); break; }
-      case 'plateback': { const s = S.slots[c] || (S.slots[c] = { n: 0, d: 0, c: 0, pr: 0 }); if (ch === 'U') s.c++; else if (s.n < 90) s.n++; p.h = null; ev(S, 'plate', x, y); break; }
+      case 'plateback': { const s = S.slots[c] || (S.slots[c] = ch === 'U' ? { d: 0, c: 0, pr: 0 } : { n: 0 }); if (ch === 'U') s.c++; else if (s.n < 90) s.n++; p.h = null; ev(S, 'plate', x, y); break; }
       case 'sinkput': { const s = S.slots[c] || (S.slots[c] = { d: 0, c: 0, pr: 0 }); s.d += h.n; p.h = null; ev(S, 'splash', x, y); break; }
       case 'trash': if (h.k === 'd') { p.h.v = DM.recFor(M.menu, h.p, h.v); p.h.p = []; } else p.h = null; p.st.trash++; ev(S, 'trash', x, y); break;
       case 'take': p.h = by(p, takeFrom(S, c)); ev(S, 'take', x, y, p.h.id || ''); break;

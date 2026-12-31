@@ -329,3 +329,12 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Phòng nhiều máy so mã bản game: khách giữ bản cũ tự tải lại một lần rồi vào lại phòng; chủ phòng giữ bản cũ thì khách được báo. `tools/vertest.js` thử cả ba trường hợp.
 - Người mới, điện thoại dọc, hai tiếng: từ màn chính vào ván mất 2 lần bấm, lời nhắc đầu tiên đúng bàn đang vẫy.
 - Phòng 4 máy chơi trọn 14-6: không lệch.
+
+### Lệch máy ở bồn rửa, con dấu trên phiếu, năm phiếu không bị nút che
+- **Lỗi chơi chung:** trả đĩa sạch vào bồn rửa chưa ai dùng thì chủ phòng tạo nhầm loại ô, máy khách thấy bồn rỗng tới hết ván. Phòng 4 máy trên 12-4 bắt được. Đã sửa.
+- `tools/enctest.js i/n`: bot chơi 216 map, cứ 1/3 giây nén rồi giải nén như máy khách nhận, so từng ô, bàn, tay, sàn. Code cũ lệch 70 kiểu ở nhiều map, code mới 0 trên 126.540 lần so.
+- Phiếu gọi món rời đi có con dấu: ĐỦ MÂM! bay lên, BỎ VỀ! rơi xuống. Trước đây phiếu biến mất lặng lẽ.
+- Năm phiếu ở cột bên: thu lại để phiếu cuối không bị nút NÉM che.
+- iPhone SE dọc và ngang, hai tiếng: chọn map, giới thiệu, kết quả không có nút nào bị cắt.
+- Người chơi chậm (2 giây một chạm): 324 ván, 14 ván không sao.
+- Phòng 4 máy chơi lại trọn 12-4: không lệch.

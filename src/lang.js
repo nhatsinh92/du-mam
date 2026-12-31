@@ -248,6 +248,8 @@ Lỡ chuyến!|Missed it!
 Chuỗi x|Streak x
 Thuyền chở món! +|Boat delivery! +
 Bỏ về! -|Walked out! -
+BỎ VỀ!|LEFT!
+ĐỦ MÂM!|SERVED!
 Đã ghi!|Order taken!
 Cháy khét!|Burnt!
 CHÁY!!|FIRE!!
