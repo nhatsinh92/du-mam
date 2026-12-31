@@ -388,3 +388,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Mưa, khuất nắng, mất điện: lời nhắc nói rõ món đang ngưng chín, không bảo "đang nướng" nữa.
 - Nhắc lấy đồ đựng nào thì tay cầm đúng đồ đó (đo trên 108 map chơi một mình: khớp 660/660).
 - Bong bóng gọi món của quầy ngay dưới bếp dạt sang bên, khỏi che vỉ. Phiếu ván cũ không còn bay ra ở ván mới.
+
+## Vòng: thử thách phụ, tiếng riêng từng nguyên liệu, hình rõ hơn
+- Mỗi map một thử thách phụ (không để ai bỏ về, chuỗi N bàn, không khét, không bị tông). Làm được thì đóng dấu son lên thẻ map; mỗi dấu tính như một sao để mở đồ diện. Người chơi máy chậm: 85%, 59%, 90%, 19%.
+- Tiếng cắt khác nhau cho gà, thịt cá, rau hành, trái mọng nước, bột; tiếng bày món theo thứ vừa cho vào (nước ọc ạch, đá lanh canh, đồ chiên rộp). Khách có giọng ê a khi ngồi, gọi món, khen, bực. Đo 20 giây map đông: đỉnh 0,95, không vỡ tiếng.
+- Thanh kiên nhẫn nằm trên bong bóng, không che mặt khách. Số bàn vẽ sau cùng ở góc bàn. Mũi tên băng chuyền không tràn. Đĩa dơ có vệt sốt. Thịt trên cơm tấm, bún chả, bò né đúng miếng vừa nấu. Thùng rác vẽ lại. Ghế nằm sau người đi ngang. Chữ MỜI VÀO đổi màu theo mái.
+- Phiếu ván cũ, chữ bay lặp từ, chữ bị cắt ở mép: đã sửa.
