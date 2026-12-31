@@ -252,3 +252,11 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Chơi 1 hoặc 2 người thì nửa bên phải trống, đầu bếp nhỏ xíu: giờ đầu bếp đứng to trên bục màu của mình. Chưa qua màn thì đầu bếp ôm đầu buồn (trước đây đứng yên). Đã soi iPhone SE, iPhone 13, ngang và dọc, 1, 2 và 4 người.
 - Soi lại trang chủ, chọn map, thẻ mở màn hai tiếng: không có chỗ tràn chữ.
 - Phòng 4 máy, hai tiếng, chơi trọn 16-5.
+
+### So nguyên liệu ở cỡ nhỏ trên phiếu
+- Vẽ 27 món và 60 nguyên liệu đúng cỡ nhỏ, tính độ giống nhau từng cặp rồi soi bằng mắt.
+- Đậu nhừ và vỏ bánh nướng (cùng món bánh trung thu) đều là "bát nâu": đậu chuyển sang bát tím.
+- Cơm và đá bào đều là bát xanh đựng đồ trắng: cơm chuyển sang bát đỏ.
+- Bột nhào lẫn với củ khoai, bánh bao: trên phiếu và lời nhắc có thêm cây cán. Cầm trên tay vẫn chỉ là cục bột.
+- 27 món: không có cặp nào trong cùng màn gần giống nhau.
+- Phòng 4 máy, hai tiếng, chơi trọn 7-1.
