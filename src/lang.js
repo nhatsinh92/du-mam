@@ -1000,6 +1000,7 @@ Hai Làn Nước Xoáy|Two Whirlpools
 Làn ngoài xoáy phải, làn trong xoáy trái. Bước vào làn nào?|The outer ring spins right, the inner spins left. Which do you take?
 Vào lồng bên phải, ra bên trái, vòng rất xa. Ai ở trong chuyền ra?|In on the right, out on the left, a very long way. Who stays inside?
 Tới phòng |Go to room 
+Đồng đội đang lo phần còn thiếu, chờ chút...|Your team is on the missing part, one moment...
 Chủ phòng đã dừng ván này.|The host ended this round.
 BẠN|YOU
 Bot Mắm|Bot Sauce

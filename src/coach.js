@@ -124,7 +124,7 @@
           const T = cells(ch => ch === 'T'), tr = z => z && z.k === 'd' && h.p.every(q => z.p.includes(q)); if (T.length && (at(tr).length || S.P.some((q, j) => j < i && tr(q.h)))) return go(Tr`Hết quầy trống mà ${vs} này đã có cái giống. ${tap} vào thùng rác đổ bớt`, T); }
         return say(Tr('Hết quầy trống, chờ một chút'));
       }
-      return go(q ? Tr`Chưa có ${(v => DM.lang === 'en' ? nm(q) : v === 'blend' ? nm(q) : v === 'cut' ? raw(q) + ' ' + vb('cut', q) + ' sẵn' : nm(q))((DM.chain(q).slice(-1)[0] || {}).verb)}. Để ${vs} xuống quầy trống rồi đi làm` : Tr`${tap} vào quầy trống để đặt ${vs} xuống`, e.length ? e : cells(ch => ch === 'D'));
+      if (q) m.dx = S.tick; return go(q ? Tr`Chưa có ${(v => DM.lang === 'en' ? nm(q) : v === 'blend' ? nm(q) : v === 'cut' ? raw(q) + ' ' + vb('cut', q) + ' sẵn' : nm(q))((DM.chain(q).slice(-1)[0] || {}).verb)}. Để ${vs} xuống quầy trống rồi đi làm` : Tr`${tap} vào quầy trống để đặt ${vs} xuống`, e.length ? e : cells(ch => ch === 'D'));
     }
     if (h && h.k === 'n') {
       const n = next(M, h.id, r) || next(M, h.id); if (!n) return go(Tr`Không dùng tới ${nm(h.id)}. ${tap} vào thùng rác để bỏ`, cells(ch => ch === 'T'));
@@ -167,13 +167,14 @@
         if (tr && DM.needDish({ k: 'n', id: q }) && (tr.out === q) && !(EX && (EX.d || []).some(ps => DM.canJoin(M, ps, q)))) { const v = DM.vesOf([r], q), K = base === undefined ? stack() : [base]; if (K.length && base === undefined) { const pv = DM.pickVes(G), w = pv && DM.VES[RECIPES[pv].v]; if (w && Tr(w) !== v) { m.r = pv; return go(Tr`${tap} vào ${pile(K, Tr(w))} để lấy ${Tr(w)}`, K); } } if (K.length) return go(base === undefined ? Tr`${up(nm(q))} sắp xong. ${tap} vào ${pile(K, v)} lấy sẵn ${v}` : Tr`${up(nm(q))} sắp xong. ${tap} vào ${v} đang làm dở để cầm sẵn`, K); }
       }
       if (wait.length) { const D = at[wait[0]], w = verbOf(S.slots[D].it.id, wait[0]); const tt = DM.tat(G, D); return wt(tt ? Tr`${tt}, ${tho(wait[0])} ngưng chín. Chờ chút...` : Tr`Đang ${vb(w, wait[0])} ${tho(wait[0])}, chờ hiện dấu xanh rồi lấy`, D); }
-      const c0 = miss.find(q => !DM.chain(q).length); if (base !== undefined) return say(Tr`${tap} vào ${RV} đang làm dở để cầm lên`, base); if (c0) { const K = stack(), pv = DM.pickVes(G), w = pv ? Tr(DM.VES[RECIPES[pv].v]) : RV; if (K.length) return go(Tr`${tap} vào ${pile(K, w)} để lấy ${w}`, K); }
+      const c0 = miss.find(q => !DM.chain(q).length); const moi = m.dx && S.tick - m.dx < 240; /* vừa bảo đặt đĩa dở xuống vì còn thiếu đồ: đừng bảo cầm lên lại ngay */ if (base !== undefined && !moi) return say(Tr`${tap} vào ${RV} đang làm dở để cầm lên`, base); if (c0 && !moi) { const K = stack(), pv = DM.pickVes(G), w = pv ? Tr(DM.VES[RECIPES[pv].v]) : RV; if (K.length) return go(Tr`${tap} vào ${pile(K, w)} để lấy ${w}`, K); }
     }
     // món đang làm bí (ghe chở nguyên liệu chưa tới...): xem món khác khách gọi có làm được gì không
     if (r && !m.alt) { m.alt = 1; try { for (const o of wants) { if (o === r) continue; m.r = o; const g = coach(G, i, m, RC); if (g && !g.w && (g.c >= 0 || g.f)) return g; } } finally { m.alt = 0; } m.r = r; }
     if (order.length) return go(Tr`Khách vẫy tay kìa! ${tap} vào bàn để ghi món`, order);
     const dirty = tabs(t => t.st === 'dirty'); if (dirty.length) return go(Tr`${tap} vào bàn dơ để dọn đĩa`, dirty); const wsh = cells((ch, c, s) => ch === 'U' && s && s.d > 0); if (wsh.length) return go(Tr`${tap} vào bồn để rửa đĩa`, wsh);
     { const q = parts.map(q => DM.rawOf(q)).find(q => Object.values(CRATES).includes(q) && !crate(q).length && !cells((ch, c, s) => s && s.it && (s.it.id === q || s.it.k === 'd' && s.it.p.some(z => DM.rawOf(z) === q))).length); if (q) return wt(Tr`Chưa có thùng ${nm(q)}, chờ chút sẽ tới`); }
+    if (m.dx && S.tick - m.dx < 240 && wants.length) return wt(Tr('Đồng đội đang lo phần còn thiếu, chờ chút...'));
     return S.T.some(t => t.st === 'walk') ? say(Tr('Khách đang vào bàn...')) : S.T.some(t => t.st === 'order') ? wt(Tr('Đồng đội đang ra ghi món, chờ chút...')) : say(m.kb || p.st.serve > 0 ? Tr('Khách sắp vào...') : Tr('Chạm vào đâu, bếp đi tới đó. Khách sắp vào...'));
   }
   DM.coachXY = xy; if (typeof module !== 'undefined') module.exports = DM;
