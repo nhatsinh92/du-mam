@@ -438,6 +438,7 @@ Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
 CÓ TÔI!|ON IT!
+{0} ƠI, NHẬN NÈ!|{0}, TAKE THIS!
 chủ phòng|host
 Chủ phòng đang chọn map...|The host is picking a map...
 Không hụt bàn nào, chỉ thiếu {0}k: nấu sẵn món kế trong lúc chờ khách nhé.|No table missed, just {0}k short: prep the next dish while you wait.

@@ -420,6 +420,7 @@
       if (!m.h) { m.h = by(p, p.h); p.h = null; trao(p.st, m.i); ev(S, 'give', m.x, m.y, p.i, m.i); return true; }
       if (p.h.k === 'n' && m.h.k === 'd' && canJoin(G.M, m.h.p, p.h.id)) { m.h.p.push(p.h.id); m.h.by |= p.h.by; by(p, m.h); p.h = null; trao(p.st, m.i); joined(G, p, m.h, m.x, m.y); return true; }
       if (p.h.k === 'd' && m.h.k === 'n' && canJoin(G.M, p.h.p, m.h.id)) { p.h.p.push(m.h.id); p.h.by |= m.h.by; m.h = null; joined(G, p, p.h, p.x, p.y); return true; }
+      /* bạn đang bận tay: hô cho bạn biết có đồ đang chờ */ p.say = ['dua', m.i]; p.sayT = 2;
     }
     if (last && no) ev(S, 'no', cx(p.tgt), cy(p.tgt), no, p.i); return last;
   }
