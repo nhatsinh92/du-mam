@@ -350,6 +350,13 @@ Khách chờ |They want
 nóng lắm|is too hot
 Bếp tắt rồi, thêm củi đã|The stove is out, add wood first
 Đang {0}, đi lấy sẵn {1} đi|Still {0g}, go get a {1} ready
+Đang bưng đồ dơ, bỏ vào bồn rửa đã|Hands full of dirty dishes. Take them to the sink first
+Chồng đồ dơ cao quá rồi, đem đi rửa đã|That pile is too high. Wash it first
+Tay đang cầm {0} rồi|You already have a {0}
+Tay đang cầm {0}, đặt xuống đã|You are holding {0}. Put it down first
+Bàn này còn đồ dơ. Đặt {0} xuống rồi dọn|This table is dirty. Put the {0} down, then clear it
+Bàn này không gọi món đó|This table did not order that
+Chỗ này đang có {0} rồi|There is already {0} here
 Tay đang bận. Đặt {0} xuống đã rồi cạo nồi|Hands full. Put the {0} down first, then scrape the pot
 đồ dơ|dirty dishes
 Đúng món! {0}s nữa phà mới tới, để tạm lên quầy|Right dish! The ferry docks in {0}s, leave it on a counter

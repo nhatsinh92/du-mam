@@ -295,3 +295,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Đặt đĩa lên máy xay, xửng mà game nói "không để lên bếp được": giờ gọi đúng tên.
 - 4 người mới chơi hết 108 map đêm: không map nào kẹt.
 - Phòng 4 máy, hai tiếng, chơi trọn 12-2.
+
+### Câu báo lỗi nói rõ phải làm gì
+- Cho người chơi chạm bừa trên 108 map và ghi lại mọi câu báo lỗi. Các câu cụt như "Tay đang bận", "Đầy tay", "Món chưa đủ" giờ nói rõ: tay đang cầm gì, phải đặt xuống, bàn còn đồ dơ, bàn này không gọi món đó.
+- Bưng chồng đĩa dơ chạm vào bàn khách, trước báo "Chưa chế biến": giờ báo "Đang bưng đồ dơ, bỏ vào bồn rửa đã".
+- Xem lại màn hình ngoài ván ở điện thoại ngang và dọc, hai tiếng; món vơi dần khi khách ăn; nhạc 18 thế giới: đều ổn.
+- Phòng 4 máy, hai tiếng, chơi trọn 16-3; người vào giữa ván, rời ván, chủ phòng rời: ổn.
