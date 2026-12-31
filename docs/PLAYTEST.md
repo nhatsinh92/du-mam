@@ -280,3 +280,11 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Lỗi thật: chạm vào chỗ không hợp trong lúc có bạn đứng sát trước mặt thì món trên tay tự chuyển sang bạn. Đã sửa, muốn đưa phải chạm vào bạn.
 - Cầm tô đã có nước dùng mà chạm vào nồi nước dùng khác: trước đứng đợi chín rồi mới báo, giờ báo ngay "không hợp món".
 - Phòng 4 máy, hai tiếng, chơi trọn 11-2.
+
+### Chia việc trong phòng đông, và lúc chờ chín
+- Đo đủ cả các lỗi chỉ hiện trên màn hình: 4 người mới làm theo lời nhắc trên 108 map thì hụt đĩa 844 lần, trùng nồi 292, thớt trống 353, khách đang ăn 127. Lý do: phần chia việc chỉ tính cho người tay không, nên hai người cầm đĩa cùng được chỉ vào một nồi.
+- Giờ ai gần hơn thì được, người kia được chỉ chỗ khác; bạn đang thái dở thì để bạn làm nốt; hai người cùng bưng một món thì người xa hơn đổi bàn. Hụt đĩa còn 115, trùng nồi 62, thớt trống 187, khách đang ăn 43.
+- Chờ chín: trước chỉ bảo đứng nhìn nồi. Giờ còn lâu thì nhắc dọn bàn, rửa đĩa; sắp chín thì nhắc lấy sẵn đĩa.
+- Bếp củi tắt lúc tay đang cầm đĩa: lời nhắc vẫn nói "đang chiên", chờ mãi không chín. Giờ bảo để đĩa xuống đi lấy củi (18-4 chơi một mình: 114 lên 356 điểm).
+- Điểm của nhóm 4 người mới tăng khoảng 21%, chơi một mình tăng 7%, khách bỏ về từ 16 còn 8.
+- Nồi lẩu làm dở: tôm, rau, cà chua nằm hai bên ống khói, không bị che nữa.

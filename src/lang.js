@@ -431,6 +431,9 @@ Làm {0}: {1} vào thùng {2}|Make {0}: {1} the {2} crate
 {0} đang bị chiếm. {1} vào {2} để lấy ra|{0} is taken. {1} to remove the {2}
 Chờ tới lúc có {0}|Wait for a {0}
 Đang {0} {1}, chờ hiện dấu xanh rồi lấy|{0G} the {1}. Wait for the green tick
+Bếp tắt vì hết củi! Để {0} xuống quầy trống rồi đi lấy củi|The stove is out of wood! Put the {0} on a free counter and go get wood
+{0} sắp xong. {1} vào {2} lấy sẵn {3}|{0} almost done. {1} the {2} to grab a {3}
+{0} sắp xong. {1} vào {2} đang làm dở để cầm sẵn|{0} almost done. {1} the unfinished {2} to have it ready
 {0} vào {1} đang làm dở để cầm lên|{0} to pick up the unfinished {1}
 {0} vào {1} để lấy {2}|{0} the {1} to get a {2}
 Khách vẫy tay kìa! {0} vào bàn để ghi món|A guest is waving! {0} the table to take the order
