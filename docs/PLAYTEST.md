@@ -322,3 +322,10 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Thớt bị đồ sống chiếm: nhắc cắt luôn thay vì "chờ thớt trống".
 - Dò bế tắc: bản đêm 216 ván (1 lần, chờ toa bếp), Đổi gió 216 ván (1 lần, đã sửa), bot 324 ván (1 lần đứng 8 giây).
 - Phòng 4 máy, hai tiếng, chơi trọn 10-3: không lệch.
+
+### Tôm sống khác dáng tôm luộc, đưa đồ tận tay có hiệu ứng, phòng khác bản game
+- `tools/capnham.js`: đo mọi cặp món và nguyên liệu cùng có mặt trong một map, cả khi nhìn mù màu đỏ-lục. Cặp cùng dáng duy nhất là tôm sống và tôm luộc (21 map): tôm sống vẽ lại duỗi thẳng, tôm luộc cuộn tròn.
+- Đưa đồ tận tay trước đây không có hiệu ứng lẫn tiếng: giờ món bay từ tay sang tay, có sao, tiếng "tíng" riêng, cả hai cùng cười.
+- Phòng nhiều máy so mã bản game: khách giữ bản cũ tự tải lại một lần rồi vào lại phòng; chủ phòng giữ bản cũ thì khách được báo. `tools/vertest.js` thử cả ba trường hợp.
+- Người mới, điện thoại dọc, hai tiếng: từ màn chính vào ván mất 2 lần bấm, lời nhắc đầu tiên đúng bàn đang vẫy.
+- Phòng 4 máy chơi trọn 14-6: không lệch.

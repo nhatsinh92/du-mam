@@ -10,7 +10,7 @@ async function don(c, html) {
 }
 async function mang(q, trang) {
   const c = await caches.open(C), key = trang ? new Request('./') : q, cu = await c.match(key);
-  const net = fetch(q).then(async r => { if (ok(r)) { const b = r.clone(); await c.put(key, r.clone()); if (trang) b.text().then(t => don(c, t)).catch(() => {}); } return r; });
+  const net = (trang ? fetch(q.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(q)).then(async r => { if (ok(r)) { const b = r.clone(); await c.put(key, r.clone()); if (trang) b.text().then(t => don(c, t)).catch(() => {}); } return r; });
   if (!cu) return net; net.catch(() => {}); return Promise.race([net.catch(() => cu), new Promise(r => setTimeout(() => r(cu), 4000))]);
 }
 async function dem(q) { const c = await caches.open(C), cu = await c.match(q); if (cu) return cu; const r = await fetch(q); if (ok(r)) c.put(q, r.clone()); return r; }

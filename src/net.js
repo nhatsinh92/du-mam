@@ -4,6 +4,8 @@
 (function (root) {
   'use strict';
   const Tr = root.DM.Tr;
+  // mã bản game của máy này (?v= trong index.html), để máy trong phòng biết ai đang giữ bản cũ
+  const VER = typeof document !== 'undefined' && document.currentScript && (/[?&]v=(\w+)/.exec(document.currentScript.src) || [])[1] || '';
   const DM = root.DM || (typeof require !== 'undefined' ? require('./bot.js') : {}); const W = 16, NC = 8; /* số nhân vật, khớp DM.CHEFS */
   // ---------- nén ----------
   const IDS = []; const add = i => { if (i && IDS.indexOf(i) < 0) IDS.push(i); }; Object.keys(DM.CRATES).forEach(k => add(DM.CRATES[k])); Object.keys(DM.NAMES).forEach(add); Object.keys(DM.TRANS).forEach(k => { add(k.split('|')[0]); add(DM.TRANS[k].out); }); add('burnt'); IDS.sort(); IDS.splice(IDS.indexOf('wood'), 1); IDS.push('wood'); const IX = {}; IDS.forEach((s, i) => IX[s] = i);
@@ -84,7 +86,7 @@
   const one = (n, L) => { if (!L.includes(n)) return n; let k = 2; while (L.includes(n.slice(0, 10) + ' ' + k)) k++; return n.slice(0, 10) + ' ' + k; }; // hai người trùng tên: Lan, Lan 2
   function Sess(link, o) { this.link = link; this.cid = o.cid; this.locals = o.locals; this.o = o.create ? 0 : Date.now(); this.epoch = o.create ? 1 : 0; this.isHost = !!o.create; this.room = { st: 'lobby', map: o.map || '1-1', bots: 0, seats: [], gid: 0, seed: 1 }; this.G = null; this.inp = {}; this.hist = []; this.ct = 0; this.lastHost = Date.now(); this.err = ''; this.on = {}; this.snapN = 0; this.rate = o.rate || 2; link.onchange = () => this.sync(); link.onstate = (ok, m) => { this.err = ok ? '' : (m || Tr('mất kết nối')); this.on.state && this.on.state(); }; if (this.isHost) this.seat(); this.push(); }
   Sess.prototype.plist = function () { return this.link.peers().filter(x => x.p && x.p.c).map(x => ({ id: x.id, me: x.me, c: clean(x.p.c, 12), o: +x.p.o || 0, h: +x.p.h || 0, rd: x.p.rd, l: (Array.isArray(x.p.l) ? x.p.l : []).slice(0, 4).map(a => [clean(a && a[0]) || 'Bếp', Math.abs(a && a[1] | 0) % NC]), p: x.p })).sort((a, b) => a.o - b.o || (a.c < b.c ? -1 : 1)); };
-  Sess.prototype.push = function (snap) { const o = { c: this.cid, o: this.o, l: this.locals.map(l => [l.name, l.ch]) }; if (!this.isHost && this.rd !== undefined) o.rd = this.rd; if (this.isHost) { o.h = this.epoch; o.r = this.room; if (this.G && this.room.st !== 'lobby') { o.k = this.acks(); o.s = snap || enc(this.G, this.G.S.over); } } else if (this.myInp) { o.i = this.myInp; o.st = this.room.gid; o.ct = this.ct; } this.link.set(o); };
+  Sess.prototype.push = function (snap) { const o = { c: this.cid, o: this.o, l: this.locals.map(l => [l.name, l.ch]) }; if (!this.isHost && this.rd !== undefined) o.rd = this.rd; if (this.isHost) { o.h = this.epoch; o.r = this.room; if (VER) o.v = VER; if (this.G && this.room.st !== 'lobby') { o.k = this.acks(); o.s = snap || enc(this.G, this.G.S.over); } } else if (this.myInp) { o.i = this.myInp; o.st = this.room.gid; o.ct = this.ct; } this.link.set(o); };
   Sess.prototype.acks = function () { const k = {}; for (const c in this.inp) if (this.inp[c].i) k[c] = this.inp[c].ct + this.inp[c].age; return k; };
   /* age = số tick của chủ phòng từ gói mới nhất của khách. Im quá 4 giây (khoá máy, mất mạng) thì bot cầm thay, có gói mới là trả ghế ngay; quá 20 giây thì ghế nhường cho người đang chờ. */
   const AWAY = 120, GONE = 600; Sess.prototype.quiet = function (c, n) { const q = this.inp[c]; return c !== this.cid && !!q && q.age > n; };
@@ -100,7 +102,7 @@
     else if (H && !H.me) { this.lastHost = now; this.follow(H); } this.nPeers = L.length; this.on.peers && this.on.peers();
   };
   Sess.prototype.follow = function (H) {
-    const r = H.p.r; if (!r || !Array.isArray(r.seats)) return; const old = this.room; this.hostC = H.c; this.epochSeen = H.h; const key = JSON.stringify(r); const ch = key !== this.rkey; this.rkey = key; this.room = JSON.parse(key); this.room.seats.forEach(s => { s[2] = clean(s[2]); s[3] = Math.abs(s[3] | 0) % NC; });
+    const r = H.p.r; if (!r || !Array.isArray(r.seats)) return; if (VER && !this.vk) { this.vk = 1; if (H.p.v !== VER) this.on.ver && this.on.ver(clean(H.p.v, 12)); } const old = this.room; this.hostC = H.c; this.epochSeen = H.h; const key = JSON.stringify(r); const ch = key !== this.rkey; this.rkey = key; this.room = JSON.parse(key); this.room.seats.forEach(s => { s[2] = clean(s[2]); s[3] = Math.abs(s[3] | 0) % NC; });
     if (r.st !== 'lobby' && Array.isArray(H.p.s)) { if (!this.G || this.gid !== r.gid) { const map = DM.mapById(r.map); if (!map) return; this.gid = r.gid; this.G = DM.create(map, { players: this.room.seats.map(s => ({ name: s[2], ch: s[3] })), seed: r.seed, pre: 0, n: r.n }); this.hist = []; this.on.start && this.on.start(this.G); } this.room.seats.forEach((s, i) => { let P = this.G.S.P[i]; if (!P && DM.addP(this.G, { name: s[2], ch: s[3] }) === i) P = this.G.S.P[i]; if (P) { P.name = s[2]; P.ch = s[3]; } }); const id = H.p.s[0] + '|' + H.p.s[2] + '|' + H.p.s[3]; if (id !== this.sid) { this.sid = id; this.apply(H.p.s, H.p.k && H.p.k[this.cid]); } } if (r.st === 'lobby' && old.st !== 'lobby') { this.G = null; this.on.lobby && this.on.lobby(); } if (ch) this.on.room && this.on.room();
   };
   Sess.prototype.mine = function () { const r = []; this.room.seats.forEach((s, i) => { if (s[0] === this.cid) r.push(i); }); return r; };
