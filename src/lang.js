@@ -437,6 +437,15 @@ Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0
 Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
+Thử thách: |Challenge: 
+Không để khách nào bỏ về|No guest leaves angry
+Chuỗi {0} bàn đủ món liền nhau|A streak of {0} full tables
+Không để món nào cháy khét|Nothing gets burnt
+Không ai bị {0}|Nobody gets {0}
+Đóng dấu son: |Seal earned: 
+Đạt thử thách: |Challenge done: 
+Chưa đạt: |Not yet: 
+Đã đạt thử thách|Challenge done
 Không có đĩa dơ để rửa|No dirty dishes to wash
 Tay không có gì để bỏ|Nothing in hand to throw away
 Mất điện rồi|No power
@@ -448,7 +457,7 @@ Chỗ này khuất nắng rồi|This spot is out of the sun
 {0} xong rồi! {1} vào {2} lấy {3} để đựng|{0} ready! {1} the {2} to get a {3}
 đổi đồ|dress up
 Đổi nhân vật, đồ diện của |Change chef and outfit of 
-Mở đồ diện mới: {0}! Ở màn chính, chạm vào nhân vật để mặc.|New outfit unlocked: {0}! Tap your chef on the home screen to wear it.
+Đồ diện mới: {0}!|New outfit: {0}!
 Nhân vật|Chef
 Đồ diện|Outfit
 Không mặc|Nothing
