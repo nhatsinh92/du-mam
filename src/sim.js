@@ -242,7 +242,7 @@
       case 'stack': S.slots[c].it.n += h.n; if (h.l) S.slots[c].it.l = (S.slots[c].it.l || 0) + h.l; if (h.to) S.slots[c].it.to = (S.slots[c].it.to || 0) + h.to; p.h = null; ev(S, 'plate', x, y); break;
     }
   }
-  function joined(G, p, d, x, y) { const r = matchRecipe(G.M, d.p); ev(G.S, r ? 'dish' : 'join', x, y, r); }
+  function joined(G, p, d, x, y) { const r = matchRecipe(G.M, d.p); ev(G.S, r ? 'dish' : 'join', x, y, r, d.p[d.p.length - 1]); }
   function pipe(G, c) { const S = G.S, o = G.M.pairs[c]; if (o === undefined) return; const s = S.slots[c]; if (s && s.it) s.sent = 0; }
   function patK(G, t) { return (G.M.map.pat || 1) * [1, 1.45, 1.15, 1.03, 1][G.S.n] * (t.type === 'vip' ? .68 : t.type === 'slow' ? 1.5 : t.type === 'ship' ? 1.12 : 1); }
 
