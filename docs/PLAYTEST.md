@@ -237,3 +237,9 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Lúc máy mới lên làm chủ, dòng "đang nối lại" nằm giữa bếp dù ván vẫn chạy: giờ là dòng nhỏ ở mép trên. Khách mất mạng thật thì vẫn báo to ở giữa.
 - Phiếu to khi cầm dọc: đã soi trên máy tính bảng và máy Android nhỏ.
 - Phòng 4 máy, hai tiếng, chơi trọn 8-3.
+
+### Cân lại mốc sao
+- Bot ba mức tay nghề chơi 108 màn ngày và 108 màn đêm với 1, 2, 4 người (648 cấu hình). Trung bình bot thường 2,1 đến 2,8 sao, bot giỏi gần 3 sao, khách bỏ về dưới 2 bàn mỗi ván.
+- 26 màn bị gắt, phần lớn khi chơi một mình (11-4, 11-5, 11-6, 5-2, 6-3, 12-6...): hạ đều cả ba mốc 5 đến 35%. Thử lại: bot vụng được chừng 1 sao trở lên, bot giỏi vẫn phải chơi tốt mới đủ 3 sao.
+- Màn 6-2 (2, 3, 4 người) trước đây bot giỏi cũng khó đủ 3 sao: đã hạ.
+- Phòng 4 máy, hai tiếng, chơi trọn 11-4.
