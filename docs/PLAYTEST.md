@@ -243,3 +243,7 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - 26 màn bị gắt, phần lớn khi chơi một mình (11-4, 11-5, 11-6, 5-2, 6-3, 12-6...): hạ đều cả ba mốc 5 đến 35%. Thử lại: bot vụng được chừng 1 sao trở lên, bot giỏi vẫn phải chơi tốt mới đủ 3 sao.
 - Màn 6-2 (2, 3, 4 người) trước đây bot giỏi cũng khó đủ 3 sao: đã hạ.
 - Phòng 4 máy, hai tiếng, chơi trọn 11-4.
+
+### Bàn ăn mỗi thế giới một kiểu
+- Khăn trải bàn và ghế trước đây giống hệt nhau ở mọi nơi. Giờ 18 thế giới có màu khăn, màu ghế và hoa văn riêng (ca rô, chiếu cói, thổ cẩm, hoa mai, ô ly...). Mặt bàn luôn nhạt để món nổi rõ. Đã soi ở cỡ điện thoại, cả ca đêm.
+- Phòng 4 máy, hai tiếng, chơi trọn 9-3.
