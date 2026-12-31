@@ -422,6 +422,9 @@ Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0
 Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
+Cả phòng chơi lại?|Restart for everyone?
+Dừng ván cả phòng?|End game for everyone?
+Máy đang chặn tiếng. Chạm vào màn hình để bật, hoặc vào Cài đặt bấm Thử tiếng.|Your device is blocking sound. Tap the screen to turn it on, or use Test sound in Settings.
 Chủ phòng đang chạy bản game cũ. Nhờ chủ phòng tải lại trang để cả bếp khớp nhau.|The host is on an older version. Ask them to reload the page so the whole kitchen matches.
 Có bản game mới, đang tải lại...|New version found, reloading...
 Cài game|Install
@@ -668,6 +671,7 @@ băng chuyền|conveyor
 Ca đêm: khách nóng tính hơn, đồ nấu mau khét hơn!|Night shift: guests are grumpier and food burns faster!
 Chờ chút, bạn sắp vào bếp...|Hold on, you are about to join...
 Bạn đang xem. Ván sau bạn vào bếp!|You are watching. You join next round!
+Phòng đã đủ 4 người. Bạn đang xem, ai rời là tới lượt bạn.|The room is full. You are watching, and get a seat when someone leaves.
 Phòng đủ 4 người, bạn đang xem.|The room has 4 players, you are watching.
 Bạn vào giữa ván! |You joined mid-game! 
 1. Khách ngồi: ghi món|1. Guests sit: take the order

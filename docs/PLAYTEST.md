@@ -344,3 +344,12 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - **Mạng chậm:** 3G mất khoảng 8 giây, trước đây là màn hình nâu trống. Giờ màn chờ hiện sau 0,5 giây; phông chữ tải sau, không chặn trang; quá 15 giây thì có nút tải lại.
 - Mốc 1 sao hạ ở 7 ô mà người chậm (2 giây một chạm, 4 ván mỗi ô, 1296 ván) trung bình không tới hoặc vừa chạm: 9-3, 6-4, 7-3, 10-3, 10-5. Mốc 2 và 3 sao giữ nguyên.
 - `enctest.js` chạy thêm bốn bộ Đổi gió: 0 lệch. Phòng 4 máy trên 11-6 (mèo trộm) và 18-3 (củi): không lệch.
+
+### Người thứ năm, chủ phòng lỡ tay, máy chặn tiếng, chơi lâu
+- Phòng đủ 4 người mà có người thứ năm bấm link: phòng chờ giờ báo đang xem và ai rời là tới lượt. Đã thử: một người tắt máy là người thứ năm tự vào ghế.
+- Chơi chung, "Về màn chính", "Chơi lại từ đầu", "Rời phòng" phải bấm hai lần; trước đây chủ phòng lỡ tay là cả phòng mất ván.
+- Vào ván hơn 5 giây mà trình duyệt vẫn chặn tiếng thì game báo cách bật.
+- `tools/lautest.js`: 24 ván liền trên 24 map, bộ nhớ JS 5,0 lên 6,8 MB, không rò rỉ.
+- Mạng trễ 200 và 350 ms một chiều (11-6, 15-2, 9-3, 12-6): khách vẫn bưng món được, không mất lệnh.
+- Tám nhân vật, mười tư thế: không thấy lỗi hình.
+- Bồn rửa: khi chỉ còn đĩa sạch thì chồng đĩa ra giữa, to và lấp lánh, để không nhầm với đĩa dơ.
