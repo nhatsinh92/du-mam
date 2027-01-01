@@ -70,7 +70,7 @@
   };
 
   Brain.prototype.choose = function (bt) {
-    const G = this.G, M = G.M, p = G.S.P[bt.i]; let j = this.choose0(bt); const rj = this.relay(p, j); if (rj) { j = rj; const q = G.S.P[rj.to]; if (q && !q.bot && rj.dv < 2.5 && !(p.sayT > 0)) { p.say = ['relay']; p.sayT = 2; } this.mark = this.mark || new WeakMap(); this.mark.set(p.h, [p.i, G.S.tick + 300]); }
+    const G = this.G, M = G.M, p = G.S.P[bt.i], g = G.S.goi; /* có người GỌI và việc đó giao cho mình */ if (g && g.v && g.to === bt.i && !p.h && g.c >= 0) { const k = g.v[0], b = k === 'wash' && DM.tile(G, g.c) === 'U' ? 'b' : 'a', r = DM.resolve(G, p, b, g.c), D = this.dist(p); if (r && r.a && standFor(this.topo(), D, g.c)) return { c: g.c, btn: b, key: k === 'order' ? 'order' + g.v[1] : 'c' + g.c, v: 20 }; } let j = this.choose0(bt); const rj = this.relay(p, j); if (rj) { j = rj; const q = G.S.P[rj.to]; if (q && !q.bot && rj.dv < 2.5 && !(p.sayT > 0)) { p.say = ['relay']; p.sayT = 2; } this.mark = this.mark || new WeakMap(); this.mark.set(p.h, [p.i, G.S.tick + 300]); }
     if (p.h && (!j || /^drop/.test(j.key)) && M.gates.some((g, i) => g.plates && !DM.gateOpen(G, i))) { const D = this.dist(p); let b = null; M.gates.forEach((g, i) => { if (!g.plates || DM.gateOpen(G, i)) return; for (const [x, y] of g.plates) { const c = y * W + x; if (D.d[c] < 1e8 && (!b || D.d[c] < b.d)) b = { c: -3, cell: c, key: 'gateh' + i, v: 0, d: D.d[c], quick: 1 }; } }); if (b) return b; }
     return j;
   };

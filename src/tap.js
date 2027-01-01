@@ -97,10 +97,20 @@
   /* đứng yên: trên sàn trôi thì đi ngược lại để giữ chỗ */
   Tap.prototype.drift = function (p) { const G = this.G, c = DM.cellAt(p.x, p.y), b = DM.DIRS[DM.over(G, c)], w = G.M.wind ? DM.windAt(G, c) : [0, 0], v = 4.7 * (G.M.map.spd || 1), f = b ? G.M.map.beltSpeed || 1.9 : 0; return [((b ? b[0] * f : 0) + w[0]) / v, ((b ? b[1] * f : 0) + w[1]) / v]; };
   Tap.prototype.hold = function (out, p) { const w = this.drift(p); if (Math.hypot(w[0], w[1]) > .15) { out.x = -w[0]; out.y = -w[1]; } };
-  Tap.prototype.end = function (j, why) { if (why) this.note = { s: why, id: j.id, c: j.k === 'cell' ? j.c : -1 }; const i = this.q.indexOf(j); if (i >= 0) this.q.splice(i, 1); };
+  Tap.prototype.end = function (j, why) { if (why) this.note = { s: why, id: j.id, c: j.k === 'cell' ? j.c : -1 }; if (why && j.k === 'mate') this.note.n = j.n; const i = this.q.indexOf(j); if (i >= 0) this.q.splice(i, 1); };
 
   Tap.prototype.track = function () { for (const j of this.q) if (j.k === 'cell' && !j.sent) DM.beltTrack(this.G, j); };
-  Tap.prototype.input = function () {
+  /* ô bếp đang đi tới (số ô + 1, 0 = không), gửi cho cả phòng để bạn bè thấy và khỏi làm trùng */
+  Tap.prototype.toi = function () { const j = this.q[0], p = this.G.S.P[this.i]; return j && j.k === 'cell' && p && p.work < 0 ? j.c + 1 : 0; };
+  Tap.prototype.input = function () { const o = this.input0(); o.t = this.toi(); return o; };
+  /* đang đi tới mà bạn khác làm mất việc đó rồi: báo ngay ai nhanh tay hơn, đừng đi tới nơi mới biết, cũng đừng tráo mất đồ bạn vừa đặt */
+  const tay = p => p.h ? p.h.k + (p.h.id || (p.h.p || []).join()) : '-';
+  Tap.prototype.hut = function (j, p) {
+    const G = this.G, v = this.act(j.c, j.alt), a = v && v.btn ? v.r.a : ''; if (j.a0 === undefined || j.h0 !== tay(p)) { j.a0 = a; j.h0 = tay(p); return false; } if (!j.a0 || a === j.a0 || v && v.wait || a && !(a === 'swap' && /^put/.test(j.a0))) return false;
+    const c = j.c, tb = DM.tile(G, c) === 'k' ? G.M.tables[G.M.tableAt[c]] : null, X = tb ? tb.x + tb.w / 2 : DM.cx(c), Y = DM.cy(c); let m = null, bd = tb ? 1.2 + tb.w / 2 : 1.7; for (const q of G.S.P) { if (q === p) continue; const d = Math.hypot(q.x - X, q.y - Y); if (d < bd) { bd = d; m = q; } } if (!m) { j.a0 = a; return false; }
+    this.end(j, 'truoc'); this.note.n = m.i; if (!p.h && /^(take|plate|scoop)/.test(j.a0)) this.q = []; /* việc xếp sau đều trông vào món này */ return true;
+  };
+  Tap.prototype.input0 = function () {
     const G = this.G, S = G.S, p = S.P[this.i], out = { x: 0, y: 0, a: this.C.a, b: this.C.b, d: this.C.d, s: this.C.s | 0, n: this.C.n | 0 }; this.age = (this.age || 0) + DT; if (!p || S.over || S.pre > 0) return out; const more = this.q.length > 1; const j = this.q[0]; if (j) j.age += DT;
     this.track(); if (p.stun > 0 || p.jp > 0) return out;
     if (p.work >= 0) {                                    // đang cắt / rửa: xong mới sang việc kế
@@ -116,6 +126,7 @@
     if (j.k === 'item') { if (p.h) { this.end(j); return out; } let f = null, fd = 1.6; for (const e of S.floor) { const d = Math.hypot(e.x - j.x, e.y - j.y); if (d < fd) { fd = d; f = e; } } if (!f) { this.end(j); return out; } j.x = f.x; j.y = f.y; const d = Math.hypot(f.x - p.x, f.y - p.y); if (d < .62) { if (this.cool > 0) { this.cool -= DT; return out; } this.C.a++; out.a = this.C.a; this.cool = .35 + this.o.lag; return out; } const g = DM.cellAt(f.x, f.y); if (this.go(out, p, g, f.x, f.y) === 'far') return this.stay(j, p, out, 'path', 3); if (j.age > 9) this.end(j); return out; }
     if (j.k === 'mate') { const m = S.P[j.n]; if (!m || !p.h) { this.end(j); return out; } const dx = m.x - p.x, dy = m.y - p.y, d = Math.hypot(dx, dy), c = DM.cellAt(m.x, m.y), far = this.D.d[c] > 1e8 || this.D.d[c] > 5 && d > 2; if (j.sent) { j.sent += DT; if (j.sent > .4 + this.o.lag) this.end(j, !m.h ? '' : m.h.k === 'd' && p.h.k === 'n' && G.M.partSet[p.h.id] === undefined ? 'raw' : m.h.k === 'd' ? 'join' : 'mate'); return out; } if (d < .95) { if (p.fx * dx + p.fy * dy > .8 * d) { this.C.a++; out.a = this.C.a; j.sent = DT; } else { out.x = dx / d * .3; out.y = dy / d * .3; } return out; } if (canThrow(G, p) && d > 1.4 && d < 4.8 && (far || j.alt)) { if (m.h) { this.end(j, 'mate'); return out; } j.k = 'throw'; j.dx = dx / d; j.dy = dy / d; j.age = 0; return out; } if (this.go(out, p, c, m.x, m.y) === 'far') return this.stay(j, p, out, 'path', 3); if (j.age > 9) this.end(j); return out; }
     // ô có việc
+    if (!j.sent && !j.on && !j.bk && this.hut(j, p)) { this.hold(out, p); return out; }
     const c = j.bk ? j.sent ? j.g : DM.beltDon(G, j, T, this.D, this.o.lag) : j.c, cho = j.bk && c !== j.c; if (j.sent) {
       j.sent += DT; if (sig(G, p, c) !== j.sig || j.once && j.sent > .1) { if (p.work === c) { j.on = 1; return out; } const nx = j.was === 'sinkput' && this.q.length < 2, sv = j.was === 'order' && p.h && p.h.k === 'd' && p.h.p.length && isB(DM.resolve(G, p, 'a', c)); this.end(j); if (sv) this.q.unshift({ k: 'cell', c, id: ++this.seq, age: 0 }); else if (nx) this.q.push({ k: 'cell', c, alt: 1, id: ++this.seq, age: 0 }); return out; }
       if (j.sent > (this.o.lag ? this.o.lag + .55 : .3)) { j.sent = 0; j.try = (j.try || 0) + 1; j.f = 0; if (j.try > 2) this.end(j); } return out;

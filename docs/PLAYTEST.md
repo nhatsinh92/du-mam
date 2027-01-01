@@ -480,3 +480,11 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Nút lùi của điện thoại lùi từng bước thay vì thoát game. Esc và Tab đúng hộp trên cùng.
 - Kỷ lục tách theo số người trong bếp (bản lưu cũ vẫn dùng được).
 - Bài thử mới: `node tools/luongtest.js` (13 luồng màn ngoài ván).
+
+## Vòng phối hợp trong ván (2 tới 4 người)
+- Bạn đang đi tới ô nào thì ô đó có bốn góc mảnh màu của bạn ấy, ba chấm nối từ người. Lời chỉ dùng luôn thông tin này: bốn người mới làm theo lời bị chỉ trùng việc 6,2% còn 2,4% (`tools/coach4.js`).
+- GỌI: phần đang nấu, đang cắt hay có bạn đang đi lấy thì không gọi nữa (trước đây 249/249 tình huống gọi ra một phần thừa). Cầm đĩa dở thì gọi đúng phần đĩa đó thiếu; thêm "món xong, bưng giùm" và "hết đĩa sạch". Việc được giao cho một bạn rảnh gần nhất, máy bạn đó hiện ai gọi và mũi tên; bot cũng nghe.
+- Bạn khác làm mất việc mình đang đi tới thì báo ngay tên; cầm đồ sống tới thớt vừa có người thái thì không tráo mất đồ của bạn nữa.
+- Máy mở mà 30 giây không đụng, trong khi có bạn khác đang chơi: bot nấu thay, chạm là lấy lại. Ba người chơi với một máy bỏ không trước đây mất 22% điểm.
+- Món qua tay nhiều người thì ai góp tay cũng cùng mừng. Chạm vào bạn đang bận tay thì nói bạn ấy đang cầm gì.
+- Bài thử mới: `node tools/chungtest.js`.

@@ -439,6 +439,20 @@ Hết đĩa sạch rồi! {0} vào bàn dơ để dọn|No clean plates left! {0
 Món này chưa ai gọi. Để lên quầy trống rồi làm món khách đang chờ|Nobody ordered this yet. Leave it on a counter and make what guests want
 Chưa có thùng {0}, chờ chút sẽ tới|No {0} here right now, it will arrive soon
 Màn hình chính|Home screen
+Bot đang nấu thay bạn. Chạm vào bếp để chơi tiếp!|A bot is cooking for you. Tap the kitchen to play on!
+{0} gọi bạn: cần {1}, {2} vào thùng {3}|{0} calls you: need {1}, {2} the {3} crate
+{0} gọi bạn: hết đĩa sạch, {1} vào bồn để rửa|{0} calls you: no clean plates, {1} the sink to wash
+{0} gọi bạn: hết đĩa sạch, {1} vào bàn dơ để dọn|{0} calls you: no clean plates, {1} the dirty table
+{0} gọi bạn: {1} vào món đã xong rồi bưng ra|{0} calls you: {1} the finished dish and serve it
+{0} gọi bạn: {1} vào bàn {2} để ghi món|{0} calls you: {1} table {2} to take the order
+bấm|press
+chạm|tap
+HẾT ĐĨA SẠCH, RỬA GIÙM!|NO CLEAN PLATES, WASH UP!
+MÓN XONG, BƯNG GIÙM!|DISH READY, SERVE IT!
+{0} làm trước rồi!|{0} got there first!
+Bạn khác làm trước rồi|A teammate got there first
+{0} đang cầm {1}, chờ bạn ấy rảnh tay|{0} is holding {1}, wait for free hands
+{0} đang làm món khác, không gộp được|{0} is making another dish, these do not fit
 CÓ TÔI!|ON IT!
 Bồn chỉ để rửa đồ dơ. Muốn đổ thì ra thùng rác|The sink is for dirty dishes. Use the bin to throw things out
 {0} khét rồi. Để tạm lên quầy trống rồi cạo sạch|The {0} is burnt. Put this on an empty counter, then scrape it
@@ -548,6 +562,7 @@ Bếp phó|Sous-chef
 Bếp ba|Chef 3
 Bếp tư|Chef 4
 Bạn là chủ phòng mới|You are the new host
+ đang nghỉ tay, bot nấu thay| is taking a break, a bot is cooking
  rớt mạng, bot cầm thay| lost connection, a bot took over
  vào bếp| joined the kitchen
  vào phòng| joined the room
