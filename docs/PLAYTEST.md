@@ -488,3 +488,7 @@ Chưa làm: bot chưa biết chuyền qua ống và băng chuyền ở 6-1n, 6-3
 - Máy mở mà 30 giây không đụng, trong khi có bạn khác đang chơi: bot nấu thay, chạm là lấy lại. Ba người chơi với một máy bỏ không trước đây mất 22% điểm.
 - Món qua tay nhiều người thì ai góp tay cũng cùng mừng. Chạm vào bạn đang bận tay thì nói bạn ấy đang cầm gì.
 - Bài thử mới: `node tools/chungtest.js`.
+
+## Vòng khung cảnh và lời chỉ lúc bếp nghỉ (1/1)
+- Hai cột bên còn một vật rõ, chuyển động nhẹ; quầy có mối ghép đếm được ô; viền tường và bờ nước liền; sàn thế giới 4, 8, 9 dịu hơn.
+- Mưa, khuất nắng, mất điện: lời chỉ bảo đặt đĩa xuống làm việc khác thay vì đứng chờ. Câu chờ xét đúng loại bếp (bột đang hấp không phải vỏ bánh nướng).
