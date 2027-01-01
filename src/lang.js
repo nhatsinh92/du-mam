@@ -466,6 +466,7 @@ Mất điện rồi|No power
 Mưa ướt vỉ rồi|The grill is wet from the rain
 Chỗ này khuất nắng rồi|This spot is out of the sun
 {0}, món ngưng chín|{0}, cooking has stopped
+{0}. Để {1} xuống quầy trống rồi làm việc khác|{0}. Put the {1} on an empty counter and do something else
 {0}, {1} ngưng chín. Chờ chút...|{0}, the {1} has stopped cooking. Hold on...
 {0}. Để sẵn {1} lên quầy trống, chờ chút|{0}. Leave the {1} on an empty counter for now
 {0} xong rồi! {1} vào {2} lấy {3} để đựng|{0} ready! {1} the {2} to get a {3}
